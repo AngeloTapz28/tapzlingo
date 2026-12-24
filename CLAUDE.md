@@ -36,7 +36,7 @@ Not done or not checked:
 
 ## Working here
 
-- `bash tool/test_all.sh` runs every test in five groups at once, in about 70 seconds. Add
+- `bash tool/test_all.sh` runs every test, then the speed check alone, in about two minutes. Add
   `--update-goldens` to redraw the pictures in `test/screens/images`, then look at them.
 - After changing content, raise `version` in `curriculum.json`. After changing tables, follow
   "Changing the database" in `README.md`.
