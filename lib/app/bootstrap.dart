@@ -72,15 +72,12 @@ class _Splash extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Flexible(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(Corner.hero),
-                child: Image.asset(
-                  'assets/brand/logo.jpg',
-                  width: 480,
-                  fit: BoxFit.contain,
-                  filterQuality: FilterQuality.medium,
-                  excludeFromSemantics: true,
-                ),
+              child: Image.asset(
+                'assets/brand/logo.png',
+                width: 300,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.medium,
+                excludeFromSemantics: true,
               ),
             ),
             const SizedBox(height: Space.lg),

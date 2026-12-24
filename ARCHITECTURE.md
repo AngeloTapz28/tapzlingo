@@ -242,8 +242,9 @@ Desktop also gets Ctrl+1 to Ctrl+5 to change section, hover states and full tab 
 
 ### Logo use
 
-The full picture with its title appears on the start-up screen. Elsewhere it is cropped to the
-egg and peace sign, and at small sizes and in app icons to the egg alone, so it stays readable.
+The logo is the egg teacher in a green badge with a yellow ring, above the name in katakana. It
+appears on the start-up screen. App icons show the teacher on the same green, closer up at small
+sizes so the egg stays readable. Elsewhere in the app the teacher is seen in the classroom.
 
 ## 6. Phases
 
