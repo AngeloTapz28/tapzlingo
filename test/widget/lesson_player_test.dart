@@ -307,6 +307,35 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('makes way for a single line', (tester) async {
+      final speech = FakeSpeech(available: true)..saying = Completer<void>();
+      await pumpApp(tester, db, speech: speech);
+      final robot = LessonRobot(tester);
+      await robot.open('talk-plans');
+      await tester.tap(find.text('Play the conversation'));
+      await settle(tester);
+      await tester.tap(find.byIcon(Icons.volume_up_rounded).first);
+      speech.saying!.complete();
+      await settle(tester);
+      expect(speech.spoken, ['土曜日は暇ですか。', '土曜日は暇ですか。']);
+      expect(find.text('Play the conversation'), findsOneWidget);
+    });
+
+    testWidgets('can be started again at once', (tester) async {
+      final speech = FakeSpeech(available: true)..saying = Completer<void>();
+      await pumpApp(tester, db, speech: speech);
+      final robot = LessonRobot(tester);
+      await robot.open('talk-plans');
+      await tester.tap(find.text('Play the conversation'));
+      await settle(tester);
+      await tester.tap(find.text('Stop'));
+      await settle(tester);
+      await tester.tap(find.text('Play the conversation'));
+      speech.saying!.complete();
+      await settle(tester);
+      expect(speech.spoken, hasLength(1 + 8));
+    });
+
     testWidgets('can be read without a voice', (tester) async {
       await pumpApp(tester, db);
       final robot = LessonRobot(tester);

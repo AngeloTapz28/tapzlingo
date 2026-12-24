@@ -45,7 +45,7 @@ void main() {
     final first = player.speak('か');
     await pumpEventQueue();
     talking!.complete(1);
-    await first;
+    expect(await first, isTrue);
     await player.stop();
     expect(calls, ['speak か']);
   });
@@ -55,7 +55,7 @@ void main() {
     final first = player.speak('か');
     await pumpEventQueue();
     unawaited(player.speak('か'));
-    await first;
+    expect(await first, isFalse);
     await pumpEventQueue();
     expect(calls, ['speak か', 'stop', 'speak か']);
     expect(talking!.isCompleted, isFalse);

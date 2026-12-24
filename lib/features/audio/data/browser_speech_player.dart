@@ -18,8 +18,9 @@ class BrowserSpeechPlayer implements SpeechPlayer {
 
   SpeechSynthesisVoice? _voice;
 
-  /// Completes when the current words have been said or were stopped.
-  Completer<void>? _saying;
+  /// Completes when the current words have been said, or with false when they
+  /// were stopped.
+  Completer<bool>? _saying;
 
   @override
   Future<SpeechCoverage> load() async {
@@ -37,14 +38,14 @@ class BrowserSpeechPlayer implements SpeechPlayer {
   }
 
   @override
-  Future<void> speak(String japanese, {bool slowly = false}) async {
+  Future<bool> speak(String japanese, {bool slowly = false}) async {
     await stop();
     final voice = _voice;
-    if (voice == null) return;
-    final saying = _saying = Completer<void>();
-    // Also called when the browser refuses, or was told to stop.
+    if (voice == null) return false;
+    final saying = _saying = Completer<bool>();
+    // Also called when the browser refuses.
     void finish(Event _) {
-      if (!saying.isCompleted) saying.complete();
+      if (!saying.isCompleted) saying.complete(true);
     }
 
     window.speechSynthesis.speak(
@@ -55,7 +56,7 @@ class BrowserSpeechPlayer implements SpeechPlayer {
         ..onend = finish.toJS
         ..onerror = finish.toJS,
     );
-    await saying.future;
+    return saying.future;
   }
 
   @override
@@ -64,7 +65,7 @@ class BrowserSpeechPlayer implements SpeechPlayer {
     if (saying == null) return;
     _saying = null;
     if (!saying.isCompleted) {
-      saying.complete();
+      saying.complete(false);
       window.speechSynthesis.cancel();
     }
   }

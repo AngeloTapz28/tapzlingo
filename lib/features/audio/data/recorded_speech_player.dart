@@ -57,6 +57,9 @@ class RecordedSpeechPlayer implements SpeechPlayer {
   AudioPlayer? _player;
   Map<String, Recording> _recordings = const {};
 
+  /// Goes up with every request, so that an older one knows it is outdated.
+  int _request = 0;
+
   @override
   Future<SpeechCoverage> load() async {
     _recordings = await loadRecordings(_bundle);
@@ -68,8 +71,10 @@ class RecordedSpeechPlayer implements SpeechPlayer {
   }
 
   @override
-  Future<void> speak(String japanese, {bool slowly = false}) async {
-    await stop();
+  Future<bool> speak(String japanese, {bool slowly = false}) async {
+    final request = ++_request;
+    await _silence();
+    if (request != _request) return false;
     final recording = _recordings[japanese];
     if (recording == null) {
       return _fallback.speak(japanese, slowly: slowly);
@@ -85,12 +90,19 @@ class RecordedSpeechPlayer implements SpeechPlayer {
       await player.play(AssetSource('audio/recordings/${recording.file}'));
       await ended;
     } on Exception {
-      await _fallback.speak(japanese, slowly: slowly);
+      if (request != _request) return false;
+      return _fallback.speak(japanese, slowly: slowly);
     }
+    return request == _request;
   }
 
   @override
-  Future<void> stop() async {
+  Future<void> stop() {
+    _request++;
+    return _silence();
+  }
+
+  Future<void> _silence() async {
     await _player?.stop();
     await _fallback.stop();
   }

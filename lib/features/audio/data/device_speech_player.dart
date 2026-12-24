@@ -39,13 +39,13 @@ class DeviceSpeechPlayer implements SpeechPlayer {
   }
 
   @override
-  Future<void> speak(String japanese, {bool slowly = false}) async {
+  Future<bool> speak(String japanese, {bool slowly = false}) async {
     final request = ++_request;
     try {
       await _silence();
-      if (request != _request) return;
+      if (request != _request) return false;
       await _engine?.setSpeechRate(slowly ? _slowRate : _normalRate);
-      if (request != _request) return;
+      if (request != _request) return false;
       _isSpeaking = true;
       await _engine?.speak(japanese);
     } on PlatformException {
@@ -53,6 +53,7 @@ class DeviceSpeechPlayer implements SpeechPlayer {
     } finally {
       if (request == _request) _isSpeaking = false;
     }
+    return request == _request;
   }
 
   @override

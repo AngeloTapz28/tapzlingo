@@ -90,14 +90,14 @@ void main() {
     final first = player.speak('か');
     await pumpEventQueue();
     var isDone = false;
-    final second = player.speak('か').then((_) => isDone = true);
-    await first;
+    final second = player.speak('か')..then((_) => isDone = true).ignore();
+    expect(await first, isFalse);
     await pumpEventQueue();
     expect(calls, ['か 0.9', 'cancel', 'か 0.9']);
     // The late news about the first must not end the second.
     expect(isDone, isFalse);
     fire(queue.single, 'onend');
-    await second;
+    expect(await second, isTrue);
   });
 
   test('stops once, and only while speaking', () async {
