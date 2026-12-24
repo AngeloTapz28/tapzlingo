@@ -18,8 +18,8 @@ Not done or not checked:
   browser tests ran there as a page: `flutter build web -t test/browser/browser_speech_test.dart`.
 - No native recordings yet (`assets/audio/README.md` says how to add them).
 - No fluent speaker has checked the Japanese.
-- `.github/workflows/build.yml` builds for Android, iPhone and Mac, but none was ever tried on a
-  device. Linux failed to build; that is fixed but not built again yet.
+- `.github/workflows/build.yml` builds for all five platforms. The Android, iPhone, Mac and Linux
+  apps were never tried on a device.
 - No reminder was seen popping up, and nobody has tried the writing exercise by hand.
 
 ## Rules from the brief
