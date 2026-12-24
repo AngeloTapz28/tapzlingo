@@ -1,0 +1,88 @@
+{
+  "lessons": {
+    "kanji-one-five": [
+      {"character":"一","meaning":"one","on":["イチ","イツ"],"kun":["ひとつ"],"level":"N5","words":[{"japanese":"一つ","reading":"ひとつ","romaji":"hitotsu","english":"one thing"},{"japanese":"一月","reading":"いちがつ","romaji":"ichigatsu","english":"January"}]},
+      {"character":"二","meaning":"two","on":["ニ"],"kun":["ふたつ"],"level":"N5","words":[{"japanese":"二つ","reading":"ふたつ","romaji":"futatsu","english":"two things"},{"japanese":"二月","reading":"にがつ","romaji":"nigatsu","english":"February"}]},
+      {"character":"三","meaning":"three","on":["サン"],"kun":["みっつ"],"level":"N5","words":[{"japanese":"三つ","reading":"みっつ","romaji":"mittsu","english":"three things"},{"japanese":"三月","reading":"さんがつ","romaji":"sangatsu","english":"March"}]},
+      {"character":"四","meaning":"four","on":["シ"],"kun":["よん","よっつ"],"level":"N5","words":[{"japanese":"四つ","reading":"よっつ","romaji":"yottsu","english":"four things"},{"japanese":"四月","reading":"しがつ","romaji":"shigatsu","english":"April"}]},
+      {"character":"五","meaning":"five","on":["ゴ"],"kun":["いつつ"],"level":"N5","words":[{"japanese":"五つ","reading":"いつつ","romaji":"itsutsu","english":"five things"},{"japanese":"五月","reading":"ごがつ","romaji":"gogatsu","english":"May"}]}
+    ],
+    "kanji-six-ten": [
+      {"character":"六","meaning":"six","on":["ロク"],"kun":["むっつ"],"level":"N5","words":[{"japanese":"六つ","reading":"むっつ","romaji":"muttsu","english":"six things"},{"japanese":"六月","reading":"ろくがつ","romaji":"rokugatsu","english":"June"}]},
+      {"character":"七","meaning":"seven","on":["シチ"],"kun":["なな","ななつ"],"level":"N5","words":[{"japanese":"七つ","reading":"ななつ","romaji":"nanatsu","english":"seven things"},{"japanese":"七月","reading":"しちがつ","romaji":"shichigatsu","english":"July"}]},
+      {"character":"八","meaning":"eight","on":["ハチ"],"kun":["やっつ"],"level":"N5","words":[{"japanese":"八つ","reading":"やっつ","romaji":"yattsu","english":"eight things"},{"japanese":"八月","reading":"はちがつ","romaji":"hachigatsu","english":"August"}]},
+      {"character":"九","meaning":"nine","on":["キュウ","ク"],"kun":["ここのつ"],"level":"N5","words":[{"japanese":"九つ","reading":"ここのつ","romaji":"kokonotsu","english":"nine things"},{"japanese":"九月","reading":"くがつ","romaji":"kugatsu","english":"September"}]},
+      {"character":"十","meaning":"ten","on":["ジュウ"],"kun":["とお"],"level":"N5","words":[{"japanese":"十","reading":"とお","romaji":"too","english":"ten things"},{"japanese":"十月","reading":"じゅうがつ","romaji":"juugatsu","english":"October"}]}
+    ],
+    "kanji-money": [
+      {"character":"百","meaning":"hundred","on":["ヒャク"],"kun":[],"level":"N5","words":[{"japanese":"百","reading":"ひゃく","romaji":"hyaku","english":"a hundred"},{"japanese":"三百","reading":"さんびゃく","romaji":"sanbyaku","english":"three hundred"}]},
+      {"character":"千","meaning":"thousand","on":["セン"],"kun":["ち"],"level":"N5","words":[{"japanese":"千","reading":"せん","romaji":"sen","english":"a thousand"},{"japanese":"三千","reading":"さんぜん","romaji":"sanzen","english":"three thousand"}]},
+      {"character":"万","meaning":"ten thousand","on":["マン"],"kun":[],"level":"N5","words":[{"japanese":"一万","reading":"いちまん","romaji":"ichiman","english":"ten thousand"},{"japanese":"百万","reading":"ひゃくまん","romaji":"hyakuman","english":"a million"}]},
+      {"character":"円","meaning":"yen, circle","on":["エン"],"kun":["まるい"],"level":"N5","words":[{"japanese":"百円","reading":"ひゃくえん","romaji":"hyakuen","english":"a hundred yen"},{"japanese":"千円","reading":"せんえん","romaji":"sen'en","english":"a thousand yen"}]},
+      {"character":"半","meaning":"half","on":["ハン"],"kun":["なかば"],"level":"N5","words":[{"japanese":"半分","reading":"はんぶん","romaji":"hanbun","english":"half"},{"japanese":"七時半","reading":"しちじはん","romaji":"shichijihan","english":"half past seven"}]}
+    ],
+    "kanji-week-1": [
+      {"character":"日","meaning":"day, sun","on":["ニチ","ジツ"],"kun":["ひ","か"],"level":"N5","words":[{"japanese":"日本","reading":"にほん","romaji":"nihon","english":"Japan"},{"japanese":"日曜日","reading":"にちようび","romaji":"nichiyoubi","english":"Sunday"}]},
+      {"character":"月","meaning":"month, moon","on":["ゲツ","ガツ"],"kun":["つき"],"level":"N5","words":[{"japanese":"月","reading":"つき","romaji":"tsuki","english":"moon"},{"japanese":"月曜日","reading":"げつようび","romaji":"getsuyoubi","english":"Monday"}]},
+      {"character":"火","meaning":"fire","on":["カ"],"kun":["ひ"],"level":"N5","words":[{"japanese":"火","reading":"ひ","romaji":"hi","english":"fire"},{"japanese":"火曜日","reading":"かようび","romaji":"kayoubi","english":"Tuesday"}]},
+      {"character":"水","meaning":"water","on":["スイ"],"kun":["みず"],"level":"N5","words":[{"japanese":"水","reading":"みず","romaji":"mizu","english":"water"},{"japanese":"水曜日","reading":"すいようび","romaji":"suiyoubi","english":"Wednesday"}]},
+      {"character":"木","meaning":"tree","on":["モク","ボク"],"kun":["き"],"level":"N5","words":[{"japanese":"木","reading":"き","romaji":"ki","english":"tree"},{"japanese":"木曜日","reading":"もくようび","romaji":"mokuyoubi","english":"Thursday"}]}
+    ],
+    "kanji-week-2": [
+      {"character":"金","meaning":"gold, money","on":["キン"],"kun":["かね"],"level":"N5","words":[{"japanese":"お金","reading":"おかね","romaji":"okane","english":"money"},{"japanese":"金曜日","reading":"きんようび","romaji":"kin'youbi","english":"Friday"}]},
+      {"character":"土","meaning":"earth, soil","on":["ド","ト"],"kun":["つち"],"level":"N5","words":[{"japanese":"土","reading":"つち","romaji":"tsuchi","english":"soil"},{"japanese":"土曜日","reading":"どようび","romaji":"doyoubi","english":"Saturday"}]},
+      {"character":"年","meaning":"year","on":["ネン"],"kun":["とし"],"level":"N5","words":[{"japanese":"今年","reading":"ことし","romaji":"kotoshi","english":"this year"},{"japanese":"来年","reading":"らいねん","romaji":"rainen","english":"next year"}]},
+      {"character":"時","meaning":"time, hour","on":["ジ"],"kun":["とき"],"level":"N5","words":[{"japanese":"時間","reading":"じかん","romaji":"jikan","english":"time"},{"japanese":"一時","reading":"いちじ","romaji":"ichiji","english":"one o'clock"}]},
+      {"character":"今","meaning":"now","on":["コン"],"kun":["いま"],"level":"N5","words":[{"japanese":"今","reading":"いま","romaji":"ima","english":"now"},{"japanese":"今月","reading":"こんげつ","romaji":"kongetsu","english":"this month"}]}
+    ],
+    "kanji-nature": [
+      {"character":"山","meaning":"mountain","on":["サン"],"kun":["やま"],"level":"N5","words":[{"japanese":"山","reading":"やま","romaji":"yama","english":"mountain"},{"japanese":"火山","reading":"かざん","romaji":"kazan","english":"volcano"}]},
+      {"character":"川","meaning":"river","on":["セン"],"kun":["かわ"],"level":"N5","words":[{"japanese":"川","reading":"かわ","romaji":"kawa","english":"river"},{"japanese":"小川","reading":"おがわ","romaji":"ogawa","english":"stream"}]},
+      {"character":"雨","meaning":"rain","on":["ウ"],"kun":["あめ"],"level":"N5","words":[{"japanese":"雨","reading":"あめ","romaji":"ame","english":"rain"},{"japanese":"大雨","reading":"おおあめ","romaji":"ooame","english":"heavy rain"}]},
+      {"character":"天","meaning":"sky, heaven","on":["テン"],"kun":["あま"],"level":"N5","words":[{"japanese":"天気","reading":"てんき","romaji":"tenki","english":"weather"},{"japanese":"雨天","reading":"うてん","romaji":"uten","english":"rainy weather"}]},
+      {"character":"気","meaning":"spirit, air","on":["キ","ケ"],"kun":[],"level":"N5","words":[{"japanese":"元気","reading":"げんき","romaji":"genki","english":"healthy, lively"},{"japanese":"電気","reading":"でんき","romaji":"denki","english":"electricity, light"}]}
+    ],
+    "kanji-people": [
+      {"character":"人","meaning":"person","on":["ジン","ニン"],"kun":["ひと"],"level":"N5","words":[{"japanese":"人","reading":"ひと","romaji":"hito","english":"person"},{"japanese":"日本人","reading":"にほんじん","romaji":"nihonjin","english":"Japanese person"}]},
+      {"character":"男","meaning":"man","on":["ダン","ナン"],"kun":["おとこ"],"level":"N5","words":[{"japanese":"男の人","reading":"おとこのひと","romaji":"otokonohito","english":"man"},{"japanese":"男の子","reading":"おとこのこ","romaji":"otokonoko","english":"boy"}]},
+      {"character":"女","meaning":"woman","on":["ジョ","ニョ"],"kun":["おんな"],"level":"N5","words":[{"japanese":"女の人","reading":"おんなのひと","romaji":"onnanohito","english":"woman"},{"japanese":"女の子","reading":"おんなのこ","romaji":"onnanoko","english":"girl"}]},
+      {"character":"子","meaning":"child","on":["シ","ス"],"kun":["こ"],"level":"N5","words":[{"japanese":"子供","reading":"こども","romaji":"kodomo","english":"child"},{"japanese":"子犬","reading":"こいぬ","romaji":"koinu","english":"puppy"}]},
+      {"character":"友","meaning":"friend","on":["ユウ"],"kun":["とも"],"level":"N5","words":[{"japanese":"友達","reading":"ともだち","romaji":"tomodachi","english":"friend"},{"japanese":"友人","reading":"ゆうじん","romaji":"yuujin","english":"friend (formal)"}]}
+    ],
+    "kanji-school": [
+      {"character":"父","meaning":"father","on":["フ"],"kun":["ちち"],"level":"N5","words":[{"japanese":"父","reading":"ちち","romaji":"chichi","english":"my father"},{"japanese":"お父さん","reading":"おとうさん","romaji":"otousan","english":"father"}]},
+      {"character":"母","meaning":"mother","on":["ボ"],"kun":["はは"],"level":"N5","words":[{"japanese":"母","reading":"はは","romaji":"haha","english":"my mother"},{"japanese":"お母さん","reading":"おかあさん","romaji":"okaasan","english":"mother"}]},
+      {"character":"先","meaning":"ahead, previous","on":["セン"],"kun":["さき"],"level":"N5","words":[{"japanese":"先生","reading":"せんせい","romaji":"sensei","english":"teacher"},{"japanese":"先月","reading":"せんげつ","romaji":"sengetsu","english":"last month"}]},
+      {"character":"生","meaning":"life, birth","on":["セイ","ショウ"],"kun":["いきる","うまれる"],"level":"N5","words":[{"japanese":"学生","reading":"がくせい","romaji":"gakusei","english":"student"},{"japanese":"人生","reading":"じんせい","romaji":"jinsei","english":"life"}]},
+      {"character":"学","meaning":"study","on":["ガク"],"kun":["まなぶ"],"level":"N5","words":[{"japanese":"学校","reading":"がっこう","romaji":"gakkou","english":"school"},{"japanese":"大学","reading":"だいがく","romaji":"daigaku","english":"university"}]}
+    ],
+    "kanji-places": [
+      {"character":"上","meaning":"up, above","on":["ジョウ"],"kun":["うえ","あがる"],"level":"N5","words":[{"japanese":"上","reading":"うえ","romaji":"ue","english":"top"},{"japanese":"上手","reading":"じょうず","romaji":"jouzu","english":"skilled"}]},
+      {"character":"下","meaning":"down, below","on":["カ","ゲ"],"kun":["した","さがる"],"level":"N5","words":[{"japanese":"下","reading":"した","romaji":"shita","english":"under"},{"japanese":"地下鉄","reading":"ちかてつ","romaji":"chikatetsu","english":"subway"}]},
+      {"character":"左","meaning":"left","on":["サ"],"kun":["ひだり"],"level":"N5","words":[{"japanese":"左","reading":"ひだり","romaji":"hidari","english":"left"},{"japanese":"左手","reading":"ひだりて","romaji":"hidarite","english":"left hand"}]},
+      {"character":"右","meaning":"right","on":["ウ","ユウ"],"kun":["みぎ"],"level":"N5","words":[{"japanese":"右","reading":"みぎ","romaji":"migi","english":"right"},{"japanese":"右手","reading":"みぎて","romaji":"migite","english":"right hand"}]},
+      {"character":"中","meaning":"middle, inside","on":["チュウ"],"kun":["なか"],"level":"N5","words":[{"japanese":"中","reading":"なか","romaji":"naka","english":"inside"},{"japanese":"中国","reading":"ちゅうごく","romaji":"chuugoku","english":"China"}]}
+    ],
+    "kanji-sizes": [
+      {"character":"大","meaning":"big","on":["ダイ","タイ"],"kun":["おおきい"],"level":"N5","words":[{"japanese":"大きい","reading":"おおきい","romaji":"ookii","english":"big"},{"japanese":"大好き","reading":"だいすき","romaji":"daisuki","english":"loved, favorite"}]},
+      {"character":"小","meaning":"small","on":["ショウ"],"kun":["ちいさい","こ"],"level":"N5","words":[{"japanese":"小さい","reading":"ちいさい","romaji":"chiisai","english":"small"},{"japanese":"小学生","reading":"しょうがくせい","romaji":"shougakusei","english":"elementary school student"}]},
+      {"character":"高","meaning":"tall, expensive","on":["コウ"],"kun":["たかい"],"level":"N5","words":[{"japanese":"高い","reading":"たかい","romaji":"takai","english":"tall, expensive"},{"japanese":"高校","reading":"こうこう","romaji":"koukou","english":"high school"}]},
+      {"character":"安","meaning":"cheap, calm","on":["アン"],"kun":["やすい"],"level":"N5","words":[{"japanese":"安い","reading":"やすい","romaji":"yasui","english":"cheap"},{"japanese":"安心","reading":"あんしん","romaji":"anshin","english":"relief"}]},
+      {"character":"新","meaning":"new","on":["シン"],"kun":["あたらしい"],"level":"N5","words":[{"japanese":"新しい","reading":"あたらしい","romaji":"atarashii","english":"new"},{"japanese":"新聞","reading":"しんぶん","romaji":"shinbun","english":"newspaper"}]}
+    ],
+    "kanji-actions": [
+      {"character":"見","meaning":"see","on":["ケン"],"kun":["みる"],"level":"N5","words":[{"japanese":"見る","reading":"みる","romaji":"miru","english":"to see"},{"japanese":"花見","reading":"はなみ","romaji":"hanami","english":"cherry blossom viewing"}]},
+      {"character":"行","meaning":"go","on":["コウ","ギョウ"],"kun":["いく"],"level":"N5","words":[{"japanese":"行く","reading":"いく","romaji":"iku","english":"to go"},{"japanese":"銀行","reading":"ぎんこう","romaji":"ginkou","english":"bank"}]},
+      {"character":"来","meaning":"come","on":["ライ"],"kun":["くる"],"level":"N5","words":[{"japanese":"来る","reading":"くる","romaji":"kuru","english":"to come"},{"japanese":"来月","reading":"らいげつ","romaji":"raigetsu","english":"next month"}]},
+      {"character":"食","meaning":"eat","on":["ショク"],"kun":["たべる"],"level":"N5","words":[{"japanese":"食べる","reading":"たべる","romaji":"taberu","english":"to eat"},{"japanese":"食事","reading":"しょくじ","romaji":"shokuji","english":"meal"}]},
+      {"character":"飲","meaning":"drink","on":["イン"],"kun":["のむ"],"level":"N5","words":[{"japanese":"飲む","reading":"のむ","romaji":"nomu","english":"to drink"},{"japanese":"飲み物","reading":"のみもの","romaji":"nomimono","english":"a drink"}]}
+    ],
+    "kanji-language": [
+      {"character":"本","meaning":"book, origin","on":["ホン"],"kun":["もと"],"level":"N5","words":[{"japanese":"本","reading":"ほん","romaji":"hon","english":"book"},{"japanese":"絵本","reading":"えほん","romaji":"ehon","english":"picture book"}]},
+      {"character":"語","meaning":"language","on":["ゴ"],"kun":["かたる"],"level":"N5","words":[{"japanese":"日本語","reading":"にほんご","romaji":"nihongo","english":"Japanese language"},{"japanese":"英語","reading":"えいご","romaji":"eigo","english":"English language"}]},
+      {"character":"読","meaning":"read","on":["ドク"],"kun":["よむ"],"level":"N5","words":[{"japanese":"読む","reading":"よむ","romaji":"yomu","english":"to read"},{"japanese":"読書","reading":"どくしょ","romaji":"dokusho","english":"reading books"}]},
+      {"character":"書","meaning":"write","on":["ショ"],"kun":["かく"],"level":"N5","words":[{"japanese":"書く","reading":"かく","romaji":"kaku","english":"to write"},{"japanese":"図書館","reading":"としょかん","romaji":"toshokan","english":"library"}]},
+      {"character":"聞","meaning":"hear, ask","on":["ブン","モン"],"kun":["きく"],"level":"N5","words":[{"japanese":"聞く","reading":"きく","romaji":"kiku","english":"to listen, to ask"},{"japanese":"聞こえる","reading":"きこえる","romaji":"kikoeru","english":"to be heard"}]}
+    ]
+  }
+}

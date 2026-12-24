@@ -1,0 +1,174 @@
+{
+  "version": 8,
+  "course": {"id":"ja-beginner","title":"Japanese for beginners"},
+  "units": [
+    {"id":"hira-1","stage":"hiragana","title":"First day of class","subtitle":"Vowels and the first three rows of hiragana", "lessons": [
+      {"id":"hira-a","title":"The five vowels","subtitle":"The sounds every other character is built on","xp":10,"kana":[["あ","a"],["い","i"],["う","u"],["え","e"],["お","o"]]},
+      {"id":"hira-ka","title":"The K row","subtitle":"Add a K to each vowel","xp":10,"kana":[["か","ka"],["き","ki"],["く","ku"],["け","ke"],["こ","ko"]]},
+      {"id":"hira-sa","title":"The S row","subtitle":"Watch out for shi","xp":10,"kana":[["さ","sa"],["し","shi"],["す","su"],["せ","se"],["そ","so"]]},
+      {"id":"hira-ta","title":"The T row","subtitle":"Two surprises: chi and tsu","xp":10,"kana":[["た","ta"],["ち","chi"],["つ","tsu"],["て","te"],["と","to"]]}
+    ]},
+    {"id":"hira-2","stage":"hiragana","title":"Finding your rhythm","subtitle":"Three more rows of hiragana", "lessons": [
+      {"id":"hira-na","title":"The N row","subtitle":"Five regular sounds","xp":10,"kana":[["な","na"],["に","ni"],["ぬ","nu"],["ね","ne"],["の","no"]]},
+      {"id":"hira-ha","title":"The H row","subtitle":"Meet fu, softer than an English F","xp":10,"kana":[["は","ha"],["ひ","hi"],["ふ","fu"],["へ","he"],["ほ","ho"]]},
+      {"id":"hira-ma","title":"The M row","subtitle":"Tell ma apart from ho","xp":10,"kana":[["ま","ma"],["み","mi"],["む","mu"],["め","me"],["も","mo"]]}
+    ]},
+    {"id":"hira-3","stage":"hiragana","title":"The home stretch","subtitle":"The last eleven basic hiragana", "lessons": [
+      {"id":"hira-ya","title":"The Y row","subtitle":"Only three characters","xp":10,"kana":[["や","ya"],["ゆ","yu"],["よ","yo"]]},
+      {"id":"hira-ra","title":"The R row","subtitle":"A light tap, between R and L","xp":10,"kana":[["ら","ra"],["り","ri"],["る","ru"],["れ","re"],["ろ","ro"]]},
+      {"id":"hira-wa","title":"Wa, wo and n","subtitle":"The final three","xp":10,"kana":[["わ","wa"],["を","o (wo)"],["ん","n"]]}
+    ]},
+    {"id":"hira-4","stage":"hiragana","title":"Finding your voice","subtitle":"Small marks that change the sound", "lessons": [
+      {"id":"hira-ga","title":"The G row","subtitle":"Two small strokes turn か into が","xp":10,"kana":[["が","ga"],["ぎ","gi"],["ぐ","gu"],["げ","ge"],["ご","go"]]},
+      {"id":"hira-za","title":"The Z row","subtitle":"S becomes Z, and shi becomes ji","xp":10,"kana":[["ざ","za"],["じ","ji"],["ず","zu"],["ぜ","ze"],["ぞ","zo"]]},
+      {"id":"hira-da","title":"The D row","subtitle":"ぢ and づ are rare, and sound like じ and ず","xp":10,"kana":[["だ","da"],["ぢ","ji (di)"],["づ","zu (du)"],["で","de"],["ど","do"]]},
+      {"id":"hira-ba","title":"The B row","subtitle":"The same two strokes turn H into B","xp":10,"kana":[["ば","ba"],["び","bi"],["ぶ","bu"],["べ","be"],["ぼ","bo"]]},
+      {"id":"hira-pa","title":"The P row","subtitle":"A small circle turns H into P","xp":10,"kana":[["ぱ","pa"],["ぴ","pi"],["ぷ","pu"],["ぺ","pe"],["ぽ","po"]]}
+    ]},
+    {"id":"hira-5","stage":"hiragana","title":"Working in pairs","subtitle":"Two characters, one beat", "lessons": [
+      {"id":"hira-kya","title":"Kya and sha","subtitle":"A small ゃ, ゅ or ょ joins the sound before it","xp":10,"kana":[["きゃ","kya"],["きゅ","kyu"],["きょ","kyo"],["しゃ","sha"],["しゅ","shu"],["しょ","sho"]]},
+      {"id":"hira-cha","title":"Cha and nya","subtitle":"Said as one beat, not two","xp":10,"kana":[["ちゃ","cha"],["ちゅ","chu"],["ちょ","cho"],["にゃ","nya"],["にゅ","nyu"],["にょ","nyo"]]},
+      {"id":"hira-hya","title":"Hya and mya","subtitle":"Keep the small character small","xp":10,"kana":[["ひゃ","hya"],["ひゅ","hyu"],["ひょ","hyo"],["みゃ","mya"],["みゅ","myu"],["みょ","myo"]]},
+      {"id":"hira-rya","title":"Rya and gya","subtitle":"Two strokes still turn K into G","xp":10,"kana":[["りゃ","rya"],["りゅ","ryu"],["りょ","ryo"],["ぎゃ","gya"],["ぎゅ","gyu"],["ぎょ","gyo"]]},
+      {"id":"hira-ja","title":"Ja and bya","subtitle":"じゃ is read ja","xp":10,"kana":[["じゃ","ja"],["じゅ","ju"],["じょ","jo"],["びゃ","bya"],["びゅ","byu"],["びょ","byo"]]},
+      {"id":"hira-pya","title":"The last three","subtitle":"Finish the hiragana pairs","xp":10,"kana":[["ぴゃ","pya"],["ぴゅ","pyu"],["ぴょ","pyo"]]}
+    ]},
+    {"id":"hira-6","stage":"hiragana","title":"A silent beat","subtitle":"Small っ, a beat without a sound", "lessons": [
+      {"id":"hira-small-tsu","title":"The small っ","subtitle":"The little stop in words like きって","xp":10,"sound":true}
+    ]},
+    {"id":"kata-1","stage":"katakana","title":"New semester","subtitle":"Katakana, used for words from abroad", "lessons": [
+      {"id":"kata-a","title":"Katakana vowels","subtitle":"The same five sounds in sharper strokes","xp":10,"kana":[["ア","a"],["イ","i"],["ウ","u"],["エ","e"],["オ","o"]]},
+      {"id":"kata-ka","title":"The K row","subtitle":"カ and キ look like their hiragana","xp":10,"kana":[["カ","ka"],["キ","ki"],["ク","ku"],["ケ","ke"],["コ","ko"]]},
+      {"id":"kata-sa","title":"The S row","subtitle":"Do not mix up シ with ツ","xp":10,"kana":[["サ","sa"],["シ","shi"],["ス","su"],["セ","se"],["ソ","so"]]},
+      {"id":"kata-ta","title":"The T row","subtitle":"ツ falls from the top, シ from the side","xp":10,"kana":[["タ","ta"],["チ","chi"],["ツ","tsu"],["テ","te"],["ト","to"]]}
+    ]},
+    {"id":"kata-2","stage":"katakana","title":"Halfway there","subtitle":"Three more rows of katakana", "lessons": [
+      {"id":"kata-na","title":"The N row","subtitle":"ノ is a single stroke","xp":10,"kana":[["ナ","na"],["ニ","ni"],["ヌ","nu"],["ネ","ne"],["ノ","no"]]},
+      {"id":"kata-ha","title":"The H row","subtitle":"ヘ is almost the same as hiragana へ","xp":10,"kana":[["ハ","ha"],["ヒ","hi"],["フ","fu"],["ヘ","he"],["ホ","ho"]]},
+      {"id":"kata-ma","title":"The M row","subtitle":"Quick, angular shapes","xp":10,"kana":[["マ","ma"],["ミ","mi"],["ム","mu"],["メ","me"],["モ","mo"]]}
+    ]},
+    {"id":"kata-3","stage":"katakana","title":"The last bell","subtitle":"The final eleven basic katakana", "lessons": [
+      {"id":"kata-ya","title":"The Y row","subtitle":"Only three characters again","xp":10,"kana":[["ヤ","ya"],["ユ","yu"],["ヨ","yo"]]},
+      {"id":"kata-ra","title":"The R row","subtitle":"リ looks like its hiragana","xp":10,"kana":[["ラ","ra"],["リ","ri"],["ル","ru"],["レ","re"],["ロ","ro"]]},
+      {"id":"kata-wa","title":"Wa, wo and n","subtitle":"Tell ン apart from ソ","xp":10,"kana":[["ワ","wa"],["ヲ","o (wo)"],["ン","n"]]}
+    ]},
+    {"id":"kata-4","stage":"katakana","title":"Speaking up","subtitle":"The same small marks in katakana", "lessons": [
+      {"id":"kata-ga","title":"The G row","subtitle":"Two small strokes turn カ into ガ","xp":10,"kana":[["ガ","ga"],["ギ","gi"],["グ","gu"],["ゲ","ge"],["ゴ","go"]]},
+      {"id":"kata-za","title":"The Z row","subtitle":"シ becomes ジ, read ji","xp":10,"kana":[["ザ","za"],["ジ","ji"],["ズ","zu"],["ゼ","ze"],["ゾ","zo"]]},
+      {"id":"kata-da","title":"The D row","subtitle":"ヂ and ヅ are very rare","xp":10,"kana":[["ダ","da"],["ヂ","ji (di)"],["ヅ","zu (du)"],["デ","de"],["ド","do"]]},
+      {"id":"kata-ba","title":"The B row","subtitle":"ハ with two strokes is バ","xp":10,"kana":[["バ","ba"],["ビ","bi"],["ブ","bu"],["ベ","be"],["ボ","bo"]]},
+      {"id":"kata-pa","title":"The P row","subtitle":"A small circle, as in パン (bread)","xp":10,"kana":[["パ","pa"],["ピ","pi"],["プ","pu"],["ペ","pe"],["ポ","po"]]}
+    ]},
+    {"id":"kata-5","stage":"katakana","title":"Team project","subtitle":"The same pairs in katakana", "lessons": [
+      {"id":"kata-kya","title":"Kya and sha","subtitle":"The small ャ, ュ and ョ work the same way","xp":10,"kana":[["キャ","kya"],["キュ","kyu"],["キョ","kyo"],["シャ","sha"],["シュ","shu"],["ショ","sho"]]},
+      {"id":"kata-cha","title":"Cha and nya","subtitle":"チャ as in チャンス (chance)","xp":10,"kana":[["チャ","cha"],["チュ","chu"],["チョ","cho"],["ニャ","nya"],["ニュ","nyu"],["ニョ","nyo"]]},
+      {"id":"kata-hya","title":"Hya and mya","subtitle":"Say each pair in one beat","xp":10,"kana":[["ヒャ","hya"],["ヒュ","hyu"],["ヒョ","hyo"],["ミャ","mya"],["ミュ","myu"],["ミョ","myo"]]},
+      {"id":"kata-rya","title":"Rya and gya","subtitle":"Two strokes still turn K into G","xp":10,"kana":[["リャ","rya"],["リュ","ryu"],["リョ","ryo"],["ギャ","gya"],["ギュ","gyu"],["ギョ","gyo"]]},
+      {"id":"kata-ja","title":"Ja and bya","subtitle":"ジュ as in ジュース (juice)","xp":10,"kana":[["ジャ","ja"],["ジュ","ju"],["ジョ","jo"],["ビャ","bya"],["ビュ","byu"],["ビョ","byo"]]},
+      {"id":"kata-pya","title":"The last three","subtitle":"Finish the katakana pairs","xp":10,"kana":[["ピャ","pya"],["ピュ","pyu"],["ピョ","pyo"]]}
+    ]},
+    {"id":"kata-6","stage":"katakana","title":"Keeping the beat","subtitle":"Long vowels and silent beats in katakana", "lessons": [
+      {"id":"kata-long","title":"The long mark ー","subtitle":"Hold the vowel for one more beat","xp":10,"sound":true},
+      {"id":"kata-small-tsu","title":"The small ッ","subtitle":"The same silent beat in katakana","xp":10,"sound":true}
+    ]},
+    {"id":"words-greetings","stage":"words","icon":"greetings","title":"Greetings","subtitle":"Hello, thank you and other everyday phrases", "lessons": [
+      {"id":"words-greetings-1","title":"Hello and goodbye","subtitle":"For any time of day","xp":10,"words":["ohayou","konnichiwa","konbanwa","sayounara","oyasumi"]},
+      {"id":"words-greetings-2","title":"Thanks and sorry","subtitle":"The words you will use most","xp":10,"words":["arigatou","douitashimashite","sumimasen","gomennasai","onegaishimasu"]},
+      {"id":"words-greetings-3","title":"Meeting people","subtitle":"First conversations","xp":10,"words":["hai","iie","hajimemashite","yoroshiku","douzo"]}
+    ]},
+    {"id":"words-numbers","stage":"words","icon":"numbers","title":"Numbers","subtitle":"Count from zero to ten thousand", "lessons": [
+      {"id":"words-numbers-1","title":"One to five","subtitle":"Start counting","xp":10,"words":["ichi","ni","san","yon","go"]},
+      {"id":"words-numbers-2","title":"Six to ten","subtitle":"Finish the first ten","xp":10,"words":["roku","nana","hachi","kyuu","juu"]},
+      {"id":"words-numbers-3","title":"Bigger numbers","subtitle":"Hundreds, thousands and beyond","xp":10,"words":["zero","nijuu","hyaku","sen","man"]}
+    ]},
+    {"id":"words-calendar","stage":"words","icon":"calendar","title":"Days and months","subtitle":"Talk about when things happen", "lessons": [
+      {"id":"words-calendar-1","title":"Monday to Thursday","subtitle":"Every weekday ends in youbi","xp":10,"words":["getsuyoubi","kayoubi","suiyoubi","mokuyoubi"]},
+      {"id":"words-calendar-2","title":"The weekend and today","subtitle":"Yesterday, today and tomorrow","xp":10,"words":["kinyoubi","doyoubi","nichiyoubi","kyou","ashita","kinou"]},
+      {"id":"words-calendar-3","title":"January to June","subtitle":"Numbers plus gatsu","xp":10,"words":["ichigatsu","nigatsu","sangatsu","shigatsu","gogatsu","rokugatsu"]},
+      {"id":"words-calendar-4","title":"July to December","subtitle":"The rest of the year","xp":10,"words":["shichigatsu","hachigatsu","kugatsu","juugatsu","juuichigatsu","juunigatsu"]}
+    ]},
+    {"id":"words-family","stage":"words","icon":"family","title":"Family","subtitle":"Words for the people close to you", "lessons": [
+      {"id":"words-family-1","title":"My family","subtitle":"How to speak about your own relatives","xp":10,"words":["haha","chichi","ani","ane","otouto","imouto"]},
+      {"id":"words-family-2","title":"Family and friends","subtitle":"Polite words, children and friends","xp":10,"words":["kazoku","okaasan","otousan","kodomo","tomodachi"]}
+    ]},
+    {"id":"words-food","stage":"words","icon":"food","title":"Food","subtitle":"Meals, drinks and fruit", "lessons": [
+      {"id":"words-food-1","title":"At the table","subtitle":"Everyday foods","xp":10,"words":["gohan","pan","niku","sakana","tamago","yasai"]},
+      {"id":"words-food-2","title":"Drinks","subtitle":"Order something to drink","xp":10,"words":["mizu","ocha","koohii","gyuunyuu","juusu"]},
+      {"id":"words-food-3","title":"Fruit","subtitle":"Sweet and simple","xp":10,"words":["kudamono","ringo","banana","mikan","ichigo"]}
+    ]},
+    {"id":"words-animals","stage":"words","icon":"animals","title":"Animals","subtitle":"Pets, farm animals and wild animals", "lessons": [
+      {"id":"words-animals-1","title":"Close to home","subtitle":"Animals you might meet","xp":10,"words":["inu","neko","tori","uma","ushi"]},
+      {"id":"words-animals-2","title":"At the zoo","subtitle":"Bigger and wilder","xp":10,"words":["usagi","zou","raion","kuma","saru"]}
+    ]},
+    {"id":"words-colors","stage":"words","icon":"colors","title":"Colors","subtitle":"Describe what you see", "lessons": [
+      {"id":"words-colors-1","title":"First colors","subtitle":"The five most common","xp":10,"words":["aka","ao","shiro","kuro","kiiro"]},
+      {"id":"words-colors-2","title":"More colors","subtitle":"Including some in katakana","xp":10,"words":["midori","chairo","pinku","murasaki","orenji"]}
+    ]},
+    {"id":"words-places","stage":"words","icon":"places","title":"Places","subtitle":"Find your way around town", "lessons": [
+      {"id":"words-places-1","title":"Around town","subtitle":"Home, school and the station","xp":10,"words":["ie","gakkou","eki","mise","byouin"]},
+      {"id":"words-places-2","title":"Out and about","subtitle":"Where to eat, stay and walk","xp":10,"words":["resutoran","ginkou","kouen","hoteru","yuubinkyoku"]}
+    ]},
+    {"id":"words-transport","stage":"words","icon":"transport","title":"Transportation","subtitle":"Get from place to place", "lessons": [
+      {"id":"words-transport-1","title":"On the ground","subtitle":"Trains, buses and bicycles","xp":10,"words":["densha","basu","kuruma","jitensha"]},
+      {"id":"words-transport-2","title":"Longer trips","subtitle":"By air, sea and bullet train","xp":10,"words":["hikouki","takushii","chikatetsu","fune","shinkansen"]}
+    ]},
+    {"id":"words-objects","stage":"words","icon":"objects","title":"Everyday objects","subtitle":"Things in your bag and on your desk", "lessons": [
+      {"id":"words-objects-1","title":"In your bag","subtitle":"Things you carry","xp":10,"words":["hon","pen","kaban","tokei","sumaho"]},
+      {"id":"words-objects-2","title":"Around the room","subtitle":"Furniture and essentials","xp":10,"words":["tsukue","isu","kagi","kasa","okane"]}
+    ]},
+    {"id":"grammar-1","stage":"grammar","title":"Building sentences","subtitle":"Say what things are, ask, and act", "lessons": [
+      {"id":"grammar-desu","title":"A is B","subtitle":"Your first full sentence","xp":10,"grammar":true},
+      {"id":"grammar-ka","title":"Asking questions","subtitle":"One small word at the end","xp":10,"grammar":true},
+      {"id":"grammar-masu","title":"The verb comes last","subtitle":"How a sentence is built","xp":10,"grammar":true},
+      {"id":"grammar-o","title":"The object marker","subtitle":"What the action is done to","xp":10,"grammar":true}
+    ]},
+    {"id":"grammar-2","stage":"grammar","title":"Small words, big jobs","subtitle":"が, に and で show how words belong together", "lessons": [
+      {"id":"grammar-ga","title":"There is, and I like","subtitle":"What exists, and what you like","xp":10,"grammar":true},
+      {"id":"grammar-ni","title":"When, and where to","subtitle":"Times and destinations","xp":10,"grammar":true},
+      {"id":"grammar-ni-place","title":"Where things are","subtitle":"On, in and at","xp":10,"grammar":true},
+      {"id":"grammar-de","title":"Where you do it, and how","subtitle":"Places, tools and transport","xp":10,"grammar":true}
+    ]},
+    {"id":"grammar-3","stage":"grammar","title":"Not today, but yesterday","subtitle":"Negatives and the past", "lessons": [
+      {"id":"grammar-masen","title":"Saying no with verbs","subtitle":"From ます to ません","xp":10,"grammar":true},
+      {"id":"grammar-ja-arimasen","title":"Saying no with です","subtitle":"From です to じゃありません","xp":10,"grammar":true},
+      {"id":"grammar-mashita","title":"Yesterday: verbs","subtitle":"From ます to ました","xp":10,"grammar":true},
+      {"id":"grammar-deshita","title":"Yesterday: です","subtitle":"From です to でした","xp":10,"grammar":true}
+    ]},
+    {"id":"kanji-1","stage":"kanji","title":"Your first kanji","subtitle":"JLPT N5: numbers and money", "lessons": [
+      {"id":"kanji-one-five","title":"One to five","subtitle":"Count the strokes: 一, 二 and 三 are easy","xp":10,"kanji":true},
+      {"id":"kanji-six-ten","title":"Six to ten","subtitle":"The rest of the first ten","xp":10,"kanji":true},
+      {"id":"kanji-money","title":"Big numbers and money","subtitle":"Read a price tag","xp":10,"kanji":true}
+    ]},
+    {"id":"kanji-2","stage":"kanji","title":"The world outside","subtitle":"JLPT N5: days, time and nature", "lessons": [
+      {"id":"kanji-week-1","title":"Sun, moon and elements","subtitle":"The first days of the week","xp":10,"kanji":true},
+      {"id":"kanji-week-2","title":"Time","subtitle":"Finish the week, then tell the time","xp":10,"kanji":true},
+      {"id":"kanji-nature","title":"Outdoors","subtitle":"Mountains, rivers and weather","xp":10,"kanji":true}
+    ]},
+    {"id":"kanji-3","stage":"kanji","title":"People and places","subtitle":"JLPT N5: family, school and directions", "lessons": [
+      {"id":"kanji-people","title":"People","subtitle":"人 is a person walking","xp":10,"kanji":true},
+      {"id":"kanji-school","title":"Family and school","subtitle":"Parents, teachers and students","xp":10,"kanji":true},
+      {"id":"kanji-places","title":"Where things are","subtitle":"Up, down and in between","xp":10,"kanji":true}
+    ]},
+    {"id":"kanji-4","stage":"kanji","title":"Getting things done","subtitle":"JLPT N5: describing and doing", "lessons": [
+      {"id":"kanji-sizes","title":"Describing things","subtitle":"Big, small, new and cheap","xp":10,"kanji":true},
+      {"id":"kanji-actions","title":"Everyday actions","subtitle":"Go, come, see, eat and drink","xp":10,"kanji":true},
+      {"id":"kanji-language","title":"Books and language","subtitle":"Read, write and listen","xp":10,"kanji":true}
+    ]},
+    {"id":"talk-u1","stage":"conversations","icon":"talk","title":"Nice to meet you","subtitle":"First words with new people", "lessons": [
+      {"id":"talk-introduce","title":"Introducing yourself","subtitle":"Your name, your country, your job","xp":10,"dialogue":true},
+      {"id":"talk-neighbor","title":"Morning small talk","subtitle":"Greetings and the weather","xp":10,"dialogue":true},
+      {"id":"talk-understand","title":"When you do not understand","subtitle":"Ask someone to slow down","xp":10,"dialogue":true}
+    ]},
+    {"id":"talk-u2","stage":"conversations","icon":"travel","title":"Around town","subtitle":"Directions, tickets and buses", "lessons": [
+      {"id":"talk-directions","title":"Asking for directions","subtitle":"Straight on, left and right","xp":10,"dialogue":true},
+      {"id":"talk-tickets","title":"Buying a ticket","subtitle":"One way or round trip","xp":10,"dialogue":true},
+      {"id":"talk-bus","title":"Taking the bus","subtitle":"Find the right bus and stop","xp":10,"dialogue":true}
+    ]},
+    {"id":"talk-u3","stage":"conversations","icon":"shop","title":"Eating, shopping and plans","subtitle":"A day out in Japan", "lessons": [
+      {"id":"talk-restaurant","title":"Ordering food","subtitle":"From the menu to the order","xp":10,"dialogue":true},
+      {"id":"talk-price","title":"Asking the price","subtitle":"Too expensive, or just right","xp":10,"dialogue":true},
+      {"id":"talk-clothes","title":"Shopping for clothes","subtitle":"Color, size and trying it on","xp":10,"dialogue":true},
+      {"id":"talk-plans","title":"Making plans","subtitle":"Meet a friend on Saturday","xp":10,"dialogue":true}
+    ]}
+  ]
+}
