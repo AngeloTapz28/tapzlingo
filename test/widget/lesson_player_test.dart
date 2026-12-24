@@ -189,6 +189,63 @@ void main() {
     expect(robot.session.moves, before + 1);
   });
 
+  group('a double click', () {
+    /// Two clicks as fast as a hand makes them. The second is only dealt with
+    /// a second later, as when the device is busy drawing.
+    Future<void> doubleClick(WidgetTester tester, String button) async {
+      final place = tester.getCenter(find.widgetWithText(FilledButton, button));
+      for (final time in const [
+        Duration(seconds: 100),
+        Duration(seconds: 100, milliseconds: 150),
+      ]) {
+        final click = await tester.createGesture();
+        await click.down(place, timeStamp: time);
+        await click.up(timeStamp: time);
+        await settle(tester);
+      }
+    }
+
+    testWidgets('does not skip a new character', (tester) async {
+      await pumpApp(tester, db);
+      final robot = LessonRobot(tester);
+      await robot.open('hira-a');
+      await doubleClick(tester, 'Got it');
+      expect(robot.session.moves, 1);
+      expect(robot.session.current, isA<Introduction>());
+      // The button works again right after.
+      await robot.press('Got it');
+      expect(robot.session.moves, 2);
+    });
+
+    testWidgets('leaves the Enter key working', (tester) async {
+      await pumpApp(tester, db);
+      final robot = LessonRobot(tester);
+      await robot.open('hira-a');
+      await doubleClick(tester, 'Got it');
+      expect(robot.session.moves, 1);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await settle(tester);
+      expect(robot.session.moves, 2);
+    });
+
+    testWidgets('does not skip the verdict or what follows it', (tester) async {
+      await pumpApp(tester, db);
+      final robot = LessonRobot(tester);
+      await robot.open('hira-a');
+      await robot.playUntil(ExerciseKind.multipleChoice);
+      await tester.sendKeyEvent(LogicalKeyboardKey.digit1, character: '1');
+      await tester.pump();
+      await doubleClick(tester, 'Check');
+      expect(robot.session.phase, SessionPhase.feedback);
+      await robot.press('Continue');
+      await robot.answer();
+      final before = robot.session.moves;
+      await doubleClick(tester, 'Continue');
+      expect(robot.session.moves, before + 1);
+      expect(robot.session.current, isA<Introduction>());
+    });
+  });
+
   testWidgets('keys still work after the focus was lost', (tester) async {
     await pumpApp(tester, db);
     final robot = LessonRobot(tester);
@@ -255,6 +312,8 @@ void main() {
       final robot = LessonRobot(tester);
       await robot.open('talk-plans');
       expect(find.text('Play the conversation'), findsNothing);
+      expect(find.text('Read the conversation'), findsOneWidget);
+      expect(find.text('Read and listen'), findsNothing);
       expect(find.text('Yuki'), findsNWidgets(4));
       expect(find.text('You'), findsNWidgets(4));
     });
@@ -283,8 +342,37 @@ void main() {
         await robot.draw(stroke);
       }
       await settle(tester);
+      expect(find.textContaining('2 slips along the way'), findsOneWidget);
+    });
+
+    testWidgets('too many slips never read as praise or as pairs', (
+      tester,
+    ) async {
+      final robot = await open(tester);
+      await robot.answer(correct: false);
+      expect(find.text('Keep practicing'), findsOneWidget);
+      expect(find.text('All strokes done'), findsOneWidget);
+      expect(find.text('Well written!'), findsNothing);
+      expect(find.text('All matched'), findsNothing);
+    });
+
+    testWidgets('a stray tap is not a mistake', (tester) async {
+      final robot = await open(tester);
+      final exercise = robot.session.current as WritingExercise;
+      for (var i = 0; i < 3; i++) {
+        await robot.draw(
+          const Stroke([(x: 1000, y: 1000), (x: 1010, y: 1005)]),
+        );
+      }
+      expect(find.textContaining('Stroke 1 of'), findsOneWidget);
+      expect(find.text('Not quite. Try that stroke again.'), findsNothing);
+      for (final stroke in exercise.strokes) {
+        await robot.draw(stroke);
+      }
+      await settle(tester);
       expect(find.text('Well written!'), findsOneWidget);
-      expect(find.textContaining('2 strokes had to be tried'), findsOneWidget);
+      expect(find.text('Correct!'), findsOneWidget);
+      expect(find.textContaining('along the way'), findsNothing);
     });
 
     testWidgets('drawing does not scroll the page', (tester) async {

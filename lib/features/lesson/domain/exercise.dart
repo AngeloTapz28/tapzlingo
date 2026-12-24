@@ -86,6 +86,7 @@ class Grade {
     required this.solution,
     this.explanation,
     this.askAgain = true,
+    this.missTitle = 'Not quite',
   });
 
   final bool isCorrect;
@@ -98,6 +99,9 @@ class Grade {
 
   /// Whether a wrong answer brings the question back later in the lesson.
   final bool askAgain;
+
+  /// The heading when the answer was not right.
+  final String missTitle;
 }
 
 /// [A] is the form an answer takes, such as the index of a choice.
@@ -179,6 +183,7 @@ class MatchExercise extends Exercise<int> {
       _ => '$slips wrong tries along the way.',
     },
     askAgain: false,
+    missTitle: 'All matched',
   );
 }
 
@@ -261,7 +266,7 @@ class Flashcard extends Exercise<bool> {
 }
 
 /// Writing a character. Each stroke is judged as it is drawn, so what is left
-/// to grade is how many had to be tried again.
+/// to grade is how many slips there were: wrong tries and requests for help.
 class WritingExercise extends Exercise<int> {
   const WritingExercise({
     required this.character,
@@ -332,9 +337,10 @@ class WritingExercise extends Exercise<int> {
     solution: solution,
     explanation: misses == 0
         ? null
-        : '${misses == 1 ? '1 stroke' : '$misses strokes'} had to be tried '
-              'again. Watch the order and the direction.',
+        : '${misses == 1 ? 'One slip' : '$misses slips'} along the way. '
+              'Watch the order and the direction.',
     // The help along the way was already the correction.
     askAgain: false,
+    missTitle: 'Keep practicing',
   );
 }

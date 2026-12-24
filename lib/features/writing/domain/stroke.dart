@@ -25,6 +25,9 @@ class Stroke {
       _distance(points.first, points.last) < size * 0.05 &&
       length > size * 0.14;
 
+  /// A touch that hardly moved: a slip of the hand rather than a try.
+  bool get isTap => length < size * 0.05;
+
   double get length {
     var total = 0.0;
     for (var i = 1; i < points.length; i++) {

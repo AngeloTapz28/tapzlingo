@@ -236,6 +236,38 @@ void main() {
     expect(accepted, isNot(contains('ぢzu')));
   });
 
+  test('a word shown in kana cannot be answered by copying it', () {
+    final prompts = <bool>{};
+    for (final showRomaji in [true, false]) {
+      for (final lesson in course.lessons.where((l) => l.words.isNotEmpty)) {
+        for (var seed = 0; seed < 25; seed++) {
+          final steps = LessonBuilder(
+            course: course,
+            lesson: lesson,
+            random: Random(seed),
+            canSay: (_) => false,
+            showRomaji: showRomaji,
+          ).build();
+          for (final step in steps.whereType<TypeExercise>()) {
+            final word = lesson.words.firstWhere(
+              (word) => word.reviewId == step.item,
+            );
+            prompts.add(word.needsReading);
+            expect(step.grade(step.prompt).isCorrect, isFalse);
+            expect(step.grade(word.romaji).isCorrect, isTrue);
+            // Kana still answers a word written with kanji.
+            expect(step.grade(word.reading).isCorrect, word.needsReading);
+            expect(step.acceptsKana, word.needsReading);
+            // The answer shown is one that would have been accepted.
+            final shown = step.solution.split('"')[1];
+            expect(step.grade(shown).isCorrect, isTrue, reason: shown);
+          }
+        }
+      }
+    }
+    expect(prompts, {true, false});
+  });
+
   test('everything is introduced before it is asked, on the first visit', () {
     for (final (lesson, steps) in everyLesson(false)) {
       final met = <String>{};

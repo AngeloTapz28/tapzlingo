@@ -87,6 +87,28 @@ class _PlayingState extends ConsumerState<_Playing> {
   final _focus = FocusNode(debugLabel: 'lesson');
   late final SpeechPlayer _speech;
 
+  /// When the latest press began, until a button has used it, and when the
+  /// latest press that a button used began. These are the times of the presses
+  /// themselves, so a slow device that falls behind cannot tell them wrong.
+  Duration? _pressedAt;
+  Duration? _usedAt;
+  static const _doubleClick = Duration(milliseconds: 400);
+
+  /// Whether this is the second half of a double click. It would press a
+  /// button on a screen the learner has not seen yet. Keys and screen readers
+  /// press nothing, so they always get through.
+  bool _isSecondClick() {
+    final pressedAt = _pressedAt;
+    if (pressedAt == null) return false;
+    final usedAt = _usedAt;
+    _pressedAt = null;
+    _usedAt = pressedAt;
+    if (usedAt == null) return false;
+    // Zero means that the device does not say when presses happen.
+    final gap = pressedAt - usedAt;
+    return gap > Duration.zero && gap < _doubleClick;
+  }
+
   /// The answer being put together: an index, tile order or typed text.
   Object? _answer;
 
@@ -142,6 +164,14 @@ class _PlayingState extends ConsumerState<_Playing> {
 
   /// What the main button does now, or null when there is nothing to check.
   VoidCallback? get _primary {
+    final action = _action;
+    if (action == null) return null;
+    return () {
+      if (!_isSecondClick()) action();
+    };
+  }
+
+  VoidCallback? get _action {
     if (_isGraded) return widget.player.next;
     final answer = _answer;
     return switch (_session.current) {
@@ -176,7 +206,7 @@ class _PlayingState extends ConsumerState<_Playing> {
     final key = event.logicalKey;
     if (key == LogicalKeyboardKey.enter ||
         key == LogicalKeyboardKey.numpadEnter) {
-      final action = _primary;
+      final action = _action;
       if (action == null) return KeyEventResult.ignored;
       action();
       return KeyEventResult.handled;
@@ -251,45 +281,52 @@ class _PlayingState extends ConsumerState<_Playing> {
     onPopInvokedWithResult: (didPop, _) {
       if (!didPop) _leave();
     },
-    child: Column(
-      children: [
-        SafeArea(
-          bottom: false,
-          child: _Header(session: _session, onClose: _leave),
-        ),
-        Expanded(
-          child: Focus(
-            focusNode: _focus,
-            autofocus: true,
-            onKeyEvent: _onKey,
-            child: Column(
-              children: [
-                Expanded(child: _content(context)),
-                if (_session.current is Flashcard && _isFlipped)
-                  FlashcardButtons(onRate: _rate)
-                else
-                  LessonFooter(
-                    label: switch (_session.current) {
-                      _ when _isGraded => 'Continue',
-                      Introduction() ||
-                      Explanation() ||
-                      Conversation() => 'Got it',
-                      Flashcard() => 'Show answer',
-                      MatchExercise() || WritingExercise() => null,
-                      _ => 'Check',
-                    },
-                    onPressed: _primary,
-                    grade: _session.grade,
-                    spoken: switch (_session.current) {
-                      final Exercise<Object?> exercise => exercise.spoken,
-                      _ => null,
-                    },
-                  ),
-              ],
+    child: Listener(
+      onPointerDown: (event) => _pressedAt = event.timeStamp,
+      child: Column(
+        children: [
+          SafeArea(
+            bottom: false,
+            child: _Header(session: _session, onClose: _leave),
+          ),
+          Expanded(
+            child: Focus(
+              focusNode: _focus,
+              autofocus: true,
+              onKeyEvent: _onKey,
+              child: Column(
+                children: [
+                  Expanded(child: _content(context)),
+                  if (_session.current is Flashcard && _isFlipped)
+                    FlashcardButtons(
+                      onRate: (knew) {
+                        if (!_isSecondClick()) _rate(knew);
+                      },
+                    )
+                  else
+                    LessonFooter(
+                      label: switch (_session.current) {
+                        _ when _isGraded => 'Continue',
+                        Introduction() ||
+                        Explanation() ||
+                        Conversation() => 'Got it',
+                        Flashcard() => 'Show answer',
+                        MatchExercise() || WritingExercise() => null,
+                        _ => 'Check',
+                      },
+                      onPressed: _primary,
+                      grade: _session.grade,
+                      spoken: switch (_session.current) {
+                        final Exercise<Object?> exercise => exercise.spoken,
+                        _ => null,
+                      },
+                    ),
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
   );
 
@@ -330,10 +367,19 @@ class _PlayingState extends ConsumerState<_Playing> {
     final step = _session.current;
     if (step is Introduction) return IntroductionView(step: step);
     if (step is Conversation) {
+      final speech = ref.watch(activeSpeechProvider).value;
+      final canListen =
+          speech != null &&
+          step.dialogue.lines.any(
+            (line) => speech.canSay(line.sentence.text.japanese),
+          );
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Read and listen', style: context.text.headlineSmall),
+          Text(
+            canListen ? 'Read and listen' : 'Read the conversation',
+            style: context.text.headlineSmall,
+          ),
           const SizedBox(height: Space.sm),
           DialogueView(dialogue: step.dialogue),
         ],
@@ -391,7 +437,7 @@ class _PlayingState extends ConsumerState<_Playing> {
             exercise: step,
             isGraded: _isGraded,
             onChanged: _setAnswer,
-            onSubmit: () => _primary?.call(),
+            onSubmit: () => _action?.call(),
           ),
         },
       ],

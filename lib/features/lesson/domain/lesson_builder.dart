@@ -275,7 +275,9 @@ class LessonBuilder {
           ],
         ),
       if (canSay(word.speech)) ExerciseKind.listen: () => hearWord(word),
-      if (word.reading.length <= 10) ExerciseKind.type: () => _typeWord(word),
+      // With romaji off, a word already in kana leaves nothing to type.
+      if (word.reading.length <= 10 && (showRomaji || word.needsReading))
+        ExerciseKind.type: () => _typeWord(word),
       ExerciseKind.multipleChoice: () => _meaningToWord(word),
     };
     final kind = options.keys.reduce(
@@ -304,7 +306,8 @@ class LessonBuilder {
     spoken: word.speech,
     prompt: word.japanese,
     hint: word.english,
-    readings: [word.romaji, word.reading],
+    // A word already in kana would only be copied, so it needs romaji.
+    readings: [word.romaji, if (word.needsReading) word.reading],
     solution:
         '${word.japanese} is read '
         '"${showRomaji ? word.romaji : word.reading}".',
