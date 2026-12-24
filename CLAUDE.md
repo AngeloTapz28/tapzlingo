@@ -13,9 +13,7 @@ own branding (the egg teacher, a Japanese school theme). Read `ARCHITECTURE.md` 
 
 Not done or not checked:
 
-- Windows' Japanese voice plays in Chrome. Nobody has listened yet to judge how it sounds.
-- The Windows app was never tried with a Japanese voice. `DeviceSpeechPlayer` avoids a likely crash
-  in flutter_tts there: telling it to stop before it ever spoke.
+- Windows' Japanese voice plays in Chrome and in the Windows app. Nobody has listened yet to judge how it sounds.
 - `flutter test --platform chrome` did not start on the second PC, not even with an empty test. The
   browser tests ran there as a page: `flutter build web -t test/browser/browser_speech_test.dart`.
 - No native recordings yet (`assets/audio/README.md` says how to add them).
@@ -40,6 +38,10 @@ Not done or not checked:
 
 ## Working here
 
+- Building for Windows needs `nuget.exe` on the PATH, for flutter_tts. If a build failed without it,
+  delete `build/windows` before trying again.
+- On Windows, flutter_tts 4.2.5 crashes the app when told to stop before it ever spoke. Keep the
+  check in `DeviceSpeechPlayer._silence`.
 - `bash tool/test_all.sh` runs every test, then the speed check alone, in about two minutes. Add
   `--update-goldens` to redraw the pictures in `test/screens/images`, then look at them.
 - After changing content, raise `version` in `curriculum.json`. After changing tables, follow
