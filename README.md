@@ -12,6 +12,7 @@ The design and phase plan are in [ARCHITECTURE.md](ARCHITECTURE.md).
 | Regenerate database code after changing tables | `dart run build_runner build` |
 | Check the code | `dart analyze` |
 | Run all tests | `bash tool/test_all.sh`, or `flutter test` |
+| Test the browser's voice | `flutter test --platform chrome test/browser` |
 | Rebuild the sound effects | `dart run tool/make_sound_effects.dart` |
 | Refresh the rendered screens | `flutter test --tags screens --update-goldens` |
 | Run on Windows | `flutter run -d windows` |

@@ -8,12 +8,16 @@ own branding (the egg teacher, a Japanese school theme). Read `ARCHITECTURE.md` 
 
 - All seven phases and all six stages are built: hiragana, katakana, words, grammar, kanji,
   conversations. 104 lessons, content version 8, database version 8.
-- Repository: private, `AngeloTapz28/tapzlingo` on GitHub, branch `main`.
-- 347 tests pass. The Windows app was built and tested on a real PC. The browser copy works too.
+- Repository: public, `AngeloTapz28/tapzlingo` on GitHub, branch `main`.
+- 351 tests pass, and 5 more in a browser. The Windows app was built and tested on a real PC. The browser copy works too.
 
 Not done or not checked:
 
-- No Japanese voice was installed on the first PC, so spoken Japanese was never heard.
+- Windows' Japanese voice plays in Chrome. Nobody has listened yet to judge how it sounds.
+- The Windows app was never tried with a Japanese voice. `DeviceSpeechPlayer` avoids a likely crash
+  in flutter_tts there: telling it to stop before it ever spoke.
+- `flutter test --platform chrome` did not start on the second PC, not even with an empty test. The
+  browser tests ran there as a page: `flutter build web -t test/browser/browser_speech_test.dart`.
 - No native recordings yet (`assets/audio/README.md` says how to add them).
 - No fluent speaker has checked the Japanese.
 - Android, iPhone, Mac and Linux were never built. `.github/workflows/build.yml` was never run.
