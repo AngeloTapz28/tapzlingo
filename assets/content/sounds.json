@@ -1,0 +1,40 @@
+{
+  "lessons": {
+    "hira-small-tsu": {
+      "symbol": "っ", "pattern": "small っ", "meaning": "A silent beat",
+      "explanation": "A small っ has no sound of its own. It holds back the sound after it for one beat, like the tiny stop in the middle of “uh-oh”.\nRomaji shows it by writing the next consonant twice: きって is kitte.\nSize matters: the big つ is read tsu. And the beat matters: きて means “come”, but きって is a stamp.",
+      "words": [
+        {"id":"kitte","japanese":"きって","romaji":"kitte","english":"Stamp","wrong":{"きて":"kite","きつて":"kitsute","きいて":"kiite"}},
+        {"id":"matte","japanese":"まって","romaji":"matte","english":"Wait!","wrong":{"まて":"mate","まつて":"matsute","まいて":"maite"}},
+        {"id":"otto","japanese":"おっと","romaji":"otto","english":"Husband","wrong":{"おと":"oto","おつと":"otsuto","おっとう":"ottou"}},
+        {"id":"kippu","japanese":"きっぷ","romaji":"kippu","english":"Ticket","wrong":{"きぷ":"kipu","きつぷ":"kitsupu","きいぷ":"kiipu"}},
+        {"id":"zasshi","japanese":"ざっし","romaji":"zasshi","english":"Magazine","wrong":{"ざし":"zashi","ざつし":"zatsushi","ざあし":"zaashi"}},
+        {"id":"gakkou","japanese":"がっこう","romaji":"gakkou","english":"School","wrong":{"がこう":"gakou","がつこう":"gatsukou","がっこ":"gakko"}}
+      ]
+    },
+    "kata-long": {
+      "symbol": "ー", "pattern": "long ー", "meaning": "Hold the vowel",
+      "explanation": "The mark ー makes the vowel before it one beat longer. It never starts a word.\nRomaji here shows it by writing the vowel twice: ケーキ is keeki.\nThe length matters: スーパー is a supermarket, but スパ is a spa. Hiragana normally adds another vowel instead, like the う in がっこう.",
+      "words": [
+        {"id":"keeki","japanese":"ケーキ","romaji":"keeki","english":"Cake","wrong":{"ケキ":"keki","ケキー":"kekii","ケーキー":"keekii"}},
+        {"id":"nooto","japanese":"ノート","romaji":"nooto","english":"Notebook","wrong":{"ノト":"noto","ノトー":"notoo","ナート":"naato"}},
+        {"id":"geemu","japanese":"ゲーム","romaji":"geemu","english":"Game","wrong":{"ゲム":"gemu","ゲムー":"gemuu","ガーム":"gaamu"}},
+        {"id":"takushii","japanese":"タクシー","romaji":"takushii","english":"Taxi","wrong":{"タクシ":"takushi","タークシ":"taakushi","タクーシ":"takuushi"}},
+        {"id":"koohii","japanese":"コーヒー","romaji":"koohii","english":"Coffee","wrong":{"コヒ":"kohi","コヒー":"kohii","コーヒ":"koohi"}},
+        {"id":"suupaa","japanese":"スーパー","romaji":"suupaa","english":"Supermarket","wrong":{"スパ":"supa","スパー":"supaa","スーパ":"suupa"}}
+      ]
+    },
+    "kata-small-tsu": {
+      "symbol": "ッ", "pattern": "small ッ", "meaning": "A silent beat",
+      "explanation": "Katakana has a small ッ too. It works just like っ: one silent beat before the next sound. ベッド is beddo.\nDo not mix it up with the long mark. ッ holds back the next sound, while ー stretches the vowel before it.\nSome words use both: サッカー is sakkaa.",
+      "words": [
+        {"id":"beddo","japanese":"ベッド","romaji":"beddo","english":"Bed","wrong":{"ベド":"bedo","ベツド":"betsudo","ベード":"beedo"}},
+        {"id":"koppu","japanese":"コップ","romaji":"koppu","english":"Glass","wrong":{"コプ":"kopu","コツプ":"kotsupu","コープ":"koopu"}},
+        {"id":"netto","japanese":"ネット","romaji":"netto","english":"The internet","wrong":{"ネト":"neto","ネツト":"netsuto","ネート":"neeto"}},
+        {"id":"surippa","japanese":"スリッパ","romaji":"surippa","english":"Slippers","wrong":{"スリパ":"suripa","スリツパ":"suritsupa","スリーパ":"suriipa"}},
+        {"id":"kukkii","japanese":"クッキー","romaji":"kukkii","english":"Cookie","wrong":{"クキー":"kukii","クツキー":"kutsukii","クッキ":"kukki"}},
+        {"id":"sakkaa","japanese":"サッカー","romaji":"sakkaa","english":"Soccer","wrong":{"サカー":"sakaa","サツカー":"satsukaa","サッカ":"sakka"}}
+      ]
+    }
+  }
+}

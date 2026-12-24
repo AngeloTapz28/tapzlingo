@@ -1,0 +1,134 @@
+{
+  "lessons": {
+    "talk-introduce": {
+      "partner": "Kenta", "scene": "You meet Kenta at a language exchange.",
+      "lines": [
+        {"id":"introduce-1","isLearner":false,"japanese":"はじめまして、健太です。","reading":"はじめまして、 けんた です。","romaji":"Hajimemashite, Kenta desu.","english":"Nice to meet you, I am Kenta.","gap":2,"wrong":["ます","か","を"]},
+        {"id":"introduce-2","isLearner":true,"japanese":"はじめまして、アンナです。","reading":"はじめまして、 アンナ です。","romaji":"Hajimemashite, Anna desu.","english":"Nice to meet you, I am Anna.","gap":2,"wrong":["ます","か","を"]},
+        {"id":"introduce-3","isLearner":false,"japanese":"どこから来ましたか。","reading":"どこ から きました か。","romaji":"Doko kara kimashita ka?","english":"Where do you come from?","gap":0,"wrong":["だれ","いつ","なに"]},
+        {"id":"introduce-4","isLearner":true,"japanese":"カナダから来ました。","reading":"カナダ から きました。","romaji":"Kanada kara kimashita.","english":"I come from Canada.","gap":1,"wrong":["を","で","と"]},
+        {"id":"introduce-5","isLearner":false,"japanese":"お仕事は何ですか。","reading":"おしごと は なん です か。","romaji":"Oshigoto wa nan desu ka?","english":"What is your job?","gap":2,"wrong":["どこ","だれ","いつ"]},
+        {"id":"introduce-6","isLearner":true,"japanese":"会社員です。","reading":"かいしゃいん です。","romaji":"Kaishain desu.","english":"I am an office worker.","gap":0,"wrong":["せんせい=teacher","がくせい=student","いしゃ=doctor"]},
+        {"id":"introduce-7","isLearner":false,"japanese":"よろしくお願いします。","reading":"よろしく おねがいします。","romaji":"Yoroshiku onegaishimasu.","english":"I look forward to knowing you.","gap":0,"wrong":["さようなら=goodbye","すみません=excuse me","いただきます=I will start eating"]},
+        {"id":"introduce-8","isLearner":true,"japanese":"こちらこそ、よろしくお願いします。","reading":"こちらこそ、 よろしく おねがいします。","romaji":"Kochirakoso, yoroshiku onegaishimasu.","english":"Likewise, I look forward to it.","gap":1,"wrong":["さようなら=goodbye","すみません=excuse me","いただきます=I will start eating"]}
+      ]
+    },
+    "talk-neighbor": {
+      "partner": "Ms. Tanaka", "scene": "You meet your neighbor, Ms. Tanaka, in the morning.",
+      "lines": [
+        {"id":"neighbor-1","isLearner":false,"japanese":"おはようございます。","reading":"おはよう ございます。","romaji":"Ohayou gozaimasu.","english":"Good morning.","gap":0,"wrong":["おやすみ=good night","おめでとう=congratulations","さようなら=goodbye"]},
+        {"id":"neighbor-2","isLearner":true,"japanese":"田中さん、おはようございます。","reading":"たなかさん、 おはよう ございます。","romaji":"Tanakasan, ohayou gozaimasu.","english":"Good morning, Ms. Tanaka.","gap":1,"wrong":["おやすみ=good night","おめでとう=congratulations","さようなら=goodbye"]},
+        {"id":"neighbor-3","isLearner":false,"japanese":"今日は暑いですね。","reading":"きょう は あつい です ね。","romaji":"Kyou wa atsui desu ne.","english":"It is hot today.","gap":2,"wrong":["さむい=cold","おいしい=delicious","たかい=expensive"]},
+        {"id":"neighbor-4","isLearner":true,"japanese":"そうですね。","reading":"そう です ね。","romaji":"Sou desu ne.","english":"Yes, it is.","gap":0,"wrong":["だれ","どこ","なに"]},
+        {"id":"neighbor-5","isLearner":false,"japanese":"どこへ行きますか。","reading":"どこ へ いきます か。","romaji":"Doko e ikimasu ka?","english":"Where are you going?","gap":0,"wrong":["だれ","いつ","なに"]},
+        {"id":"neighbor-6","isLearner":true,"japanese":"公園へ行きます。","reading":"こうえん へ いきます。","romaji":"Kouen e ikimasu.","english":"I am going to the park.","gap":1,"wrong":["が","と","か"]},
+        {"id":"neighbor-7","isLearner":false,"japanese":"行ってらっしゃい。","reading":"いってらっしゃい。","romaji":"Itterasshai.","english":"Have a good time.","gap":0,"wrong":["おかえりなさい=welcome back","いただきます=I will start eating","はじめまして=nice to meet you"]},
+        {"id":"neighbor-8","isLearner":true,"japanese":"行ってきます。","reading":"いってきます。","romaji":"Ittekimasu.","english":"I am off now.","gap":0,"wrong":["ただいま=I am home","おかえりなさい=welcome back","おやすみなさい=good night"]}
+      ]
+    },
+    "talk-understand": {
+      "partner": "Shop owner", "scene": "A friendly shop owner starts talking to you.",
+      "lines": [
+        {"id":"understand-1","isLearner":false,"japanese":"日本語が分かりますか。","reading":"にほんご が わかります か。","romaji":"Nihongo ga wakarimasu ka?","english":"Do you understand Japanese?","gap":1,"wrong":["に","で","と"]},
+        {"id":"understand-2","isLearner":true,"japanese":"はい、少し分かります。","reading":"はい、 すこし わかります。","romaji":"Hai, sukoshi wakarimasu.","english":"Yes, I understand a little.","gap":1,"wrong":["ぜんぶ=all of it","いつも=always","もう=already"]},
+        {"id":"understand-3","isLearner":false,"japanese":"旅行ですか、お仕事ですか。","reading":"りょこう です か、 おしごと です か。","romaji":"Ryokou desu ka, oshigoto desu ka?","english":"Are you here to travel, or for work?","gap":3,"wrong":["おなまえ=your name","おちゃ=tea","おみず=water"]},
+        {"id":"understand-4","isLearner":true,"japanese":"すみません、もう一度お願いします。","reading":"すみません、 もういちど おねがいします。","romaji":"Sumimasen, mouichido onegaishimasu.","english":"Sorry, once more please.","gap":1,"wrong":["もうすぐ=soon","いつも=always","きのう=yesterday"]},
+        {"id":"understand-5","isLearner":false,"japanese":"旅行ですか。","reading":"りょこう です か。","romaji":"Ryokou desu ka?","english":"Are you traveling?","gap":0,"wrong":["しごと=work","べんきょう=study","かいもの=shopping"]},
+        {"id":"understand-6","isLearner":true,"japanese":"ゆっくり話してください。","reading":"ゆっくり はなして ください。","romaji":"Yukkuri hanashite kudasai.","english":"Please speak slowly.","gap":0,"wrong":["はやく=quickly","すぐに=at once","たくさん=a lot"]},
+        {"id":"understand-7","isLearner":false,"japanese":"分かりました。","reading":"わかりました。","romaji":"Wakarimashita.","english":"All right.","gap":0,"wrong":["わかりません","いりません","ありません"]},
+        {"id":"understand-8","isLearner":true,"japanese":"ありがとうございます。","reading":"ありがとう ございます。","romaji":"Arigatou gozaimasu.","english":"Thank you.","gap":0,"wrong":["おはよう=good morning","おめでとう=congratulations","おやすみ=good night"]}
+      ]
+    },
+    "talk-directions": {
+      "partner": "Passerby", "scene": "You are looking for the post office.",
+      "lines": [
+        {"id":"directions-1","isLearner":true,"japanese":"すみません、郵便局はどこですか。","reading":"すみません、 ゆうびんきょく は どこ です か。","romaji":"Sumimasen, yuubinkyoku wa doko desu ka?","english":"Excuse me, where is the post office?","gap":3,"wrong":["だれ","いつ","なん"]},
+        {"id":"directions-2","isLearner":false,"japanese":"この道をまっすぐ行ってください。","reading":"この みち を まっすぐ いって ください。","romaji":"Kono michi o massugu itte kudasai.","english":"Please go straight along this road.","gap":3,"wrong":["いっしょに=together","はやく=quickly","ゆっくり=slowly"]},
+        {"id":"directions-3","isLearner":true,"japanese":"右側ですか。","reading":"みぎがわ です か。","romaji":"Migigawa desu ka?","english":"Is it on the right side?","gap":0,"wrong":["ひだりがわ=the left side","うえ=above","した=below"]},
+        {"id":"directions-4","isLearner":false,"japanese":"いいえ、左側です。","reading":"いいえ、 ひだりがわ です。","romaji":"Iie, hidarigawa desu.","english":"No, it is on the left side.","gap":1,"wrong":["みぎがわ=the right side","うえ=above","した=below"]},
+        {"id":"directions-5","isLearner":true,"japanese":"遠いですか。","reading":"とおい です か。","romaji":"Tooi desu ka?","english":"Is it far?","gap":0,"wrong":["ちかい=near","やすい=cheap","あたらしい=new"]},
+        {"id":"directions-6","isLearner":false,"japanese":"歩いて五分です。","reading":"あるいて ごふん です。","romaji":"Aruite gofun desu.","english":"It is five minutes on foot.","gap":1,"wrong":["ごじ=five o'clock","ごえん=five yen","ごにん=five people"]},
+        {"id":"directions-7","isLearner":true,"japanese":"どうもありがとうございます。","reading":"どうも ありがとう ございます。","romaji":"Doumo arigatou gozaimasu.","english":"Thank you very much.","gap":1,"wrong":["おはよう=good morning","おめでとう=congratulations","おやすみ=good night"]},
+        {"id":"directions-8","isLearner":false,"japanese":"どういたしまして。","reading":"どういたしまして。","romaji":"Douitashimashite.","english":"You are welcome.","gap":0,"wrong":["ごめんなさい=I am sorry","いただきます=I will start eating","おやすみなさい=good night"]}
+      ]
+    },
+    "talk-tickets": {
+      "partner": "Station clerk", "scene": "You are at the ticket counter.",
+      "lines": [
+        {"id":"tickets-1","isLearner":true,"japanese":"京都まで一枚お願いします。","reading":"きょうと まで いちまい おねがいします。","romaji":"Kyouto made ichimai onegaishimasu.","english":"One ticket to Kyoto, please.","gap":2,"wrong":["にまい=two tickets","さんまい=three tickets","よんまい=four tickets"]},
+        {"id":"tickets-2","isLearner":false,"japanese":"何時の電車ですか。","reading":"なんじ の でんしゃ です か。","romaji":"Nanji no densha desu ka?","english":"What time is your train?","gap":0,"wrong":["だれ","どこ","なに"]},
+        {"id":"tickets-3","isLearner":true,"japanese":"十時の電車です。","reading":"じゅうじ の でんしゃ です。","romaji":"Juuji no densha desu.","english":"The ten o'clock train.","gap":0,"wrong":["くじ=nine o'clock","しちじ=seven o'clock","さんじ=three o'clock"]},
+        {"id":"tickets-4","isLearner":false,"japanese":"片道ですか、往復ですか。","reading":"かたみち です か、 おうふく です か。","romaji":"Katamichi desu ka, oufuku desu ka?","english":"One way, or round trip?","gap":3,"wrong":["きっぷ=ticket","でんしゃ=train","えき=station"]},
+        {"id":"tickets-5","isLearner":true,"japanese":"往復でお願いします。","reading":"おうふく で おねがいします。","romaji":"Oufuku de onegaishimasu.","english":"Round trip, please.","gap":0,"wrong":["かたみち=one way","じゅうじ=ten o'clock","いちまい=one ticket"]},
+        {"id":"tickets-6","isLearner":false,"japanese":"二万六千円です。","reading":"にまんろくせんえん です。","romaji":"Nimanrokusen'en desu.","english":"That is twenty-six thousand yen.","gap":0,"wrong":["にひゃくえん=two hundred yen","にせんえん=two thousand yen","にじゅうえん=twenty yen"]},
+        {"id":"tickets-7","isLearner":true,"japanese":"カードでいいですか。","reading":"カード で いい です か。","romaji":"Kaado de ii desu ka?","english":"Can I pay by card?","gap":1,"wrong":["を","に","と"]},
+        {"id":"tickets-8","isLearner":false,"japanese":"はい、大丈夫です。","reading":"はい、 だいじょうぶ です。","romaji":"Hai, daijoubu desu.","english":"Yes, that is fine.","gap":1,"wrong":["おいしい=delicious","あつい=hot","とおい=far"]}
+      ]
+    },
+    "talk-bus": {
+      "partner": "Bus driver", "scene": "You are at a bus stop, and want to go to the airport.",
+      "lines": [
+        {"id":"bus-1","isLearner":true,"japanese":"このバスは空港へ行きますか。","reading":"この バス は くうこう へ いきます か。","romaji":"Kono basu wa kuukou e ikimasu ka?","english":"Does this bus go to the airport?","gap":4,"wrong":["が","と","で"]},
+        {"id":"bus-2","isLearner":false,"japanese":"いいえ、行きません。","reading":"いいえ、 いきません。","romaji":"Iie, ikimasen.","english":"No, it does not.","gap":1,"wrong":["いきます","いきました","です"]},
+        {"id":"bus-3","isLearner":true,"japanese":"どのバスですか。","reading":"どの バス です か。","romaji":"Dono basu desu ka?","english":"Which bus is it?","gap":0,"wrong":["だれ","いつ","なに"]},
+        {"id":"bus-4","isLearner":false,"japanese":"三番のバスです。","reading":"さんばん の バス です。","romaji":"Sanban no basu desu.","english":"It is bus number three.","gap":0,"wrong":["さんじ=three o'clock","さんにん=three people","さんまい=three tickets"]},
+        {"id":"bus-5","isLearner":true,"japanese":"どこで降りますか。","reading":"どこ で おります か。","romaji":"Doko de orimasu ka?","english":"Where do I get off?","gap":0,"wrong":["だれ","いつ","なに"]},
+        {"id":"bus-6","isLearner":false,"japanese":"終点で降りてください。","reading":"しゅうてん で おりて ください。","romaji":"Shuuten de orite kudasai.","english":"Please get off at the last stop.","gap":0,"wrong":["えき=the station","ぎんこう=the bank","がっこう=the school"]},
+        {"id":"bus-7","isLearner":true,"japanese":"何分かかりますか。","reading":"なんぷん かかります か。","romaji":"Nanpun kakarimasu ka?","english":"How many minutes does it take?","gap":0,"wrong":["なんじ=what time","なんにん=how many people","なんえん=how many yen"]},
+        {"id":"bus-8","isLearner":false,"japanese":"四十分ぐらいです。","reading":"よんじゅっぷん ぐらい です。","romaji":"Yonjuppun gurai desu.","english":"About forty minutes.","gap":0,"wrong":["よじ=four o'clock","よにん=four people","よんまい=four tickets"]}
+      ]
+    },
+    "talk-restaurant": {
+      "partner": "Waiter", "scene": "You sit down in a small restaurant.",
+      "lines": [
+        {"id":"restaurant-1","isLearner":false,"japanese":"いらっしゃいませ。","reading":"いらっしゃいませ。","romaji":"Irasshaimase.","english":"Welcome.","gap":0,"wrong":["ごちそうさまでした=thank you for the meal","おやすみなさい=good night","はじめまして=nice to meet you"]},
+        {"id":"restaurant-2","isLearner":true,"japanese":"メニューをください。","reading":"メニュー を ください。","romaji":"Menyuu o kudasai.","english":"The menu, please.","gap":1,"wrong":["が","に","で"]},
+        {"id":"restaurant-3","isLearner":false,"japanese":"ご注文はお決まりですか。","reading":"ごちゅうもん は おきまり です か。","romaji":"Gochuumon wa okimari desu ka?","english":"Are you ready to order?","gap":1,"wrong":["を","に","で"]},
+        {"id":"restaurant-4","isLearner":true,"japanese":"ラーメンを二つお願いします。","reading":"ラーメン を ふたつ おねがいします。","romaji":"Raamen o futatsu onegaishimasu.","english":"Two bowls of ramen, please.","gap":2,"wrong":["ひとつ=one","みっつ=three","よっつ=four"]},
+        {"id":"restaurant-5","isLearner":false,"japanese":"お飲み物はいかがですか。","reading":"おのみもの は いかが です か。","romaji":"Onomimono wa ikaga desu ka?","english":"Would you like a drink?","gap":0,"wrong":["おかいけい=the bill","おしごと=your job","おなまえ=your name"]},
+        {"id":"restaurant-6","isLearner":true,"japanese":"お水をください。","reading":"おみず を ください。","romaji":"Omizu o kudasai.","english":"Water, please.","gap":0,"wrong":["おちゃ=tea","コーヒー=coffee","メニュー=the menu"]},
+        {"id":"restaurant-7","isLearner":false,"japanese":"以上ですか。","reading":"いじょう です か。","romaji":"Ijou desu ka?","english":"Is that all?","gap":0,"wrong":["だれ","どこ","いつ"]},
+        {"id":"restaurant-8","isLearner":true,"japanese":"はい、以上です。","reading":"はい、 いじょう です。","romaji":"Hai, ijou desu.","english":"Yes, that is all.","gap":1,"wrong":["おいしい=delicious","あつい=hot","とおい=far"]}
+      ]
+    },
+    "talk-price": {
+      "partner": "Seller", "scene": "You find something nice at a market stall.",
+      "lines": [
+        {"id":"price-1","isLearner":true,"japanese":"すみません、これはいくらですか。","reading":"すみません、 これ は いくら です か。","romaji":"Sumimasen, kore wa ikura desu ka?","english":"Excuse me, how much is this?","gap":3,"wrong":["だれ","どこ","いつ"]},
+        {"id":"price-2","isLearner":false,"japanese":"三千円です。","reading":"さんぜんえん です。","romaji":"Sanzen'en desu.","english":"It is three thousand yen.","gap":0,"wrong":["さんえん=three yen","さんじゅうえん=thirty yen","さんびゃくえん=three hundred yen"]},
+        {"id":"price-3","isLearner":true,"japanese":"ちょっと高いですね。","reading":"ちょっと たかい です ね。","romaji":"Chotto takai desu ne.","english":"That is a little expensive.","gap":1,"wrong":["やすい=cheap","ちいさい=small","あたらしい=new"]},
+        {"id":"price-4","isLearner":false,"japanese":"こちらは千円です。","reading":"こちら は せんえん です。","romaji":"Kochira wa sen'en desu.","english":"This one is a thousand yen.","gap":0,"wrong":["だれ","いつ","なに"]},
+        {"id":"price-5","isLearner":true,"japanese":"じゃあ、それをください。","reading":"じゃあ、 それ を ください。","romaji":"Jaa, sore o kudasai.","english":"Then I will take that one.","gap":2,"wrong":["が","に","で"]},
+        {"id":"price-6","isLearner":false,"japanese":"袋はいりますか。","reading":"ふくろ は いります か。","romaji":"Fukuro wa irimasu ka?","english":"Do you need a bag?","gap":0,"wrong":["かさ=umbrella","レシート=receipt","おちゃ=tea"]},
+        {"id":"price-7","isLearner":true,"japanese":"いいえ、いりません。","reading":"いいえ、 いりません。","romaji":"Iie, irimasen.","english":"No, I do not need one.","gap":1,"wrong":["いります","いりました","です"]},
+        {"id":"price-8","isLearner":false,"japanese":"ありがとうございました。","reading":"ありがとう ございました。","romaji":"Arigatou gozaimashita.","english":"Thank you for shopping here.","gap":0,"wrong":["おはよう=good morning","おめでとう=congratulations","おやすみ=good night"]}
+      ]
+    },
+    "talk-clothes": {
+      "partner": "Shop assistant", "scene": "You are looking for a new shirt.",
+      "lines": [
+        {"id":"clothes-1","isLearner":false,"japanese":"何かお探しですか。","reading":"なにか おさがし です か。","romaji":"Nanika osagashi desu ka?","english":"Are you looking for something?","gap":0,"wrong":["だれか=someone","どこか=somewhere","いつか=someday"]},
+        {"id":"clothes-2","isLearner":true,"japanese":"青いシャツを探しています。","reading":"あおい シャツ を さがして います。","romaji":"Aoi shatsu o sagashite imasu.","english":"I am looking for a blue shirt.","gap":0,"wrong":["あかい=red","しろい=white","くろい=black"]},
+        {"id":"clothes-3","isLearner":false,"japanese":"こちらはいかがですか。","reading":"こちら は いかが です か。","romaji":"Kochira wa ikaga desu ka?","english":"How about this one?","gap":2,"wrong":["いくら=how much","だれ","いつ"]},
+        {"id":"clothes-4","isLearner":true,"japanese":"着てみてもいいですか。","reading":"きて みて も いい です か。","romaji":"Kite mite mo ii desu ka?","english":"May I try it on?","gap":3,"wrong":["たかい=expensive","あおい=blue","おいしい=delicious"]},
+        {"id":"clothes-5","isLearner":false,"japanese":"はい、こちらへどうぞ。","reading":"はい、 こちら へ どうぞ。","romaji":"Hai, kochira e douzo.","english":"Yes, this way please.","gap":3,"wrong":["どうも=thanks","いくら=how much","どこ"]},
+        {"id":"clothes-6","isLearner":true,"japanese":"少し大きいです。","reading":"すこし おおきい です。","romaji":"Sukoshi ookii desu.","english":"It is a little big.","gap":1,"wrong":["ちいさい=small","あつい=hot","とおい=far"]},
+        {"id":"clothes-7","isLearner":false,"japanese":"小さいサイズもあります。","reading":"ちいさい サイズ も あります。","romaji":"Chiisai saizu mo arimasu.","english":"We have a small size too.","gap":0,"wrong":["おおきい=big","たかい=expensive","あおい=blue"]},
+        {"id":"clothes-8","isLearner":true,"japanese":"これにします。","reading":"これ に します。","romaji":"Kore ni shimasu.","english":"I will take this.","gap":1,"wrong":["を","で","が"]}
+      ]
+    },
+    "talk-plans": {
+      "partner": "Yuki", "scene": "Your friend Yuki wants to do something on the weekend.",
+      "lines": [
+        {"id":"plans-1","isLearner":false,"japanese":"土曜日は暇ですか。","reading":"どようび は ひま です か。","romaji":"Doyoubi wa hima desu ka?","english":"Are you free on Saturday?","gap":2,"wrong":["びょうき=ill","げんき=well","あつい=hot"]},
+        {"id":"plans-2","isLearner":true,"japanese":"はい、暇です。","reading":"はい、 ひま です。","romaji":"Hai, hima desu.","english":"Yes, I am free.","gap":1,"wrong":["びょうき=ill","げんき=well","あつい=hot"]},
+        {"id":"plans-3","isLearner":false,"japanese":"一緒に映画を見ませんか。","reading":"いっしょに えいが を みません か。","romaji":"Isshoni eiga o mimasen ka?","english":"Shall we watch a movie together?","gap":1,"wrong":["テレビ=TV","しんぶん=newspaper","えき=station"]},
+        {"id":"plans-4","isLearner":true,"japanese":"いいですね、見ましょう。","reading":"いい です ね、 みましょう。","romaji":"Ii desu ne, mimashou.","english":"Good idea, let us watch one.","gap":3,"wrong":["みません","みました","です"]},
+        {"id":"plans-5","isLearner":false,"japanese":"何時に会いますか。","reading":"なんじ に あいます か。","romaji":"Nanji ni aimasu ka?","english":"What time shall we meet?","gap":0,"wrong":["どこ","だれ","なに"]},
+        {"id":"plans-6","isLearner":true,"japanese":"二時に駅で会いましょう。","reading":"にじ に えき で あいましょう。","romaji":"Niji ni eki de aimashou.","english":"Let us meet at the station at two.","gap":3,"wrong":["を","が","と"]},
+        {"id":"plans-7","isLearner":false,"japanese":"楽しみです。","reading":"たのしみ です。","romaji":"Tanoshimi desu.","english":"I am looking forward to it.","gap":0,"wrong":["たいへん=hard","だめ=no good","びょうき=ill"]},
+        {"id":"plans-8","isLearner":true,"japanese":"また土曜日に。","reading":"また どようび に。","romaji":"Mata doyoubi ni.","english":"See you on Saturday.","gap":0,"wrong":["まだ=still","もう=already","いま=now"]}
+      ]
+    }
+  }
+}

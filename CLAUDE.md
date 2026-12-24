@@ -1,0 +1,44 @@
+# Tapzlingo: notes for Claude
+
+A Flutter app that teaches Japanese to beginners, offline first, inspired by Duolingo but with its
+own branding (the egg teacher, a Japanese school theme). Read `ARCHITECTURE.md` for the design and
+`README.md` for commands.
+
+## State on 24 December 2026
+
+- All seven phases and all six stages are built: hiragana, katakana, words, grammar, kanji,
+  conversations. 104 lessons, content version 8, database version 8.
+- 336 tests pass. The Windows app was built and tested on a real PC. The browser copy works too.
+
+Not done or not checked:
+
+- No Japanese voice was installed on the first PC, so spoken Japanese was never heard.
+- No native recordings yet (`assets/audio/README.md` says how to add them).
+- No fluent speaker has checked the Japanese.
+- Android, iPhone, Mac and Linux were never built. `.github/workflows/build.yml` was never run.
+- No reminder was seen popping up, and nobody has tried the writing exercise by hand.
+
+## Rules from the brief
+
+- Material 3 with a custom design, Drift, Riverpod, GoRouter. Imports come from
+  `package:material_ui/material_ui.dart`.
+- No fake features, no copied assets, no invented recordings. Every button works.
+- Learner tables are never overwritten. Never rename a lesson, word, achievement or quest id.
+- After each step: say what was made, what is left, and test it.
+
+## Setting up a Windows PC
+
+1. Flutter 3.50.4 (stable), Git and Node. Then `flutter pub get`.
+2. For the Windows app only: see "Building for release" in `README.md`.
+3. Browser copy: `flutter build web --no-web-resources-cdn`, then `node tool/serve_web.mjs`
+   (port 8123, also in `.claude/launch.json`).
+
+## Working here
+
+- `bash tool/test_all.sh` runs every test in five groups at once, in about 70 seconds. Add
+  `--update-goldens` to redraw the pictures in `test/screens/images`, then look at them.
+- After changing content, raise `version` in `curriculum.json`. After changing tables, follow
+  "Changing the database" in `README.md`.
+- A very long project path breaks the Windows build. A short one such as `C:\dev\tapzlingo` works.
+- `ref.read(provider.future)` waits forever when nobody listens: `LessonPlayer.build` listens first.
+- Assets over 50 KB are decoded directly, because `rootBundle.loadString` stalls in widget tests.

@@ -1,0 +1,319 @@
+@Tags(['screens'])
+library;
+
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tapzlingo/app/bootstrap.dart';
+import 'package:tapzlingo/features/lesson/domain/exercise.dart';
+import 'package:tapzlingo/features/practice/domain/practice_book.dart';
+import 'package:tapzlingo/features/profile/data/drift_learner_repository.dart';
+import 'package:tapzlingo/features/profile/domain/learner.dart';
+
+import '../support/harness.dart';
+import '../support/lesson_robot.dart';
+
+/// Renders real screens with the real fonts and pictures. Refresh with:
+///   flutter test --tags screens --update-goldens
+void main() {
+  setUpAll(() async {
+    Future<void> load(String family, List<String> paths) {
+      final loader = FontLoader(family);
+      for (final path in paths) {
+        loader.addFont(
+          File(path).readAsBytes().then((b) => ByteData.sublistView(b)),
+        );
+      }
+      return loader.load();
+    }
+
+    await load('Nunito', ['assets/fonts/Nunito.ttf']);
+    await load('MPLUSRounded1c', [
+      'assets/fonts/MPLUSRounded1c-Regular.ttf',
+      'assets/fonts/MPLUSRounded1c-Bold.ttf',
+    ]);
+    final flutter = Platform.environment['FLUTTER_ROOT']!;
+    await load('MaterialIcons', [
+      '$flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    ]);
+  });
+
+  const light = ThemeChoice.light;
+  const dark = ThemeChoice.dark;
+  const phone = Size(390, 844);
+  const desktop = Size(1440, 1000);
+
+  // Name, window size, theme, with progress or not, and what to tap first.
+  for (final (name, size, theme, progress, path) in const [
+    ('phone_new', Size(390, 1900), light, false, <String>[]),
+    ('phone_dark', Size(390, 1900), dark, true, <String>[]),
+    ('tablet', Size(820, 1500), light, true, <String>[]),
+    ('desktop', desktop, light, true, <String>[]),
+    ('desktop_dark', desktop, dark, true, <String>[]),
+    ('desktop_learn', desktop, light, true, ['Learn']),
+    ('desktop_words', desktop, light, true, ['Learn', 'Words']),
+    (
+      'desktop_chart',
+      Size(1440, 2500),
+      light,
+      true,
+      ['Learn', 'Character chart'],
+    ),
+    ('phone_conversations', phone, dark, true, ['Learn', 'Conversations']),
+    ('desktop_conversations', desktop, light, true, ['Learn', 'Conversations']),
+    ('phone_kanji', phone, light, true, ['Learn', 'Kanji']),
+    ('phone_grammar', phone, light, true, ['Learn', 'Grammar']),
+    ('desktop_grammar', desktop, dark, true, ['Learn', 'Grammar']),
+    ('phone_learn', phone, light, true, ['Learn']),
+    ('phone_chart', Size(390, 2640), light, true, ['Learn', 'Character chart']),
+    (
+      'phone_words',
+      Size(390, 1200),
+      dark,
+      true,
+      ['Learn', 'Words', 'Word list'],
+    ),
+    (
+      'desktop_word_search',
+      desktop,
+      light,
+      true,
+      ['Learn', 'Words', 'Word list', 'search:my'],
+    ),
+    (
+      'phone_word_search',
+      Size(390, 1200),
+      light,
+      true,
+      ['Learn', 'Words', 'Word list', 'search:station'],
+    ),
+    ('phone_practice', Size(390, 1500), light, true, ['Practice']),
+    ('desktop_practice', desktop, dark, true, ['Practice']),
+    ('phone_profile', Size(390, 1350), dark, true, ['Profile']),
+    ('desktop_profile', desktop, light, true, ['Profile']),
+    ('phone_settings', Size(390, 1600), light, true, ['Profile', 'Settings']),
+    ('phone_leaderboard', Size(390, 1100), light, true, ['Leaderboard']),
+    ('desktop_leaderboard', desktop, dark, true, ['Leaderboard']),
+    ('phone_attendance', Size(390, 1900), light, true, ['Calendar']),
+    ('desktop_attendance', desktop, light, true, ['Calendar']),
+    ('phone_achievements', Size(390, 1400), dark, true, ['Profile', 'See all']),
+    ('phone_lesson', phone, light, false, ['Learn', 'Character chart', 'あ']),
+  ]) {
+    testWidgets(name, (tester) async {
+      debugDisableShadows = false;
+      final db = memoryDatabase();
+      await tester.runAsync(() async {
+        await seed(db);
+        await DriftLearnerRepository(db, () => testNow).setTheme(theme);
+        if (progress) await seedProgress(db);
+      });
+      await pumpApp(tester, db, size: size);
+      for (final label in path) {
+        if (label.startsWith('search:')) {
+          await tester.enterText(find.byType(TextField), label.substring(7));
+        } else {
+          await tester.tap(find.text(label).last);
+        }
+        await settle(tester);
+      }
+      await tester.runAsync(() async {
+        for (final element in find.byType(Image).evaluate()) {
+          await precacheImage((element.widget as Image).image, element);
+        }
+      });
+      await settle(tester);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('images/$name.png'),
+      );
+      debugDisableShadows = true;
+    });
+  }
+
+  testWidgets('phone_startup', (tester) async {
+    debugDisableShadows = false;
+    final db = memoryDatabase();
+    // Never finishes, which holds the app on its start-up screen.
+    await pumpApp(
+      tester,
+      db,
+      size: const Size(390, 844),
+      overrides: [
+        bootstrapProvider.overrideWith((_) => Completer<void>().future),
+      ],
+    );
+    await tester.runAsync(() async {
+      final image = find.byType(Image).evaluate().single;
+      await precacheImage((image.widget as Image).image, image);
+    });
+    await settle(tester);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('images/phone_startup.png'),
+    );
+    debugDisableShadows = true;
+  });
+
+  // One picture of every kind of question, reached by playing a real lesson.
+  for (final (lesson, kinds) in const [
+    (
+      'hira-a',
+      [
+        ExerciseKind.multipleChoice,
+        ExerciseKind.match,
+        ExerciseKind.pickCharacter,
+        ExerciseKind.listen,
+      ],
+    ),
+    (
+      'words-animals-1',
+      [
+        ExerciseKind.fillBlank,
+        ExerciseKind.arrange,
+        ExerciseKind.translate,
+        ExerciseKind.type,
+      ],
+    ),
+  ]) {
+    for (final kind in kinds) {
+      final wide = kind == ExerciseKind.arrange;
+      testWidgets('play_${kind.name}', (tester) async {
+        debugDisableShadows = false;
+        final db = memoryDatabase();
+        await pumpApp(
+          tester,
+          db,
+          size: wide ? desktop : phone,
+          speech: FakeSpeech(available: true),
+        );
+        final robot = LessonRobot(tester);
+        await robot.open(lesson);
+        await robot.playUntil(kind);
+        // Half show an answer being checked, the rest the bare question.
+        if (kind.index.isEven) await robot.answer(correct: false);
+        await settle(tester);
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('images/play_${kind.name}.png'),
+        );
+        debugDisableShadows = true;
+      });
+    }
+  }
+
+  for (final (lesson, name, kind) in const [
+    ('hira-small-tsu', 'play_sound_explained', null),
+    ('hira-small-tsu', 'play_sound_spell', ExerciseKind.spell),
+    ('kata-long', 'play_sound_type', ExerciseKind.type),
+  ]) {
+    testWidgets(name, (tester) async {
+      debugDisableShadows = false;
+      final db = memoryDatabase();
+      await pumpApp(
+        tester,
+        db,
+        size: phone,
+        speech: FakeSpeech(available: true),
+      );
+      final robot = LessonRobot(tester);
+      await robot.open(lesson);
+      if (kind != null) await robot.playUntil(kind);
+      if (kind == ExerciseKind.spell) await robot.answer(correct: false);
+      await settle(tester);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('images/$name.png'),
+      );
+      debugDisableShadows = true;
+    });
+  }
+
+  for (final flipped in [false, true]) {
+    final name = flipped ? 'play_flashcard_back' : 'play_flashcard_front';
+    testWidgets(name, (tester) async {
+      debugDisableShadows = false;
+      final db = memoryDatabase();
+      await tester.runAsync(() async {
+        await seed(db);
+        await progressAt(db, testNow).recordLessonCompletion(
+          lessonId: 'words-animals-1',
+          xp: 10,
+          accuracy: 1,
+        );
+      });
+      await pumpApp(
+        tester,
+        db,
+        size: phone,
+        speech: FakeSpeech(available: true),
+      );
+      final robot = LessonRobot(tester);
+      await robot.openPractice(PracticeMode.flashcards);
+      if (flipped) await robot.press('Show answer');
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('images/$name.png'),
+      );
+      debugDisableShadows = true;
+    });
+  }
+
+  for (final (name, kind) in const [
+    ('play_pair_introduction', null),
+    ('play_pair_choice', ExerciseKind.pickCharacter),
+    ('play_talk_read', null),
+    ('play_talk_reply', ExerciseKind.reply),
+    ('play_kanji_introduction', null),
+    ('play_kanji_writing', ExerciseKind.write),
+    ('play_grammar_explanation', null),
+    ('play_grammar_gap', ExerciseKind.fillBlank),
+    ('play_grammar_change', ExerciseKind.change),
+  ]) {
+    testWidgets(name, (tester) async {
+      debugDisableShadows = false;
+      final db = memoryDatabase();
+      await pumpApp(tester, db, size: phone);
+      final robot = LessonRobot(tester);
+      await robot.open(switch (name) {
+        _ when name.contains('grammar') => 'grammar-masen',
+        _ when name.contains('kanji') => 'kanji-week-1',
+        _ when name.contains('talk') => 'talk-directions',
+        _ => 'hira-kya',
+      });
+      if (kind != null) await robot.playUntil(kind);
+      if (kind == ExerciseKind.fillBlank) await robot.answer(correct: false);
+      if (robot.session.current case final WritingExercise exercise) {
+        await robot.draw(exercise.strokes.first);
+        await tester.tap(find.text('Show this stroke'));
+        await tester.pump();
+      }
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('images/$name.png'),
+      );
+      debugDisableShadows = true;
+    });
+  }
+
+  testWidgets('play_finished', (tester) async {
+    debugDisableShadows = false;
+    final db = memoryDatabase();
+    await pumpApp(tester, db, size: phone);
+    final robot = LessonRobot(tester);
+    await robot.open('hira-a');
+    await robot.playToEnd();
+    await tester.runAsync(() async {
+      final image = find.byType(Image).evaluate().single;
+      await precacheImage((image.widget as Image).image, image);
+    });
+    await settle(tester);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('images/play_finished.png'),
+    );
+    debugDisableShadows = true;
+  });
+}

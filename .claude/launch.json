@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tapzlingo-web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tool/serve_web.mjs"],
+      "port": 8123
+    }
+  ]
+}

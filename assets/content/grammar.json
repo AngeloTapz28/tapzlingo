@@ -1,0 +1,178 @@
+{
+  "lessons": {
+    "grammar-desu": {
+      "symbol": "です", "pattern": "A は B です", "meaning": "A is B",
+      "explanation": "です works like “is”, and always comes at the end.\nは marks the topic, the thing you are talking about. It is written with the character ha, but read wa.",
+      "sentences": [
+        {"id":"desu-1","japanese":"わたしは学生です。","reading":"わたし は がくせい です。","romaji":"Watashi wa gakusei desu.","english":"I am a student.","gap":1,"wrong":["を","に","で"]},
+        {"id":"desu-2","japanese":"母は先生です。","reading":"はは は せんせい です。","romaji":"Haha wa sensei desu.","english":"My mother is a teacher.","gap":1,"wrong":["を","に","で"]},
+        {"id":"desu-3","japanese":"これは本です。","reading":"これ は ほん です。","romaji":"Kore wa hon desu.","english":"This is a book.","gap":3,"wrong":["ます","を","は"]},
+        {"id":"desu-4","japanese":"猫は小さいです。","reading":"ねこ は ちいさい です。","romaji":"Neko wa chiisai desu.","english":"The cat is small.","gap":1,"wrong":["を","に","で"]},
+        {"id":"desu-5","japanese":"今日は月曜日です。","reading":"きょう は げつようび です。","romaji":"Kyou wa getsuyoubi desu.","english":"Today is Monday.","gap":1,"wrong":["を","に","で"]},
+        {"id":"desu-6","japanese":"あれは駅です。","reading":"あれ は えき です。","romaji":"Are wa eki desu.","english":"That is the station.","gap":3,"wrong":["ます","を","は"]}
+      ],
+      "changes": []
+    },
+    "grammar-ka": {
+      "symbol": "か", "pattern": "… ですか", "meaning": "Asking a question",
+      "explanation": "Add か to the end, and a statement becomes a question. The word order stays the same.\nQuestion words such as なん (what), どこ (where), だれ (who) and いつ (when) stand where the answer would go.",
+      "sentences": [
+        {"id":"ka-1","japanese":"学生ですか。","reading":"がくせい です か。","romaji":"Gakusei desu ka?","english":"Are you a student?","gap":2,"wrong":["は","を","に"]},
+        {"id":"ka-2","japanese":"これは何ですか。","reading":"これ は なん です か。","romaji":"Kore wa nan desu ka?","english":"What is this?","gap":2,"wrong":["どこ","だれ","いつ"]},
+        {"id":"ka-3","japanese":"駅はどこですか。","reading":"えき は どこ です か。","romaji":"Eki wa doko desu ka?","english":"Where is the station?","gap":2,"wrong":["なん","だれ","いつ"]},
+        {"id":"ka-4","japanese":"あの人は誰ですか。","reading":"あの ひと は だれ です か。","romaji":"Ano hito wa dare desu ka?","english":"Who is that person?","gap":3,"wrong":["どこ","なん","いつ"]},
+        {"id":"ka-5","japanese":"誕生日はいつですか。","reading":"たんじょうび は いつ です か。","romaji":"Tanjoubi wa itsu desu ka?","english":"When is your birthday?","gap":2,"wrong":["どこ","だれ","なん"]},
+        {"id":"ka-6","japanese":"これはお茶ですか。","reading":"これ は おちゃ です か。","romaji":"Kore wa ocha desu ka?","english":"Is this tea?","gap":4,"wrong":["は","を","に"]}
+      ],
+      "changes": []
+    },
+    "grammar-masu": {
+      "symbol": "ます", "pattern": "… (verb)ます", "meaning": "I do, I will do",
+      "explanation": "A Japanese sentence ends with its verb. In polite speech, verbs end in ます.\nThe same form covers “I do” and “I will do”. The word for “I” is left out when it is clear who is meant.",
+      "sentences": [
+        {"id":"masu-1","japanese":"毎日勉強します。","reading":"まいにち べんきょう します。","romaji":"Mainichi benkyou shimasu.","english":"I study every day.","gap":2,"wrong":["です","を","は"]},
+        {"id":"masu-2","japanese":"明日行きます。","reading":"あした いきます。","romaji":"Ashita ikimasu.","english":"I will go tomorrow.","gap":1,"wrong":["です","を","に"]},
+        {"id":"masu-3","japanese":"友達と話します。","reading":"ともだち と はなします。","romaji":"Tomodachi to hanashimasu.","english":"I talk with a friend.","gap":2,"wrong":["です","を","か"]},
+        {"id":"masu-4","japanese":"母は働きます。","reading":"はは は はたらきます。","romaji":"Haha wa hatarakimasu.","english":"My mother works.","gap":2,"wrong":["です","を","か"]},
+        {"id":"masu-5","japanese":"早く寝ます。","reading":"はやく ねます。","romaji":"Hayaku nemasu.","english":"I go to bed early.","gap":1,"wrong":["です","を","は"]},
+        {"id":"masu-6","japanese":"一緒に歩きます。","reading":"いっしょに あるきます。","romaji":"Isshoni arukimasu.","english":"We walk together.","gap":1,"wrong":["です","を","は"]}
+      ],
+      "changes": []
+    },
+    "grammar-o": {
+      "symbol": "を", "pattern": "A を (verb)ます", "meaning": "Doing something to A",
+      "explanation": "を marks the thing an action is done to: what you eat, read or buy. It comes right after that thing.\nIt is written wo, but read o.",
+      "sentences": [
+        {"id":"o-1","japanese":"水を飲みます。","reading":"みず を のみます。","romaji":"Mizu o nomimasu.","english":"I drink water.","gap":1,"wrong":["に","で","が"]},
+        {"id":"o-2","japanese":"パンを食べます。","reading":"パン を たべます。","romaji":"Pan o tabemasu.","english":"I eat bread.","gap":1,"wrong":["に","で","が"]},
+        {"id":"o-3","japanese":"本を読みます。","reading":"ほん を よみます。","romaji":"Hon o yomimasu.","english":"I read a book.","gap":1,"wrong":["に","で","が"]},
+        {"id":"o-4","japanese":"音楽を聞きます。","reading":"おんがく を ききます。","romaji":"Ongaku o kikimasu.","english":"I listen to music.","gap":1,"wrong":["に","で","が"]},
+        {"id":"o-5","japanese":"わたしは映画を見ます。","reading":"わたし は えいが を みます。","romaji":"Watashi wa eiga o mimasu.","english":"I watch movies.","gap":3,"wrong":["に","で","が"]},
+        {"id":"o-6","japanese":"何を買いますか。","reading":"なに を かいます か。","romaji":"Nani o kaimasu ka?","english":"What will you buy?","gap":0,"wrong":["どこ","いつ","だれ"]}
+      ],
+      "changes": []
+    },
+    "grammar-ga": {
+      "symbol": "が", "pattern": "A が あります / います", "meaning": "There is A",
+      "explanation": "が points at something that exists, or that you like.\nUse います for people and animals, and あります for everything else.",
+      "sentences": [
+        {"id":"ga-1","japanese":"犬がいます。","reading":"いぬ が います。","romaji":"Inu ga imasu.","english":"There is a dog.","gap":1,"wrong":["を","に","で"]},
+        {"id":"ga-2","japanese":"本があります。","reading":"ほん が あります。","romaji":"Hon ga arimasu.","english":"There is a book.","gap":2,"wrong":["います","です","します"]},
+        {"id":"ga-3","japanese":"猫が好きです。","reading":"ねこ が すき です。","romaji":"Neko ga suki desu.","english":"I like cats.","gap":1,"wrong":["を","に","で"]},
+        {"id":"ga-4","japanese":"子供がいます。","reading":"こども が います。","romaji":"Kodomo ga imasu.","english":"There is a child.","gap":2,"wrong":["あります","です","します"]},
+        {"id":"ga-5","japanese":"お茶が好きですか。","reading":"おちゃ が すき です か。","romaji":"Ocha ga suki desu ka?","english":"Do you like tea?","gap":1,"wrong":["を","に","で"]},
+        {"id":"ga-6","japanese":"時間があります。","reading":"じかん が あります。","romaji":"Jikan ga arimasu.","english":"I have time.","gap":1,"wrong":["を","に","で"]}
+      ],
+      "changes": []
+    },
+    "grammar-ni": {
+      "symbol": "に", "pattern": "A に (verb)ます", "meaning": "At a time, to a place",
+      "explanation": "に marks a point in time, like “at” or “on”. It also marks the place you are going to.\nFor destinations you will sometimes hear へ (read e) instead. The meaning is almost the same.",
+      "sentences": [
+        {"id":"ni-1","japanese":"七時に起きます。","reading":"しちじ に おきます。","romaji":"Shichiji ni okimasu.","english":"I get up at seven.","gap":1,"wrong":["を","で","が"]},
+        {"id":"ni-2","japanese":"学校に行きます。","reading":"がっこう に いきます。","romaji":"Gakkou ni ikimasu.","english":"I go to school.","gap":1,"wrong":["を","で","が"]},
+        {"id":"ni-3","japanese":"日曜日に休みます。","reading":"にちようび に やすみます。","romaji":"Nichiyoubi ni yasumimasu.","english":"I rest on Sunday.","gap":1,"wrong":["で","が","と"]},
+        {"id":"ni-4","japanese":"家に帰ります。","reading":"いえ に かえります。","romaji":"Ie ni kaerimasu.","english":"I go home.","gap":1,"wrong":["を","で","が"]},
+        {"id":"ni-5","japanese":"九時に寝ます。","reading":"くじ に ねます。","romaji":"Kuji ni nemasu.","english":"I go to bed at nine.","gap":1,"wrong":["を","で","が"]},
+        {"id":"ni-6","japanese":"何時に起きますか。","reading":"なんじ に おきます か。","romaji":"Nanji ni okimasu ka?","english":"What time do you get up?","gap":0,"wrong":["どこ","だれ","なに"]}
+      ],
+      "changes": []
+    },
+    "grammar-ni-place": {
+      "symbol": "に", "pattern": "(place) に A が あります", "meaning": "There is A in a place",
+      "explanation": "に also marks where something is. The place usually comes first, then the thing with が.\nのうえ means “on top of”, and のなか means “inside”.",
+      "sentences": [
+        {"id":"ni-place-1","japanese":"机の上に本があります。","reading":"つくえ の うえ に ほん が あります。","romaji":"Tsukue no ue ni hon ga arimasu.","english":"There is a book on the desk.","gap":3,"wrong":["を","で","と"]},
+        {"id":"ni-place-2","japanese":"部屋に猫がいます。","reading":"へや に ねこ が います。","romaji":"Heya ni neko ga imasu.","english":"There is a cat in the room.","gap":1,"wrong":["を","で","と"]},
+        {"id":"ni-place-3","japanese":"病院はどこにありますか。","reading":"びょういん は どこ に あります か。","romaji":"Byouin wa doko ni arimasu ka?","english":"Where is the hospital?","gap":3,"wrong":["を","で","と"]},
+        {"id":"ni-place-4","japanese":"母は家にいます。","reading":"はは は いえ に います。","romaji":"Haha wa ie ni imasu.","english":"My mother is at home.","gap":3,"wrong":["を","で","と"]},
+        {"id":"ni-place-5","japanese":"かばんの中に傘があります。","reading":"かばん の なか に かさ が あります。","romaji":"Kaban no naka ni kasa ga arimasu.","english":"There is an umbrella in the bag.","gap":3,"wrong":["を","で","と"]},
+        {"id":"ni-place-6","japanese":"兄は東京にいます。","reading":"あに は とうきょう に います。","romaji":"Ani wa Toukyou ni imasu.","english":"My older brother is in Tokyo.","gap":4,"wrong":["あります","です","します"]}
+      ],
+      "changes": []
+    },
+    "grammar-de": {
+      "symbol": "で", "pattern": "A で (verb)ます", "meaning": "In a place, by means of",
+      "explanation": "で marks the place where something is done. It also marks what you use to do it, such as a bus or chopsticks.\nCompare: に is where something is, and で is where something happens.",
+      "sentences": [
+        {"id":"de-1","japanese":"図書館で本を読みます。","reading":"としょかん で ほん を よみます。","romaji":"Toshokan de hon o yomimasu.","english":"I read books at the library.","gap":1,"wrong":["に","を","が"]},
+        {"id":"de-2","japanese":"バスで行きます。","reading":"バス で いきます。","romaji":"Basu de ikimasu.","english":"I go by bus.","gap":1,"wrong":["に","を","が"]},
+        {"id":"de-3","japanese":"学校で勉強します。","reading":"がっこう で べんきょう します。","romaji":"Gakkou de benkyou shimasu.","english":"I study at school.","gap":1,"wrong":["に","を","が"]},
+        {"id":"de-4","japanese":"箸で食べます。","reading":"はし で たべます。","romaji":"Hashi de tabemasu.","english":"I eat with chopsticks.","gap":1,"wrong":["に","を","が"]},
+        {"id":"de-5","japanese":"家で映画を見ます。","reading":"いえ で えいが を みます。","romaji":"Ie de eiga o mimasu.","english":"I watch movies at home.","gap":1,"wrong":["に","を","が"]},
+        {"id":"de-6","japanese":"どこで買いますか。","reading":"どこ で かいます か。","romaji":"Doko de kaimasu ka?","english":"Where do you buy it?","gap":1,"wrong":["に","を","が"]}
+      ],
+      "changes": []
+    },
+    "grammar-masen": {
+      "symbol": "ません", "pattern": "… (verb)ません", "meaning": "I do not, I will not",
+      "explanation": "Change ます to ません to say that something does not happen. The rest of the sentence stays as it is.",
+      "sentences": [
+        {"id":"masen-1","japanese":"お酒を飲みません。","reading":"おさけ を のみません。","romaji":"Osake o nomimasen.","english":"I do not drink alcohol.","gap":2,"wrong":["のみます","です","います"]},
+        {"id":"masen-2","japanese":"肉を食べません。","reading":"にく を たべません。","romaji":"Niku o tabemasen.","english":"I do not eat meat.","gap":2,"wrong":["たべます","です","あります"]},
+        {"id":"masen-3","japanese":"今日は行きません。","reading":"きょう は いきません。","romaji":"Kyou wa ikimasen.","english":"I am not going today.","gap":2,"wrong":["いきます","です","が"]},
+        {"id":"masen-4","japanese":"テレビを見ません。","reading":"テレビ を みません。","romaji":"Terebi o mimasen.","english":"I do not watch TV.","gap":2,"wrong":["みます","です","あります"]},
+        {"id":"masen-5","japanese":"時間がありません。","reading":"じかん が ありません。","romaji":"Jikan ga arimasen.","english":"I do not have time.","gap":2,"wrong":["あります","いません","です"]},
+        {"id":"masen-6","japanese":"犬はいません。","reading":"いぬ は いません。","romaji":"Inu wa imasen.","english":"There is no dog.","gap":2,"wrong":["います","ありません","です"]}
+      ],
+      "changes": [
+        {"from":"のみます","to":"のみません","romaji":"nomimasen","english":"do not drink"},
+        {"from":"いきます","to":"いきません","romaji":"ikimasen","english":"do not go"},
+        {"from":"みます","to":"みません","romaji":"mimasen","english":"do not watch"},
+        {"from":"かいます","to":"かいません","romaji":"kaimasen","english":"do not buy"}
+      ]
+    },
+    "grammar-ja-arimasen": {
+      "symbol": "じゃ", "pattern": "A は B じゃ ありません", "meaning": "A is not B",
+      "explanation": "です becomes じゃありません to say what something is not.\nIn writing and formal speech you will see ではありません. It means the same.",
+      "sentences": [
+        {"id":"ja-arimasen-1","japanese":"学生じゃありません。","reading":"がくせい じゃ ありません。","romaji":"Gakusei ja arimasen.","english":"I am not a student.","gap":1,"wrong":["を","に","と"]},
+        {"id":"ja-arimasen-2","japanese":"これは水じゃありません。","reading":"これ は みず じゃ ありません。","romaji":"Kore wa mizu ja arimasen.","english":"This is not water.","gap":3,"wrong":["を","に","と"]},
+        {"id":"ja-arimasen-3","japanese":"父は先生じゃありません。","reading":"ちち は せんせい じゃ ありません。","romaji":"Chichi wa sensei ja arimasen.","english":"My father is not a teacher.","gap":4,"wrong":["います","です","か"]},
+        {"id":"ja-arimasen-4","japanese":"わたしの傘じゃありません。","reading":"わたし の かさ じゃ ありません。","romaji":"Watashi no kasa ja arimasen.","english":"It is not my umbrella.","gap":3,"wrong":["を","に","と"]},
+        {"id":"ja-arimasen-5","japanese":"今日は日曜日じゃありません。","reading":"きょう は にちようび じゃ ありません。","romaji":"Kyou wa nichiyoubi ja arimasen.","english":"Today is not Sunday.","gap":3,"wrong":["を","に","と"]},
+        {"id":"ja-arimasen-6","japanese":"これは猫じゃありません。","reading":"これ は ねこ じゃ ありません。","romaji":"Kore wa neko ja arimasen.","english":"This is not a cat.","gap":4,"wrong":["います","です","か"]}
+      ],
+      "changes": [
+        {"from":"がくせい です","to":"がくせい じゃ ありません","romaji":"gakusei ja arimasen","english":"is not a student","also":["がくせい では ありません","gakusei deha arimasen"]},
+        {"from":"みず です","to":"みず じゃ ありません","romaji":"mizu ja arimasen","english":"is not water","also":["みず では ありません","mizu deha arimasen"]},
+        {"from":"せんせい です","to":"せんせい じゃ ありません","romaji":"sensei ja arimasen","english":"is not a teacher","also":["せんせい では ありません","sensei deha arimasen"]}
+      ]
+    },
+    "grammar-mashita": {
+      "symbol": "ました", "pattern": "… (verb)ました", "meaning": "I did",
+      "explanation": "Change ます to ました to talk about the past.\nTo say that something did not happen, add でした to ません: ませんでした.",
+      "sentences": [
+        {"id":"mashita-1","japanese":"昨日映画を見ました。","reading":"きのう えいが を みました。","romaji":"Kinou eiga o mimashita.","english":"I watched a movie yesterday.","gap":3,"wrong":["みます","みません","です"]},
+        {"id":"mashita-2","japanese":"パンを買いました。","reading":"パン を かいました。","romaji":"Pan o kaimashita.","english":"I bought bread.","gap":2,"wrong":["かいます","かいません","です"]},
+        {"id":"mashita-3","japanese":"京都に行きました。","reading":"きょうと に いきました。","romaji":"Kyouto ni ikimashita.","english":"I went to Kyoto.","gap":2,"wrong":["いきます","いきません","です"]},
+        {"id":"mashita-4","japanese":"友達に会いました。","reading":"ともだち に あいました。","romaji":"Tomodachi ni aimashita.","english":"I met a friend.","gap":2,"wrong":["あいます","あいません","です"]},
+        {"id":"mashita-5","japanese":"本を読みませんでした。","reading":"ほん を よみませんでした。","romaji":"Hon o yomimasendeshita.","english":"I did not read the book.","gap":2,"wrong":["よみました","よみます","でした"]},
+        {"id":"mashita-6","japanese":"何を食べましたか。","reading":"なに を たべました か。","romaji":"Nani o tabemashita ka?","english":"What did you eat?","gap":2,"wrong":["たべます","たべません","です"]}
+      ],
+      "changes": [
+        {"from":"たべます","to":"たべました","romaji":"tabemashita","english":"ate"},
+        {"from":"いきます","to":"いきました","romaji":"ikimashita","english":"went"},
+        {"from":"よみます","to":"よみました","romaji":"yomimashita","english":"read, in the past"},
+        {"from":"みます","to":"みませんでした","romaji":"mimasendeshita","english":"did not watch"}
+      ]
+    },
+    "grammar-deshita": {
+      "symbol": "でした", "pattern": "A は B でした", "meaning": "A was B",
+      "explanation": "です becomes でした in the past, like “was”.\nIts negative is じゃありませんでした.",
+      "sentences": [
+        {"id":"deshita-1","japanese":"昨日は雨でした。","reading":"きのう は あめ でした。","romaji":"Kinou wa ame deshita.","english":"Yesterday was rainy.","gap":3,"wrong":["です","ました","ます"]},
+        {"id":"deshita-2","japanese":"父は先生でした。","reading":"ちち は せんせい でした。","romaji":"Chichi wa sensei deshita.","english":"My father was a teacher.","gap":3,"wrong":["です","ました","ます"]},
+        {"id":"deshita-3","japanese":"昨日は休みでした。","reading":"きのう は やすみ でした。","romaji":"Kinou wa yasumi deshita.","english":"Yesterday was a day off.","gap":3,"wrong":["です","ました","ます"]},
+        {"id":"deshita-4","japanese":"テストは月曜日でした。","reading":"テスト は げつようび でした。","romaji":"Tesuto wa getsuyoubi deshita.","english":"The test was on Monday.","gap":3,"wrong":["です","ました","ます"]},
+        {"id":"deshita-5","japanese":"猫じゃありませんでした。","reading":"ねこ じゃ ありませんでした。","romaji":"Neko ja arimasendeshita.","english":"It was not a cat.","gap":2,"wrong":["ありません","です","ました"]},
+        {"id":"deshita-6","japanese":"旅行はどうでしたか。","reading":"りょこう は どう でした か。","romaji":"Ryokou wa dou deshita ka?","english":"How was the trip?","gap":2,"wrong":["どこ","だれ","なに"]}
+      ],
+      "changes": [
+        {"from":"げつようび です","to":"げつようび でした","romaji":"getsuyoubi deshita","english":"was Monday"},
+        {"from":"せんせい です","to":"せんせい でした","romaji":"sensei deshita","english":"was a teacher"},
+        {"from":"やすみ です","to":"やすみ でした","romaji":"yasumi deshita","english":"was a day off"}
+      ]
+    }
+  }
+}
