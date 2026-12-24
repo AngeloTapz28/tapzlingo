@@ -190,6 +190,29 @@ void main() {
       expect(recent.map((k) => k.japanese).join(), 'あいうえお');
     });
 
+    test('recent words and kanji know how they are said', () async {
+      final progress = progressAt(db, testNow);
+      for (final (lesson, japanese, speech) in [
+        ('hira-a', 'あ', 'あ'),
+        ('words-food-2', '水', 'みず'),
+        ('kanji-week-1', '水', 'みず'),
+      ]) {
+        await progress.recordLessonCompletion(
+          lessonId: lesson,
+          xp: 10,
+          accuracy: 1,
+        );
+        final recent = await progress.watchRecentItems(limit: 100).first;
+        expect(
+          recent
+              .where((item) => item.japanese == japanese)
+              .map((i) => i.speech),
+          everyElement(speech),
+        );
+        expect(recent.map((item) => item.japanese), contains(japanese));
+      }
+    });
+
     test('repeating a lesson keeps the best score and first date', () async {
       final next = testNow.add(const Duration(days: 1));
       await progressAt(

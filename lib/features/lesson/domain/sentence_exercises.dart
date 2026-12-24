@@ -31,6 +31,7 @@ class SentenceExercises {
       item: item,
       spoken: sentence.japanese,
       prompt: sentence.english,
+      tilesSpeak: true,
       tiles: _scrambled(model, (tiles) => isValidJapaneseOrder(tiles, model)),
       accepted: (tiles) => isValidJapaneseOrder(tiles, model),
       solution: showRomaji
@@ -60,6 +61,7 @@ class SentenceExercises {
       item: item,
       spoken: sentence.japanese,
       prompt: sentence.japanese,
+      promptSpeech: sentence.japanese,
       hint: sentence.needsReading ? sentence.reading : null,
       tiles: _scrambled([
         ...model,

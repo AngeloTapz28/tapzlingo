@@ -313,13 +313,19 @@ class Dialogue {
 
 /// A character or word from a finished lesson.
 class LearnedItem {
-  const LearnedItem(this.japanese, this.meaning);
+  const LearnedItem(this.japanese, this.meaning, {required this.speech});
 
   final String japanese;
   final String meaning;
 
+  /// What to say aloud, in kana.
+  final String speech;
+
   /// The meaning without its notes: "Four (also shi)" becomes "Four".
-  String get shortMeaning => meaning.split(RegExp(r' \(|;')).first;
+  String get shortMeaning => shortened(meaning);
+
+  static String shortened(String meaning) =>
+      meaning.split(RegExp(r' \(|;')).first;
 }
 
 class Lesson {

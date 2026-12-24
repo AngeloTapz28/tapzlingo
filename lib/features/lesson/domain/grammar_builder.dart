@@ -98,6 +98,7 @@ class GrammarBuilder {
     ExerciseKind.reply,
     (text) => text.reading.replaceAll('。', ''),
     prompt: said.text.japanese,
+    promptSpeech: said.text.japanese,
     hint: [
       if (said.text.needsReading) said.text.reading,
       'Say: ${answer.text.english}',
@@ -164,7 +165,11 @@ class GrammarBuilder {
       hint: sentence.text.english,
       choices: [
         for (final option in options)
-          Choice(option, explanation: _explain(sentence, option)),
+          Choice(
+            option,
+            explanation: _explain(sentence, option),
+            speech: saidAlone(option),
+          ),
       ],
       answer: options.indexOf(answer),
       solution: _sentences.solutionFor(sentence.text),
@@ -178,6 +183,7 @@ class GrammarBuilder {
     String? prompt,
     String? hint,
     String? speech,
+    String? promptSpeech,
     List<GrammarSentence>? among,
   }) {
     final others = _shuffled(
@@ -191,11 +197,13 @@ class GrammarBuilder {
       prompt: prompt,
       hint: hint,
       speech: speech,
+      promptSpeech: promptSpeech,
       choices: [
         for (final option in options)
           Choice(
             label(option.text),
             explanation: '${option.text.japanese} ${option.text.english}',
+            speech: kind == ExerciseKind.reply ? option.text.japanese : null,
           ),
       ],
       answer: options.indexOf(sentence),
@@ -208,6 +216,7 @@ class GrammarBuilder {
     ExerciseKind.multipleChoice,
     (text) => text.english,
     prompt: sentence.text.japanese,
+    promptSpeech: sentence.text.japanese,
     hint: sentence.text.needsReading ? sentence.text.reading : null,
   );
 

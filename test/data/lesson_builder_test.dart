@@ -120,6 +120,57 @@ void main() {
     });
   }
 
+  test('hearing a word by tapping it never gives the answer away', () {
+    final heard = <ExerciseKind>{};
+    for (final (lesson, steps) in everyLesson(true)) {
+      for (final step in steps) {
+        final reason = '${lesson.id} $step';
+        switch (step) {
+          case ChoiceExercise(:final kind, :final choices, :final promptSpeech):
+            final said = choices.map((choice) => choice.speech).nonNulls;
+            if (said.isNotEmpty || promptSpeech != null) heard.add(kind);
+            // These ask which spelling makes a sound.
+            if (kind
+                case ExerciseKind.pickCharacter ||
+                    ExerciseKind.listen ||
+                    ExerciseKind.spell) {
+              expect([...said, ?promptSpeech], isEmpty, reason: reason);
+            }
+            // These ask for the sound of a character, word or mark.
+            if (lesson.kana.isNotEmpty || lesson.sound != null) {
+              expect([...said, ?promptSpeech], isEmpty, reason: reason);
+            }
+            if (lesson.kanji.isNotEmpty) {
+              expect(promptSpeech, isNull, reason: reason);
+            }
+            if (kind == ExerciseKind.fillBlank) {
+              expect(said, hasLength(choices.length), reason: reason);
+            }
+          case MatchExercise():
+            heard.add(step.kind);
+            expect(step.speech, hasLength(step.pairs.length), reason: reason);
+            expect(
+              step.matchesReadings,
+              lesson.kana.isNotEmpty,
+              reason: reason,
+            );
+          case TileExercise():
+            heard.add(step.kind);
+            expect(step.tilesSpeak, step.promptSpeech == null, reason: reason);
+          default:
+        }
+      }
+    }
+    expect(heard, {
+      ExerciseKind.multipleChoice,
+      ExerciseKind.fillBlank,
+      ExerciseKind.reply,
+      ExerciseKind.match,
+      ExerciseKind.arrange,
+      ExerciseKind.translate,
+    });
+  });
+
   test('wrong choices were taught before, and never sound the same', () {
     final numbers = {
       for (final lesson in course.lessons)

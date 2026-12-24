@@ -67,7 +67,10 @@ class LessonBuilder {
 
   List<LessonStep> _kanaLesson() => [
     ..._meetAndRecognise(lesson.kana, introduceKana, _kanaToSound),
-    _match([for (final kana in lesson.kana) (kana.character, kana.romaji)]),
+    _match([
+      for (final kana in lesson.kana)
+        (kana.character, kana.romaji, kana.character),
+    ], matchesReadings: true),
     // Pairs such as きゃ are two characters already written before.
     for (final kana in _shuffled(lesson.kana).take(3)) ?writeKana(kana),
     for (final (index, kana) in _shuffled(lesson.kana).indexed)
@@ -189,13 +192,15 @@ class LessonBuilder {
     final used = <ExerciseKind, int>{};
     return [
       ..._meetAndRecognise(lesson.words, introduceWord, _wordToMeaning),
-      _match([for (final word in lesson.words) (word.japanese, _short(word))]),
+      _match([
+        for (final word in lesson.words)
+          (word.japanese, _short(word), word.speech),
+      ]),
       for (final word in _shuffled(lesson.words)) recallWord(word, used),
     ];
   }
 
-  static String _short(Word word) =>
-      LearnedItem(word.japanese, word.english).shortMeaning;
+  static String _short(Word word) => LearnedItem.shortened(word.english);
 
   static String _means(Word word) => word.needsReading
       ? '${word.japanese} (${word.reading}) means "${word.english}".'
@@ -222,6 +227,7 @@ class LessonBuilder {
     String? prompt,
     String? hint,
     String? speech,
+    String? promptSpeech,
     String? solution,
   }) {
     final others = _shuffled(lesson.words.where((other) => other != word))
@@ -234,6 +240,7 @@ class LessonBuilder {
       prompt: prompt,
       hint: hint,
       speech: speech,
+      promptSpeech: promptSpeech,
       choices: [
         for (final option in options)
           Choice(
@@ -241,6 +248,10 @@ class LessonBuilder {
             explanation: _means(option),
             reading: option.needsReading && label(option) == option.japanese
                 ? option.reading
+                : null,
+            speech:
+                kind != ExerciseKind.listen && label(option) == option.japanese
+                ? option.speech
                 : null,
           ),
       ],
@@ -254,6 +265,7 @@ class LessonBuilder {
     word,
     (option) => option.english,
     prompt: word.japanese,
+    promptSpeech: word.speech,
     hint: word.needsReading ? word.reading : null,
   );
 
@@ -343,10 +355,15 @@ class LessonBuilder {
     return steps;
   }
 
-  MatchExercise _match(List<(String, String)> all) {
+  MatchExercise _match(
+    List<(String japanese, String meaning, String speech)> all, {
+    bool matchesReadings = false,
+  }) {
     final pairs = _shuffled(all).take(_maxPairs).toList();
     return MatchExercise(
-      pairs: pairs,
+      pairs: [for (final (japanese, meaning, _) in pairs) (japanese, meaning)],
+      speech: [for (final (_, _, speech) in pairs) speech],
+      matchesReadings: matchesReadings,
       rightOrder: _shuffled(List.generate(pairs.length, (i) => i)),
     );
   }

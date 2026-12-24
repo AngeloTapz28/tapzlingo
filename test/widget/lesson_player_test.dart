@@ -431,9 +431,11 @@ void main() {
     await robot.open('hira-a');
     await robot.playUntil(ExerciseKind.listen);
     final step = robot.session.current as ChoiceExercise;
-    expect(speech.spoken, [step.speech]);
+    // Whatever was tapped on the way here was said too.
+    expect(speech.spoken.last, step.speech);
+    speech.spoken.clear();
     await tester.tap(find.byTooltip('Play again'));
-    expect(speech.spoken, [step.speech, step.speech]);
+    expect(speech.spoken, [step.speech]);
     await tester.tap(find.text("I can't listen now"));
     await settle(tester);
     if (robot.session.phase == SessionPhase.asking) await robot.playToEnd();

@@ -36,6 +36,7 @@ class SoundBuilder {
       MatchExercise(
         pairs: [for (final word in pairs) (word.japanese, word.english)],
         rightOrder: _shuffled(List.generate(pairs.length, (i) => i)),
+        speech: [for (final word in pairs) word.japanese],
       ),
       for (final (index, word) in _shuffled(point.words).indexed)
         review(word, index),

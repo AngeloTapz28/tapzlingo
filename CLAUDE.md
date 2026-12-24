@@ -9,11 +9,11 @@ own branding (the egg teacher, a Japanese school theme). Read `ARCHITECTURE.md` 
 - All seven phases and all six stages are built: hiragana, katakana, words, grammar, kanji,
   conversations. 104 lessons, content version 8, database version 8.
 - Repository: public, `AngeloTapz28/tapzlingo` on GitHub, branch `main`.
-- 353 tests pass, and 5 more in a browser. The Windows app was built and tested on a real PC. The browser copy works too.
+- 363 tests pass, and 5 more in a browser. The Windows app was built and tested on a real PC. The browser copy works too.
 
 Not done or not checked:
 
-- Windows' Japanese voice plays in Chrome and in the Windows app. Nobody has listened yet to judge how it sounds.
+- Windows' Japanese voice plays in Chrome and in the Windows app. The owner tried the web version and found it good.
 - `flutter test --platform chrome` did not start on the second PC, not even with an empty test. The
   browser tests ran there as a page: `flutter build web -t test/browser/browser_speech_test.dart`.
 - No native recordings yet (`assets/audio/README.md` says how to add them).
@@ -48,5 +48,7 @@ Not done or not checked:
 - After changing content, raise `version` in `curriculum.json`. After changing tables, follow
   "Changing the database" in `README.md`.
 - A very long project path breaks the Windows build. A short one such as `C:\dev\tapzlingo` works.
+- Japanese on screen is said when tapped: `TapToHear` beside a Listen button, `HearableTile` without one.
+  In questions, leave `speech` null wherever hearing it would give the answer away.
 - `ref.read(provider.future)` waits forever when nobody listens: `LessonPlayer.build` listens first.
 - Assets over 50 KB are decoded directly, because `rootBundle.loadString` stalls in widget tests.

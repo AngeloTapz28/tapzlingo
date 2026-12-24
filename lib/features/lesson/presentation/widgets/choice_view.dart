@@ -5,11 +5,12 @@ import '../../../../core/design/app_colors.dart';
 import '../../../../core/design/tokens.dart';
 import '../../../../core/layout/breakpoints.dart';
 import '../../../audio/data/audio_providers.dart';
+import '../../../audio/presentation/tap_to_hear.dart';
 import '../../domain/exercise.dart';
 import 'answer_tile.dart';
 import 'prompt.dart';
 
-class ChoiceView extends StatelessWidget {
+class ChoiceView extends ConsumerWidget {
   const ChoiceView({
     required this.exercise,
     required this.selected,
@@ -36,7 +37,7 @@ class ChoiceView extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final showNumbers = ScreenSize.of(context) != ScreenSize.compact;
     // Single characters get large square-ish cards, words get rows.
     final characters = exercise.choices.every(
@@ -48,14 +49,23 @@ class ChoiceView extends StatelessWidget {
       look: _look(index),
       number: showNumbers ? index + 1 : null,
       fontSize: characters ? 52 : 18,
-      onTap: isGraded ? null : () => onSelect(index),
+      onTap: isGraded
+          ? null
+          : () {
+              onSelect(index);
+              sayIfPossible(ref, exercise.choices[index].speech);
+            },
     );
     final count = exercise.choices.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (exercise.prompt case final prompt?)
-          Prompt(text: prompt, hint: exercise.hint)
+          Prompt(
+            text: prompt,
+            hint: exercise.hint,
+            speech: exercise.promptSpeech,
+          )
         else
           _ListenPrompt(
             speech: exercise.speech!,

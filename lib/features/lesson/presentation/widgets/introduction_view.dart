@@ -6,6 +6,7 @@ import '../../../../core/design/app_theme.dart';
 import '../../../../core/design/tokens.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../audio/presentation/speak_button.dart';
+import '../../../audio/presentation/tap_to_hear.dart';
 import '../../../learn/presentation/widgets/kanji_card.dart';
 import '../../../profile/data/drift_learner_repository.dart';
 import '../../../writing/presentation/stroke_order_view.dart';
@@ -49,15 +50,18 @@ class ItemCard extends ConsumerWidget {
       padding: const EdgeInsets.all(Space.xl),
       child: Column(
         children: [
-          Text(
-            step.japanese,
-            textAlign: TextAlign.center,
-            style: AppType.japanese(
-              step.isCharacter
-                  ? 108
-                  : step.japanese.length > 8
-                  ? 28
-                  : 44,
+          TapToHear(
+            japanese: step.speech,
+            child: Text(
+              step.japanese,
+              textAlign: TextAlign.center,
+              style: AppType.japanese(
+                step.isCharacter
+                    ? 108
+                    : step.japanese.length > 8
+                    ? 28
+                    : 44,
+              ),
             ),
           ),
           if (readings.isNotEmpty)
@@ -82,10 +86,13 @@ class ItemCard extends ConsumerWidget {
           ],
           if (step.exampleJapanese != null) ...[
             const Divider(height: Space.xxl),
-            Text(
-              step.exampleJapanese!,
-              textAlign: TextAlign.center,
-              style: AppType.japanese(20),
+            TapToHear(
+              japanese: step.exampleJapanese,
+              child: Text(
+                step.exampleJapanese!,
+                textAlign: TextAlign.center,
+                style: AppType.japanese(20),
+              ),
             ),
             const SizedBox(height: Space.xs),
             if (step.exampleReading case final reading?)
