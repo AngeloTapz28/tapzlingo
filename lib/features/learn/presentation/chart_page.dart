@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,21 +8,53 @@ import '../../../core/design/tokens.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/page_scroll.dart';
+import '../../audio/data/audio_providers.dart';
+import '../../audio/presentation/speak_button.dart';
+import '../../audio/presentation/tap_to_hear.dart';
 import '../domain/course.dart';
 import 'widgets/learn_scaffolding.dart';
 
-/// The traditional five-column character table.
-class ChartPage extends StatefulWidget {
+/// One place in the chart: a character, or a mark such as small っ.
+class _Entry {
+  _Entry.kana(this.lesson, Kana kana)
+    : character = kana.character,
+      reading = kana.romaji,
+      speech = kana.character,
+      example = null;
+
+  /// A mark has no sound of its own, so it is heard in a word.
+  _Entry.mark(this.lesson, SoundPoint point)
+    : character = point.symbol,
+      reading = point.meaning,
+      speech = point.words.first.japanese,
+      example = point.words.first.japanese;
+
+  final Lesson lesson;
+  final String character;
+  final String reading;
+  final String speech;
+  final String? example;
+}
+
+/// The traditional five-column character table. Choosing a character says it
+/// and offers its lesson.
+class ChartPage extends ConsumerStatefulWidget {
   const ChartPage({super.key});
 
   @override
-  State<ChartPage> createState() => _ChartPageState();
+  ConsumerState<ChartPage> createState() => _ChartPageState();
 }
 
-class _ChartPageState extends State<ChartPage> {
+class _ChartPageState extends ConsumerState<ChartPage> {
   static const _scripts = [Stage.hiragana, Stage.katakana];
 
   Stage? _picked;
+  _Entry? _chosen;
+
+  void _choose(_Entry entry) {
+    setState(() => _chosen = entry);
+    sayIfPossible(ref, entry.speech);
+  }
 
   @override
   Widget build(BuildContext context) => CourseLoader(
@@ -33,7 +66,10 @@ class _ChartPageState extends State<ChartPage> {
           (course.currentUnit.stage == Stage.katakana
               ? Stage.katakana
               : Stage.hiragana);
-      return PageScroll(
+      final canHear =
+          ref.watch(activeSpeechProvider).value?.canSay('あ') ?? false;
+      final chosen = _chosen;
+      final page = PageScroll(
         maxWidth: both ? 1080 : 560,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -43,8 +79,8 @@ class _ChartPageState extends State<ChartPage> {
             Text('Character chart', style: context.text.headlineMedium),
             const SizedBox(height: Space.xs),
             Text(
-              'Characters you have learned are green. Choose one to open its '
-              'lesson.',
+              'Characters you have learned are green. Choose one to '
+              '${canHear ? 'hear it or open' : 'open'} its lesson.',
               style: context.text.bodyLarge?.copyWith(
                 color: context.colors.textMuted,
               ),
@@ -59,7 +95,11 @@ class _ChartPageState extends State<ChartPage> {
                     Expanded(
                       child: AppCard(
                         title: option.label,
-                        child: _Table(units: course.unitsIn(option)),
+                        child: _Table(
+                          units: course.unitsIn(option),
+                          chosen: chosen?.character,
+                          onChoose: _choose,
+                        ),
                       ),
                     ),
                 ],
@@ -72,26 +112,133 @@ class _ChartPageState extends State<ChartPage> {
                     ButtonSegment(value: option, label: Text(option.label)),
                 ],
                 selected: {script},
-                onSelectionChanged: (picked) =>
-                    setState(() => _picked = picked.first),
+                onSelectionChanged: (picked) => setState(() {
+                  _picked = picked.first;
+                  _chosen = null;
+                }),
               ),
               const SizedBox(height: Space.lg),
               AppCard(
                 padding: const EdgeInsets.all(Space.md),
-                child: _Table(units: course.unitsIn(script)),
+                child: _Table(
+                  units: course.unitsIn(script),
+                  chosen: chosen?.character,
+                  onChoose: _choose,
+                ),
               ),
             ],
           ],
         ),
       );
+      return Column(
+        children: [
+          Expanded(child: page),
+          if (chosen != null) _ChosenBar(entry: chosen),
+        ],
+      );
     },
   );
 }
 
+/// What was chosen, kept in view below the table.
+class _ChosenBar extends StatelessWidget {
+  const _ChosenBar({required this.entry});
+
+  final _Entry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = context.text.bodyMedium?.copyWith(
+      color: context.colors.textMuted,
+    );
+    return Material(
+      color: context.colors.surface,
+      shape: Border(top: BorderSide(color: context.colors.line)),
+      child: SafeArea(
+        top: false,
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.lg,
+                vertical: Space.md,
+              ),
+              child: SizedBox(
+                width: double.infinity,
+                // Large text puts the buttons on a line of their own.
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: Space.md,
+                  runSpacing: Space.sm,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: Space.md,
+                      children: [
+                        Text(entry.character, style: AppType.japanese(36)),
+                        Flexible(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                entry.reading,
+                                style: context.text.titleMedium,
+                              ),
+                              Text(
+                                entry.example == null
+                                    ? entry.lesson.title
+                                    : 'As in ${entry.example}',
+                                style: muted,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: Space.sm,
+                      children: [
+                        SpeakButton(japanese: entry.speech),
+                        Flexible(
+                          child: FilledButton(
+                            onPressed: () =>
+                                context.go('/learn/lesson/${entry.lesson.id}'),
+                            child: const Text('Open lesson'),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _Table extends StatelessWidget {
-  const _Table({required this.units});
+  const _Table({
+    required this.units,
+    required this.chosen,
+    required this.onChoose,
+  });
 
   final List<CourseUnit> units;
+  final String? chosen;
+  final ValueChanged<_Entry> onChoose;
+
+  Widget _cell(_Entry entry) => _Cell(
+    entry: entry,
+    isChosen: entry.character == chosen,
+    onTap: () => onChoose(entry),
+  );
 
   List<(Lesson, Kana)> _of(KanaKind kind) => [
     for (final unit in units)
@@ -144,11 +291,7 @@ class _Table extends StatelessWidget {
                 Expanded(
                   child: entry == null
                       ? const SizedBox.shrink()
-                      : _Cell(
-                          lesson: entry.$1,
-                          character: entry.$2.character,
-                          reading: entry.$2.romaji,
-                        ),
+                      : _cell(_Entry.kana(entry.$1, entry.$2)),
                 ),
             ],
           ),
@@ -159,13 +302,7 @@ class _Table extends StatelessWidget {
           spacing: Space.sm,
           children: [
             for (final (lesson, point) in _marks)
-              Expanded(
-                child: _Cell(
-                  lesson: lesson,
-                  character: point.symbol,
-                  reading: point.meaning,
-                ),
-              ),
+              Expanded(child: _cell(_Entry.mark(lesson, point))),
           ],
         ),
       ],
@@ -190,31 +327,38 @@ class _Heading extends StatelessWidget {
 
 class _Cell extends StatelessWidget {
   const _Cell({
-    required this.lesson,
-    required this.character,
-    required this.reading,
+    required this.entry,
+    required this.isChosen,
+    required this.onTap,
   });
 
-  final Lesson lesson;
-  final String character;
-  final String reading;
+  final _Entry entry;
+  final bool isChosen;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final _Entry(:lesson, :character, :reading) = entry;
     return Semantics(
       button: true,
+      selected: isChosen,
       label:
           '$character, $reading'
           '${lesson.isComplete ? ', learned' : ''}',
       excludeSemantics: true,
-      onTap: () => _open(context),
+      onTap: onTap,
       child: Material(
         color: lesson.isComplete ? colors.primarySoft : colors.muted,
-        borderRadius: BorderRadius.circular(Corner.control),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Corner.control),
+          side: isChosen
+              ? BorderSide(color: colors.primary, width: 2)
+              : BorderSide.none,
+        ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => _open(context),
+          onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: Space.sm),
             child: Column(
@@ -235,6 +379,4 @@ class _Cell extends StatelessWidget {
       ),
     );
   }
-
-  void _open(BuildContext context) => context.go('/learn/lesson/${lesson.id}');
 }

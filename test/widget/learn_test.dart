@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapzlingo/core/database/app_database.dart';
 import 'package:tapzlingo/features/learn/presentation/widgets/word_card.dart';
@@ -39,21 +40,82 @@ void main() {
     expect(find.text('Good morning'), findsOneWidget);
   });
 
-  testWidgets('chart opens the lesson of the chosen character', (tester) async {
-    await pumpApp(tester, db);
+  testWidgets('chart says the chosen character and offers its lesson', (
+    tester,
+  ) async {
+    final speech = FakeSpeech(available: true);
+    await pumpApp(tester, db, speech: speech);
     await open(tester, ['Learn', 'Character chart']);
+    expect(find.text('Open lesson'), findsNothing);
+    final cell = find.bySemanticsLabel('ぬ, nu');
+    await tester.tap(cell);
+    await settle(tester);
+    expect(speech.spoken, ['ぬ']);
+    expect(tester.getSemantics(cell), isSemantics(isSelected: true));
+    await tester.tap(cell);
+    await tester.tap(find.byTooltip(RegExp('Listen')));
+    expect(speech.spoken, ['ぬ', 'ぬ', 'ぬ']);
+    expect(find.text('Start lesson'), findsNothing);
+    await open(tester, ['Open lesson']);
+    expect(find.text('The N row'), findsOneWidget);
+    expect(find.text('Start lesson'), findsOneWidget);
+  });
+
+  testWidgets('without a voice the chart still leads to lessons', (
+    tester,
+  ) async {
+    final speech = FakeSpeech();
+    await pumpApp(tester, db, speech: speech);
+    await open(tester, ['Learn', 'Character chart']);
+    expect(find.textContaining('hear it'), findsNothing);
     await tester.tap(find.bySemanticsLabel('ぬ, nu'));
     await settle(tester);
-    expect(find.text('The N row'), findsOneWidget);
+    expect(find.byTooltip(RegExp('Listen')), findsNothing);
+    await open(tester, ['Open lesson']);
+    expect(find.text('Start lesson'), findsOneWidget);
+    expect(speech.spoken, isEmpty);
+  });
+
+  testWidgets('the chosen character fits a small phone with large text', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await pumpApp(
+      tester,
+      db,
+      size: const Size(320, 640),
+      speech: FakeSpeech(available: true),
+    );
+    tester.element(find.byType(Scaffold).first).go('/learn/chart');
+    await settle(tester);
+    for (final label in ['あ, a', 'っ, A silent beat']) {
+      final cell = find.bySemanticsLabel(label);
+      await tester.ensureVisible(cell);
+      await tester.tap(cell);
+      await settle(tester);
+      expect(find.text('Open lesson').hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
+    // The other script starts with nothing chosen.
+    await tester.ensureVisible(find.text('Katakana'));
+    await tester.tap(find.text('Katakana'));
+    await settle(tester);
+    expect(find.text('Open lesson'), findsNothing);
   });
 
   testWidgets('chart and lesson page show the small っ', (tester) async {
-    await pumpApp(tester, db);
+    final speech = FakeSpeech(available: true);
+    await pumpApp(tester, db, speech: speech);
     await open(tester, ['Learn', 'Character chart']);
     final mark = find.bySemanticsLabel('っ, A silent beat');
     await tester.ensureVisible(mark);
     await tester.tap(mark);
     await settle(tester);
+    // A silent mark is heard in a word.
+    expect(find.text('As in きって'), findsOneWidget);
+    expect(speech.spoken, ['きって']);
+    await open(tester, ['Open lesson']);
     expect(find.text('The small っ'), findsOneWidget);
     expect(find.text('small っ'), findsOneWidget);
     expect(find.text('kitte'), findsOneWidget);

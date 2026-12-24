@@ -68,6 +68,13 @@ void main() {
     ('phone_grammar', phone, light, true, ['Learn', 'Grammar']),
     ('desktop_grammar', desktop, dark, true, ['Learn', 'Grammar']),
     ('phone_learn', phone, light, true, ['Learn']),
+    (
+      'phone_chart_chosen',
+      phone,
+      light,
+      true,
+      ['Learn', 'Character chart', 'き'],
+    ),
     ('phone_chart', Size(390, 2640), light, true, ['Learn', 'Character chart']),
     (
       'phone_words',
@@ -100,7 +107,13 @@ void main() {
     ('phone_attendance', Size(390, 1900), light, true, ['Calendar']),
     ('desktop_attendance', desktop, light, true, ['Calendar']),
     ('phone_achievements', Size(390, 1400), dark, true, ['Profile', 'See all']),
-    ('phone_lesson', phone, light, false, ['Learn', 'Character chart', 'あ']),
+    (
+      'phone_lesson',
+      phone,
+      light,
+      false,
+      ['Learn', 'Character chart', 'あ', 'Open lesson'],
+    ),
   ]) {
     testWidgets(name, (tester) async {
       debugDisableShadows = false;
@@ -110,7 +123,12 @@ void main() {
         await DriftLearnerRepository(db, () => testNow).setTheme(theme);
         if (progress) await seedProgress(db);
       });
-      await pumpApp(tester, db, size: size);
+      await pumpApp(
+        tester,
+        db,
+        size: size,
+        speech: FakeSpeech(available: name == 'phone_chart_chosen'),
+      );
       for (final label in path) {
         if (label.startsWith('search:')) {
           await tester.enterText(find.byType(TextField), label.substring(7));
