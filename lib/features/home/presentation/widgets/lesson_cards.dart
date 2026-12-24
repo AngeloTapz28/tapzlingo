@@ -5,6 +5,7 @@ import '../../../../core/design/app_colors.dart';
 import '../../../../core/design/app_theme.dart';
 import '../../../../core/design/tokens.dart';
 import '../../../../core/widgets/app_card.dart';
+import '../../../audio/presentation/tap_to_hear.dart';
 import '../../../learn/domain/course.dart';
 import '../../../learn/presentation/widgets/lesson_symbol.dart';
 import '../../../learn/presentation/widgets/yolk_path.dart';
@@ -122,16 +123,16 @@ class RecentCard extends StatelessWidget {
             runSpacing: Space.sm,
             children: [
               for (final item in items)
-                Semantics(
+                HearableTile(
+                  japanese: item.speech,
                   label: '${item.japanese}, ${item.meaning}',
-                  excludeSemantics: true,
+                  color: context.colors.primarySoft,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(Corner.control),
+                  ),
                   child: Container(
                     constraints: const BoxConstraints(minWidth: 56),
                     padding: const EdgeInsets.all(Space.sm),
-                    decoration: BoxDecoration(
-                      color: context.colors.primarySoft,
-                      borderRadius: BorderRadius.circular(Corner.control),
-                    ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [

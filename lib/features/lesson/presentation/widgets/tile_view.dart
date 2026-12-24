@@ -1,12 +1,15 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/design/app_colors.dart';
 import '../../../../core/design/tokens.dart';
+import '../../../audio/presentation/tap_to_hear.dart';
 import '../../domain/exercise.dart';
+import '../../domain/sentence_order.dart';
 import 'answer_tile.dart';
 import 'prompt.dart';
 
-class TileView extends StatelessWidget {
+class TileView extends ConsumerWidget {
   const TileView({
     required this.exercise,
     required this.chosen,
@@ -23,12 +26,16 @@ class TileView extends StatelessWidget {
   final ValueChanged<List<int>> onChanged;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Prompt(text: exercise.prompt, hint: exercise.hint),
+        Prompt(
+          text: exercise.prompt,
+          hint: exercise.hint,
+          speech: exercise.promptSpeech,
+        ),
         Semantics(
           label: 'Your answer',
           container: true,
@@ -88,7 +95,12 @@ class TileView extends StatelessWidget {
                   expand: false,
                   onTap: isGraded || chosen.contains(index)
                       ? null
-                      : () => onChanged([...chosen, index]),
+                      : () {
+                          onChanged([...chosen, index]);
+                          if (exercise.tilesSpeak) {
+                            sayIfPossible(ref, saidAlone(label));
+                          }
+                        },
                 ),
               ),
           ],

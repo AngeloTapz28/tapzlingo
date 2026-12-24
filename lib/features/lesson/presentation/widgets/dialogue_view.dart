@@ -22,6 +22,9 @@ class DialogueView extends ConsumerStatefulWidget {
 class _DialogueViewState extends ConsumerState<DialogueView> {
   /// The line being said, or null while nothing plays.
   int? _playing;
+
+  /// Goes up whenever playing starts or stops, which ends an older loop.
+  int _run = 0;
   late final SpeechPlayer _speech;
 
   @override
@@ -33,25 +36,28 @@ class _DialogueViewState extends ConsumerState<DialogueView> {
 
   @override
   void dispose() {
-    // Ends the loop below before its next line.
-    _playing = null;
+    // The loop below ends before its next line, as this is not mounted.
     _speech.stop();
     super.dispose();
   }
 
   Future<void> _playAll() async {
+    final run = ++_run;
     for (final (index, line) in widget.dialogue.lines.indexed) {
       setState(() => _playing = index);
-      await _speech
+      final wasSaid = await _speech
           .speak(line.sentence.text.japanese)
-          .timeout(const Duration(seconds: 15), onTimeout: () {});
+          .timeout(const Duration(seconds: 15), onTimeout: () => true);
       // Stopped, or the page was left, while the line was being said.
-      if (!mounted || _playing != index) return;
+      if (!mounted || run != _run) return;
+      // The learner listens to something else instead.
+      if (!wasSaid) break;
     }
     setState(() => _playing = null);
   }
 
   void _stop() {
+    _run++;
     setState(() => _playing = null);
     _speech.stop();
   }

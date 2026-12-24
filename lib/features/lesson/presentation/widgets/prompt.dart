@@ -3,14 +3,18 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/design/app_colors.dart';
 import '../../../../core/design/app_theme.dart';
 import '../../../../core/design/tokens.dart';
+import '../../../audio/presentation/tap_to_hear.dart';
 import 'answer_tile.dart';
 
 /// The question itself, sized to suit one character or a whole sentence.
 class Prompt extends StatelessWidget {
-  const Prompt({required this.text, this.hint, super.key});
+  const Prompt({required this.text, this.hint, this.speech, super.key});
 
   final String text;
   final String? hint;
+
+  /// Said when the text is tapped.
+  final String? speech;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +30,10 @@ class Prompt extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: Space.lg),
       child: Column(
         children: [
-          Text(text, textAlign: TextAlign.center, style: style),
+          TapToHear(
+            japanese: speech,
+            child: Text(text, textAlign: TextAlign.center, style: style),
+          ),
           if (hint != null) ...[
             const SizedBox(height: Space.xs),
             Text(

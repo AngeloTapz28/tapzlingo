@@ -130,16 +130,23 @@ class DriftProgressRepository implements ProgressRepository {
     return _db
         .customSelect(
           '''
-          SELECT item.japanese, item.meaning FROM lesson_progress p
+          SELECT item.japanese, item.meaning, item.speech
+          FROM lesson_progress p
           JOIN (
             SELECT lesson_id, position, character AS japanese,
-              romaji AS meaning FROM kana_characters
+              romaji AS meaning, character AS speech FROM kana_characters
             UNION ALL
-            SELECT lesson_id, position, japanese, english FROM vocabulary
+            SELECT lesson_id, position, japanese, english,
+              replace(reading, ' ', '') FROM vocabulary
             UNION ALL
-            SELECT lesson_id, position, character, meaning FROM kanji_characters
+            -- A kanji is heard in its first word, as in its lesson.
+            SELECT k.lesson_id, k.position, k.character, k.meaning,
+              (SELECT w.reading FROM kanji_words w
+                WHERE w.character = k.character ORDER BY w.position LIMIT 1)
+              FROM kanji_characters k
             UNION ALL
-            SELECT lesson_id, position, japanese, english FROM sound_words
+            SELECT lesson_id, position, japanese, english, japanese
+              FROM sound_words
           ) item ON item.lesson_id = p.lesson_id
           ORDER BY p.first_completed_on DESC, p.updated_at DESC, item.position
           LIMIT ?1
@@ -160,6 +167,7 @@ class DriftProgressRepository implements ProgressRepository {
               LearnedItem(
                 row.read<String>('japanese'),
                 row.read<String>('meaning'),
+                speech: row.read<String>('speech'),
               ),
           ],
         );

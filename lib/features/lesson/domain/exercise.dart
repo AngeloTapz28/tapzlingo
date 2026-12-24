@@ -86,6 +86,7 @@ class Grade {
     required this.solution,
     this.explanation,
     this.askAgain = true,
+    this.missTitle = 'Not quite',
   });
 
   final bool isCorrect;
@@ -98,6 +99,9 @@ class Grade {
 
   /// Whether a wrong answer brings the question back later in the lesson.
   final bool askAgain;
+
+  /// The heading when the answer was not right.
+  final String missTitle;
 }
 
 /// [A] is the form an answer takes, such as the index of a choice.
@@ -116,12 +120,21 @@ sealed class Exercise<A> extends LessonStep {
 }
 
 class Choice {
-  const Choice(this.label, {required this.explanation, this.reading});
+  const Choice(
+    this.label, {
+    required this.explanation,
+    this.reading,
+    this.speech,
+  });
 
   final String label;
 
   /// How a label with kanji is read, for learners who only know kana.
   final String? reading;
+
+  /// Said when it is picked. Null when hearing it would give the answer away,
+  /// or when it is English.
+  final String? speech;
 
   /// What this choice really is, shown when it was picked by mistake.
   final String explanation;
@@ -136,6 +149,7 @@ class ChoiceExercise extends Exercise<int> {
     this.prompt,
     this.hint,
     this.speech,
+    this.promptSpeech,
     super.item,
     super.spoken,
   });
@@ -144,6 +158,9 @@ class ChoiceExercise extends Exercise<int> {
   final String? prompt;
   final String? hint;
   final String? speech;
+
+  /// Said when the prompt is tapped, unless its reading is the question.
+  final String? promptSpeech;
   final List<Choice> choices;
   final int answer;
   final String solution;
@@ -160,13 +177,24 @@ class ChoiceExercise extends Exercise<int> {
 
 /// Finding pairs is its own correction, so slips are not asked again.
 class MatchExercise extends Exercise<int> {
-  const MatchExercise({required this.pairs, required this.rightOrder})
-    : super(ExerciseKind.match);
+  const MatchExercise({
+    required this.pairs,
+    required this.rightOrder,
+    required this.speech,
+    this.matchesReadings = false,
+  }) : super(ExerciseKind.match);
 
   final List<(String japanese, String meaning)> pairs;
 
   /// The order meanings are shown in, as indexes into [pairs].
   final List<int> rightOrder;
+
+  /// What to say aloud for each of [pairs].
+  final List<String> speech;
+
+  /// Whether the pairs are characters and their sounds, so that hearing one
+  /// before it is matched would give it away.
+  final bool matchesReadings;
 
   /// The answer is how many wrong pairs were tried on the way.
   @override
@@ -179,6 +207,7 @@ class MatchExercise extends Exercise<int> {
       _ => '$slips wrong tries along the way.',
     },
     askAgain: false,
+    missTitle: 'All matched',
   );
 }
 
@@ -192,6 +221,8 @@ class TileExercise extends Exercise<List<String>> {
     required this.solution,
     this.hint,
     this.tip,
+    this.promptSpeech,
+    this.tilesSpeak = false,
     super.item,
     super.spoken,
   });
@@ -203,6 +234,12 @@ class TileExercise extends Exercise<List<String>> {
   /// Decides whether an order is right: often more than one is.
   final bool Function(List<String> tiles) accepted;
   final String solution;
+
+  /// Said when the prompt is tapped, if it is Japanese.
+  final String? promptSpeech;
+
+  /// Whether the tiles are Japanese and are said when placed.
+  final bool tilesSpeak;
 
   /// Grammar advice for a wrong order, if there is any to give.
   final String? Function(List<String> tiles)? tip;
@@ -261,7 +298,7 @@ class Flashcard extends Exercise<bool> {
 }
 
 /// Writing a character. Each stroke is judged as it is drawn, so what is left
-/// to grade is how many had to be tried again.
+/// to grade is how many slips there were: wrong tries and requests for help.
 class WritingExercise extends Exercise<int> {
   const WritingExercise({
     required this.character,
@@ -332,9 +369,10 @@ class WritingExercise extends Exercise<int> {
     solution: solution,
     explanation: misses == 0
         ? null
-        : '${misses == 1 ? '1 stroke' : '$misses strokes'} had to be tried '
-              'again. Watch the order and the direction.',
+        : '${misses == 1 ? 'One slip' : '$misses slips'} along the way. '
+              'Watch the order and the direction.',
     // The help along the way was already the correction.
     askAgain: false,
+    missTitle: 'Keep practicing',
   );
 }

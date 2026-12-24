@@ -112,5 +112,14 @@ List<String> englishTiles(String sentence) => [
         : word,
 ];
 
+/// How a word from a sentence is said on its own. A voice cannot tell that は
+/// is the particle, and would say "ha".
+String saidAlone(String tile) => switch (tile) {
+  'は' => 'わ',
+  'へ' => 'え',
+  'を' => 'お',
+  _ => tile,
+};
+
 List<String> japaneseTiles(String reading) =>
     reading.replaceAll('。', '').split(' ');

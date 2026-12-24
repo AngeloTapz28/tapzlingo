@@ -120,6 +120,57 @@ void main() {
     });
   }
 
+  test('hearing a word by tapping it never gives the answer away', () {
+    final heard = <ExerciseKind>{};
+    for (final (lesson, steps) in everyLesson(true)) {
+      for (final step in steps) {
+        final reason = '${lesson.id} $step';
+        switch (step) {
+          case ChoiceExercise(:final kind, :final choices, :final promptSpeech):
+            final said = choices.map((choice) => choice.speech).nonNulls;
+            if (said.isNotEmpty || promptSpeech != null) heard.add(kind);
+            // These ask which spelling makes a sound.
+            if (kind
+                case ExerciseKind.pickCharacter ||
+                    ExerciseKind.listen ||
+                    ExerciseKind.spell) {
+              expect([...said, ?promptSpeech], isEmpty, reason: reason);
+            }
+            // These ask for the sound of a character, word or mark.
+            if (lesson.kana.isNotEmpty || lesson.sound != null) {
+              expect([...said, ?promptSpeech], isEmpty, reason: reason);
+            }
+            if (lesson.kanji.isNotEmpty) {
+              expect(promptSpeech, isNull, reason: reason);
+            }
+            if (kind == ExerciseKind.fillBlank) {
+              expect(said, hasLength(choices.length), reason: reason);
+            }
+          case MatchExercise():
+            heard.add(step.kind);
+            expect(step.speech, hasLength(step.pairs.length), reason: reason);
+            expect(
+              step.matchesReadings,
+              lesson.kana.isNotEmpty,
+              reason: reason,
+            );
+          case TileExercise():
+            heard.add(step.kind);
+            expect(step.tilesSpeak, step.promptSpeech == null, reason: reason);
+          default:
+        }
+      }
+    }
+    expect(heard, {
+      ExerciseKind.multipleChoice,
+      ExerciseKind.fillBlank,
+      ExerciseKind.reply,
+      ExerciseKind.match,
+      ExerciseKind.arrange,
+      ExerciseKind.translate,
+    });
+  });
+
   test('wrong choices were taught before, and never sound the same', () {
     final numbers = {
       for (final lesson in course.lessons)
@@ -234,6 +285,73 @@ void main() {
     }
     expect(accepted, containsAll(['ぢji', 'ぢdi', 'づzu', 'づdu']));
     expect(accepted, isNot(contains('ぢzu')));
+  });
+
+  test('a word shown in kana cannot be answered by copying it', () {
+    final prompts = <bool>{};
+    for (final showRomaji in [true, false]) {
+      for (final lesson in course.lessons.where((l) => l.words.isNotEmpty)) {
+        for (var seed = 0; seed < 25; seed++) {
+          final steps = LessonBuilder(
+            course: course,
+            lesson: lesson,
+            random: Random(seed),
+            canSay: (_) => false,
+            showRomaji: showRomaji,
+          ).build();
+          for (final step in steps.whereType<TypeExercise>()) {
+            final word = lesson.words.firstWhere(
+              (word) => word.reviewId == step.item,
+            );
+            prompts.add(word.needsReading);
+            expect(step.grade(step.prompt).isCorrect, isFalse);
+            expect(step.grade(word.romaji).isCorrect, isTrue);
+            // Kana still answers a word written with kanji.
+            expect(step.grade(word.reading).isCorrect, word.needsReading);
+            expect(step.acceptsKana, word.needsReading);
+            // The answer shown is one that would have been accepted.
+            final shown = step.solution.split('"')[1];
+            expect(step.grade(shown).isCorrect, isTrue, reason: shown);
+          }
+        }
+      }
+    }
+    expect(prompts, {true, false});
+  });
+
+  test('a line that is all kana is not shown twice', () {
+    String plain(String text) => text.replaceAll(RegExp(r'\s'), '');
+    var questions = 0;
+    for (final showRomaji in [true, false]) {
+      for (final lesson in course.lessons) {
+        for (var seed = 0; seed < 5; seed++) {
+          final steps = LessonBuilder(
+            course: course,
+            lesson: lesson,
+            random: Random(seed),
+            canSay: (_) => false,
+            showRomaji: showRomaji,
+          ).build();
+          for (final step in steps) {
+            final lines = switch (step) {
+              Introduction() => [step.exampleJapanese, step.exampleReading],
+              ChoiceExercise() => [step.prompt, ...?step.hint?.split('\n')],
+              TileExercise() => [step.prompt, step.hint],
+              _ => const <String?>[],
+            }.nonNulls.where((line) => line.isNotEmpty).map(plain).toList();
+            expect(lines.toSet(), hasLength(lines.length), reason: '$lines');
+            if (step is Exercise && lines.isNotEmpty) questions++;
+            if (step case ChoiceExercise(:final solution)) {
+              final parts = RegExp(r'^(.+) \((.+)\)$').firstMatch(solution);
+              if (parts != null) {
+                expect(plain(parts[1]!), isNot(plain(parts[2]!)));
+              }
+            }
+          }
+        }
+      }
+    }
+    expect(questions, greaterThan(1000));
   });
 
   test('everything is introduced before it is asked, on the first visit', () {

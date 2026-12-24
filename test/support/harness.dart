@@ -56,20 +56,26 @@ class FakeSpeech implements SpeechPlayer {
   /// Set to keep each sentence going until it is completed.
   Completer<void>? saying;
   int stops = 0;
+  int _request = 0;
 
   @override
   Future<SpeechCoverage> load() async =>
       SpeechCoverage(hasDeviceVoice: available);
 
   @override
-  Future<void> speak(String japanese, {bool slowly = false}) async {
+  Future<bool> speak(String japanese, {bool slowly = false}) async {
+    final request = ++_request;
     spoken.add(japanese);
     if (slowly) slow.add(japanese);
     await saying?.future;
+    return request == _request;
   }
 
   @override
-  Future<void> stop() async => stops++;
+  Future<void> stop() async {
+    stops++;
+    _request++;
+  }
 }
 
 class FakeSoundEffects implements SoundEffects {

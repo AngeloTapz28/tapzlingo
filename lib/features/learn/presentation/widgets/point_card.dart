@@ -6,6 +6,7 @@ import '../../../../core/design/app_theme.dart';
 import '../../../../core/design/tokens.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../audio/presentation/speak_button.dart';
+import '../../../audio/presentation/tap_to_hear.dart';
 import '../../../profile/data/drift_learner_repository.dart';
 import '../../domain/course.dart';
 
@@ -75,16 +76,20 @@ class SentenceText extends ConsumerWidget {
     return Row(
       children: [
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(sentence.japanese, style: AppType.japanese(20)),
-              const SizedBox(height: Space.xs),
-              Text(sentence.reading, style: context.text.bodyMedium),
-              if (ref.watch(showRomajiProvider))
-                Text(sentence.romaji, style: muted),
-              Text(sentence.english, style: context.text.titleSmall),
-            ],
+          child: TapToHear(
+            japanese: sentence.japanese,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(sentence.japanese, style: AppType.japanese(20)),
+                const SizedBox(height: Space.xs),
+                if (sentence.needsReading)
+                  Text(sentence.reading, style: context.text.bodyMedium),
+                if (ref.watch(showRomajiProvider))
+                  Text(sentence.romaji, style: muted),
+                Text(sentence.english, style: context.text.titleSmall),
+              ],
+            ),
           ),
         ),
         SpeakButton(

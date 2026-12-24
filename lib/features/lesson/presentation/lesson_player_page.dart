@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +26,22 @@ import 'widgets/match_view.dart';
 import 'widgets/tile_view.dart';
 import 'widgets/type_view.dart';
 import 'widgets/writing_view.dart';
+
+/// Asks before a session that is under way is left. The router checks with it,
+/// since the Back button of a browser never reaches the page itself.
+class LeaveGuard {
+  Future<bool> Function()? _ask;
+  Future<bool>? _asking;
+
+  /// Going back again while the question is open does not ask it twice.
+  FutureOr<bool> mayLeave() {
+    final ask = _ask;
+    if (ask == null) return true;
+    return _asking ??= ask().whenComplete(() => _asking = null);
+  }
+}
+
+final leaveGuardProvider = Provider((_) => LeaveGuard());
 
 /// Plays a lesson or practice session full screen, without the navigation around it.
 class LessonPlayerPage extends ConsumerWidget {
@@ -86,6 +104,29 @@ class _Playing extends ConsumerStatefulWidget {
 class _PlayingState extends ConsumerState<_Playing> {
   final _focus = FocusNode(debugLabel: 'lesson');
   late final SpeechPlayer _speech;
+  late final LeaveGuard _guard;
+
+  /// When the latest press began, until a button has used it, and when the
+  /// latest press that a button used began. These are the times of the presses
+  /// themselves, so a slow device that falls behind cannot tell them wrong.
+  Duration? _pressedAt;
+  Duration? _usedAt;
+  static const _doubleClick = Duration(milliseconds: 400);
+
+  /// Whether this is the second half of a double click. It would press a
+  /// button on a screen the learner has not seen yet. Keys and screen readers
+  /// press nothing, so they always get through.
+  bool _isSecondClick() {
+    final pressedAt = _pressedAt;
+    if (pressedAt == null) return false;
+    final usedAt = _usedAt;
+    _pressedAt = null;
+    _usedAt = pressedAt;
+    if (usedAt == null) return false;
+    // Zero means that the device does not say when presses happen.
+    final gap = pressedAt - usedAt;
+    return gap > Duration.zero && gap < _doubleClick;
+  }
 
   /// The answer being put together: an index, tile order or typed text.
   Object? _answer;
@@ -112,6 +153,7 @@ class _PlayingState extends ConsumerState<_Playing> {
     super.initState();
     // Fetched now because dispose may no longer use ref.
     _speech = ref.read(speechPlayerProvider);
+    _guard = ref.read(leaveGuardProvider).._ask = _confirmLeaving;
     HardwareKeyboard.instance.addHandler(_onStrayKey);
   }
 
@@ -133,6 +175,8 @@ class _PlayingState extends ConsumerState<_Playing> {
   @override
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_onStrayKey);
+    // The next lesson may have taken over already.
+    if (_guard._ask == _confirmLeaving) _guard._ask = null;
     _speech.stop();
     _focus.dispose();
     super.dispose();
@@ -142,6 +186,14 @@ class _PlayingState extends ConsumerState<_Playing> {
 
   /// What the main button does now, or null when there is nothing to check.
   VoidCallback? get _primary {
+    final action = _action;
+    if (action == null) return null;
+    return () {
+      if (!_isSecondClick()) action();
+    };
+  }
+
+  VoidCallback? get _action {
     if (_isGraded) return widget.player.next;
     final answer = _answer;
     return switch (_session.current) {
@@ -176,7 +228,7 @@ class _PlayingState extends ConsumerState<_Playing> {
     final key = event.logicalKey;
     if (key == LogicalKeyboardKey.enter ||
         key == LogicalKeyboardKey.numpadEnter) {
-      final action = _primary;
+      final action = _action;
       if (action == null) return KeyEventResult.ignored;
       action();
       return KeyEventResult.handled;
@@ -206,7 +258,12 @@ class _PlayingState extends ConsumerState<_Playing> {
     return KeyEventResult.ignored;
   }
 
-  Future<void> _leave() async {
+  /// The router asks [_confirmLeaving] on the way out.
+  void _leave() => context.canPop()
+      ? context.pop()
+      : context.go(_isPractice ? '/practice' : '/learn');
+
+  Future<bool> _confirmLeaving() async {
     final started = _session.done > 0 || _session.firstTries > 0;
     if (started) {
       final leave = await showDialog<bool>(
@@ -231,18 +288,15 @@ class _PlayingState extends ConsumerState<_Playing> {
           ],
         ),
       );
-      if (leave != true || !mounted) return;
+      if (leave != true || !mounted) return false;
       final messenger = ScaffoldMessenger.of(context);
       if (!await widget.player.saveUnfinished()) {
         messenger.showSnackBar(
           const SnackBar(content: Text('Your answers could not be saved.')),
         );
       }
-      if (!mounted) return;
     }
-    context.canPop()
-        ? context.pop()
-        : context.go(_isPractice ? '/practice' : '/learn');
+    return true;
   }
 
   @override
@@ -251,45 +305,52 @@ class _PlayingState extends ConsumerState<_Playing> {
     onPopInvokedWithResult: (didPop, _) {
       if (!didPop) _leave();
     },
-    child: Column(
-      children: [
-        SafeArea(
-          bottom: false,
-          child: _Header(session: _session, onClose: _leave),
-        ),
-        Expanded(
-          child: Focus(
-            focusNode: _focus,
-            autofocus: true,
-            onKeyEvent: _onKey,
-            child: Column(
-              children: [
-                Expanded(child: _content(context)),
-                if (_session.current is Flashcard && _isFlipped)
-                  FlashcardButtons(onRate: _rate)
-                else
-                  LessonFooter(
-                    label: switch (_session.current) {
-                      _ when _isGraded => 'Continue',
-                      Introduction() ||
-                      Explanation() ||
-                      Conversation() => 'Got it',
-                      Flashcard() => 'Show answer',
-                      MatchExercise() || WritingExercise() => null,
-                      _ => 'Check',
-                    },
-                    onPressed: _primary,
-                    grade: _session.grade,
-                    spoken: switch (_session.current) {
-                      final Exercise<Object?> exercise => exercise.spoken,
-                      _ => null,
-                    },
-                  ),
-              ],
+    child: Listener(
+      onPointerDown: (event) => _pressedAt = event.timeStamp,
+      child: Column(
+        children: [
+          SafeArea(
+            bottom: false,
+            child: _Header(session: _session, onClose: _leave),
+          ),
+          Expanded(
+            child: Focus(
+              focusNode: _focus,
+              autofocus: true,
+              onKeyEvent: _onKey,
+              child: Column(
+                children: [
+                  Expanded(child: _content(context)),
+                  if (_session.current is Flashcard && _isFlipped)
+                    FlashcardButtons(
+                      onRate: (knew) {
+                        if (!_isSecondClick()) _rate(knew);
+                      },
+                    )
+                  else
+                    LessonFooter(
+                      label: switch (_session.current) {
+                        _ when _isGraded => 'Continue',
+                        Introduction() ||
+                        Explanation() ||
+                        Conversation() => 'Got it',
+                        Flashcard() => 'Show answer',
+                        MatchExercise() || WritingExercise() => null,
+                        _ => 'Check',
+                      },
+                      onPressed: _primary,
+                      grade: _session.grade,
+                      spoken: switch (_session.current) {
+                        final Exercise<Object?> exercise => exercise.spoken,
+                        _ => null,
+                      },
+                    ),
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
   );
 
@@ -330,10 +391,19 @@ class _PlayingState extends ConsumerState<_Playing> {
     final step = _session.current;
     if (step is Introduction) return IntroductionView(step: step);
     if (step is Conversation) {
+      final speech = ref.watch(activeSpeechProvider).value;
+      final canListen =
+          speech != null &&
+          step.dialogue.lines.any(
+            (line) => speech.canSay(line.sentence.text.japanese),
+          );
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Read and listen', style: context.text.headlineSmall),
+          Text(
+            canListen ? 'Read and listen' : 'Read the conversation',
+            style: context.text.headlineSmall,
+          ),
           const SizedBox(height: Space.sm),
           DialogueView(dialogue: step.dialogue),
         ],
@@ -391,7 +461,7 @@ class _PlayingState extends ConsumerState<_Playing> {
             exercise: step,
             isGraded: _isGraded,
             onChanged: _setAnswer,
-            onSubmit: () => _primary?.call(),
+            onSubmit: () => _action?.call(),
           ),
         },
       ],
@@ -435,7 +505,7 @@ class _Header extends StatelessWidget {
             if (session.hearts case final hearts?) ...[
               const SizedBox(width: Space.lg),
               Semantics(
-                label: '$hearts hearts left',
+                label: hearts == 1 ? '1 heart left' : '$hearts hearts left',
                 excludeSemantics: true,
                 child: Row(
                   children: [

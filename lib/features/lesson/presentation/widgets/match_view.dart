@@ -1,12 +1,14 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/design/tokens.dart';
+import '../../../audio/presentation/tap_to_hear.dart';
 import '../../domain/exercise.dart';
 import 'answer_tile.dart';
 
-class MatchView extends StatefulWidget {
+class MatchView extends ConsumerStatefulWidget {
   const MatchView({required this.exercise, required this.onDone, super.key});
 
   final MatchExercise exercise;
@@ -15,10 +17,10 @@ class MatchView extends StatefulWidget {
   final ValueChanged<int> onDone;
 
   @override
-  State<MatchView> createState() => _MatchViewState();
+  ConsumerState<MatchView> createState() => _MatchViewState();
 }
 
-class _MatchViewState extends State<MatchView> {
+class _MatchViewState extends ConsumerState<MatchView> {
   final _matched = <int>{};
   int? _left;
   int? _right;
@@ -32,6 +34,10 @@ class _MatchViewState extends State<MatchView> {
   }
 
   void _pick({int? left, int? right}) {
+    final exercise = widget.exercise;
+    if (left != null && !exercise.matchesReadings) {
+      sayIfPossible(ref, exercise.speech[left]);
+    }
     if (_clearing?.isActive ?? false) {
       // Still showing a wrong pair: the next tap starts afresh.
       _clearing!.cancel();
@@ -43,6 +49,9 @@ class _MatchViewState extends State<MatchView> {
       if (_left == null || _right == null) return;
       if (_left == _right) {
         _matched.add(_left!);
+        if (exercise.matchesReadings) {
+          sayIfPossible(ref, exercise.speech[_left!]);
+        }
         _left = _right = null;
       } else {
         _slips++;

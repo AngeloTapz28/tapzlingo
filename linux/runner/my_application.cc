@@ -36,9 +36,9 @@ static void my_application_activate(GApplication* application) {
   gtk_window_set_title(window, "Tapzlingo");
 
   // The window icon is the egg picture that ships with the app's assets.
-  g_autofree gchar* self = g_file_read_link("/proc/self/exe", nullptr);
-  if (self != nullptr) {
-    g_autofree gchar* folder = g_path_get_dirname(self);
+  g_autofree gchar* executable = g_file_read_link("/proc/self/exe", nullptr);
+  if (executable != nullptr) {
+    g_autofree gchar* folder = g_path_get_dirname(executable);
     g_autofree gchar* icon =
         g_build_filename(folder, "data", "flutter_assets", "assets", "brand",
                          "mascot_face.png", nullptr);

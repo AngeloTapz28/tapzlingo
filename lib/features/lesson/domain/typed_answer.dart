@@ -1,12 +1,21 @@
 /// Compares typed readings fairly.
 ///
 /// Learners may type kana or romaji, in any common spelling: "shi" or "si",
-/// "ō" or "ou". Long and short vowels still differ, because they make
+/// "ō", "ou" or "o-". Long and short vowels still differ, because they make
 /// different words in Japanese.
 bool sameReading(String typed, String expected) {
   final answer = _canonical(typed);
-  return answer.isNotEmpty && answer == _canonical(expected);
+  if (answer.isEmpty) return false;
+  final wanted = _canonical(expected);
+  return answer == wanted || _canonical(_lengthened(typed)) == wanted;
 }
+
+/// Reads a dash after a vowel as a long one: "ke-ki" is "keeki". That is how
+/// ケーキ is typed on a Japanese keyboard.
+String _lengthened(String text) => text.toLowerCase().replaceAllMapped(
+  RegExp('([aeiou])[-ー－]'),
+  (match) => '${match[1]}${match[1]}',
+);
 
 String _canonical(String text) {
   var s = text.toLowerCase().replaceAll(RegExp(r"[\s'’\-.,?!、。]"), '');

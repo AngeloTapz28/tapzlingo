@@ -93,11 +93,7 @@ class _Verdict extends StatelessWidget {
             const SizedBox(width: Space.sm),
             Expanded(
               child: Text(
-                grade.isCorrect
-                    ? 'Correct!'
-                    : grade.askAgain
-                    ? 'Not quite'
-                    : 'All matched',
+                grade.isCorrect ? 'Correct!' : grade.missTitle,
                 style: context.text.titleLarge,
               ),
             ),

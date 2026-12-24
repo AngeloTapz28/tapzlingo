@@ -6,6 +6,7 @@ import '../../../../core/design/app_theme.dart';
 import '../../../../core/design/tokens.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../audio/presentation/speak_button.dart';
+import '../../../audio/presentation/tap_to_hear.dart';
 import '../../../profile/data/drift_learner_repository.dart';
 import '../../../writing/data/stroke_repository.dart';
 import '../../../writing/presentation/stroke_order_view.dart';
@@ -26,7 +27,11 @@ class KanjiCard extends ConsumerWidget {
     final facts = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(kanji.character, style: AppType.japanese(56)),
+        TapToHear(
+          // As in its lesson: a character alone has many readings.
+          japanese: kanji.words.first.speech,
+          child: Text(kanji.character, style: AppType.japanese(56)),
+        ),
         Text(kanji.meaning, style: context.text.titleLarge),
         if (kanji.on.isNotEmpty)
           Text('On: ${kanji.on.join('、')}', style: context.text.bodyLarge),
@@ -74,16 +79,19 @@ class KanjiWords extends ConsumerWidget {
           Row(
             children: [
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(word.japanese, style: AppType.japanese(20)),
-                    Text(
-                      [word.reading, if (showRomaji) word.romaji].join('  '),
-                      style: context.text.bodyMedium,
-                    ),
-                    Text(word.english, style: context.text.titleSmall),
-                  ],
+                child: TapToHear(
+                  japanese: word.speech,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(word.japanese, style: AppType.japanese(20)),
+                      Text(
+                        [word.reading, if (showRomaji) word.romaji].join('  '),
+                        style: context.text.bodyMedium,
+                      ),
+                      Text(word.english, style: context.text.titleSmall),
+                    ],
+                  ),
                 ),
               ),
               SpeakButton(japanese: word.speech, label: 'Listen to the word'),

@@ -8,15 +8,18 @@ own branding (the egg teacher, a Japanese school theme). Read `ARCHITECTURE.md` 
 
 - All seven phases and all six stages are built: hiragana, katakana, words, grammar, kanji,
   conversations. 104 lessons, content version 8, database version 8.
-- Repository: private, `AngeloTapz28/tapzlingo` on GitHub, branch `main`.
-- 336 tests pass. The Windows app was built and tested on a real PC. The browser copy works too.
+- Repository: public, `AngeloTapz28/tapzlingo` on GitHub, branch `main`.
+- 363 tests pass, and 5 more in a browser. The Windows app was built and tested on a real PC. The browser copy works too.
 
 Not done or not checked:
 
-- No Japanese voice was installed on the first PC, so spoken Japanese was never heard.
+- Windows' Japanese voice plays in Chrome and in the Windows app. The owner tried the web version and found it good.
+- `flutter test --platform chrome` did not start on the second PC, not even with an empty test. The
+  browser tests ran there as a page: `flutter build web -t test/browser/browser_speech_test.dart`.
 - No native recordings yet (`assets/audio/README.md` says how to add them).
 - No fluent speaker has checked the Japanese.
-- Android, iPhone, Mac and Linux were never built. `.github/workflows/build.yml` was never run.
+- `.github/workflows/build.yml` builds for all five platforms. The Android, iPhone, Mac and Linux
+  apps were never tried on a device.
 - No reminder was seen popping up, and nobody has tried the writing exercise by hand.
 
 ## Rules from the brief
@@ -36,10 +39,16 @@ Not done or not checked:
 
 ## Working here
 
-- `bash tool/test_all.sh` runs every test in five groups at once, in about 70 seconds. Add
+- Building for Windows needs `nuget.exe` on the PATH, for flutter_tts. If a build failed without it,
+  delete `build/windows` before trying again.
+- On Windows, flutter_tts 4.2.5 crashes the app when told to stop before it ever spoke. Keep the
+  check in `DeviceSpeechPlayer._silence`.
+- `bash tool/test_all.sh` runs every test, then the speed check alone, in about two minutes. Add
   `--update-goldens` to redraw the pictures in `test/screens/images`, then look at them.
 - After changing content, raise `version` in `curriculum.json`. After changing tables, follow
   "Changing the database" in `README.md`.
 - A very long project path breaks the Windows build. A short one such as `C:\dev\tapzlingo` works.
+- Japanese on screen is said when tapped: `TapToHear` beside a Listen button, `HearableTile` without one.
+  In questions, leave `speech` null wherever hearing it would give the answer away.
 - `ref.read(provider.future)` waits forever when nobody listens: `LessonPlayer.build` listens first.
 - Assets over 50 KB are decoded directly, because `rootBundle.loadString` stalls in widget tests.

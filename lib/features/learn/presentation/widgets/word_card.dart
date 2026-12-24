@@ -6,6 +6,7 @@ import '../../../../core/design/app_theme.dart';
 import '../../../../core/design/tokens.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../audio/presentation/speak_button.dart';
+import '../../../audio/presentation/tap_to_hear.dart';
 import '../../../profile/data/drift_learner_repository.dart';
 import '../../domain/course.dart';
 
@@ -29,41 +30,44 @@ class WordCard extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final japanese = Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(word.japanese, style: AppType.japanese(26)),
-                        const SizedBox(height: Space.xs),
-                        if (word.needsReading)
-                          Text(word.reading, style: context.text.bodyMedium),
-                        if (showRomaji) Text(word.romaji, style: muted),
-                      ],
-                    );
-                    final english = Text(
-                      word.english,
-                      style: context.text.titleMedium,
-                    );
-                    // Side by side only when long greetings still fit on one line.
-                    if (constraints.maxWidth < 480) {
-                      return Column(
+                child: TapToHear(
+                  japanese: word.speech,
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final japanese = Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          japanese,
-                          const SizedBox(height: 2),
-                          english,
+                          Text(word.japanese, style: AppType.japanese(26)),
+                          const SizedBox(height: Space.xs),
+                          if (word.needsReading)
+                            Text(word.reading, style: context.text.bodyMedium),
+                          if (showRomaji) Text(word.romaji, style: muted),
                         ],
                       );
-                    }
-                    return Row(
-                      spacing: Space.lg,
-                      children: [
-                        Expanded(flex: 3, child: japanese),
-                        Expanded(flex: 2, child: english),
-                      ],
-                    );
-                  },
+                      final english = Text(
+                        word.english,
+                        style: context.text.titleMedium,
+                      );
+                      // Side by side only when long greetings still fit on one line.
+                      if (constraints.maxWidth < 480) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            japanese,
+                            const SizedBox(height: 2),
+                            english,
+                          ],
+                        );
+                      }
+                      return Row(
+                        spacing: Space.lg,
+                        children: [
+                          Expanded(flex: 3, child: japanese),
+                          Expanded(flex: 2, child: english),
+                        ],
+                      );
+                    },
+                  ),
                 ),
               ),
               SpeakButton(japanese: word.speech, label: 'Listen to the word'),
@@ -81,15 +85,25 @@ class WordCard extends ConsumerWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(example.japanese, style: AppType.japanese(17)),
-                          const SizedBox(height: Space.xs),
-                          Text(example.reading, style: context.text.bodyMedium),
-                          if (showRomaji) Text(example.romaji, style: muted),
-                          Text(example.english, style: context.text.titleSmall),
-                        ],
+                      child: TapToHear(
+                        japanese: example.japanese,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(example.japanese, style: AppType.japanese(17)),
+                            const SizedBox(height: Space.xs),
+                            if (example.needsReading)
+                              Text(
+                                example.reading,
+                                style: context.text.bodyMedium,
+                              ),
+                            if (showRomaji) Text(example.romaji, style: muted),
+                            Text(
+                              example.english,
+                              style: context.text.titleSmall,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     SpeakButton(

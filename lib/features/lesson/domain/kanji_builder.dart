@@ -30,14 +30,15 @@ class KanjiBuilder {
         ])
         ..addAll(_shuffled(group).map(_meaning));
     }
+    final matched = _shuffled(lesson.kanji);
     return [
       ...steps,
       MatchExercise(
         pairs: [
-          for (final kanji in _shuffled(lesson.kanji))
-            (kanji.character, kanji.shortMeaning),
+          for (final kanji in matched) (kanji.character, kanji.shortMeaning),
         ],
         rightOrder: _shuffled(List.generate(lesson.kanji.length, (i) => i)),
+        speech: [for (final kanji in matched) kanji.words.first.speech],
       ),
       for (final kanji in _shuffled(lesson.kanji)) ?_write(kanji),
       for (final (index, kanji) in _shuffled(lesson.kanji).take(3).indexed)
@@ -169,7 +170,11 @@ class KanjiBuilder {
       speech: speech,
       choices: [
         for (final option in options)
-          Choice(label(option), explanation: _reads(option)),
+          Choice(
+            label(option),
+            explanation: _reads(option),
+            speech: kind == ExerciseKind.listen ? null : option.speech,
+          ),
       ],
       answer: options.indexOf(word),
       solution: '${_reads(word)} It means "${word.english}".',

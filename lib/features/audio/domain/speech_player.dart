@@ -46,8 +46,8 @@ abstract interface class SpeechPlayer {
   Future<SpeechCoverage> load();
 
   /// Stops anything already playing, then says [japanese]. Done when it has
-  /// been said, or was stopped.
-  Future<void> speak(String japanese, {bool slowly = false});
+  /// been said, or was stopped: then the answer is false.
+  Future<bool> speak(String japanese, {bool slowly = false});
 
   Future<void> stop();
 }

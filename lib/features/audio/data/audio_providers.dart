@@ -4,11 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../profile/data/drift_learner_repository.dart';
 import '../domain/speech_player.dart';
 import 'asset_sound_effects.dart';
-import 'device_speech_player.dart';
+import 'device_speech_player.dart'
+    if (dart.library.js_interop) 'browser_speech_player.dart';
 import 'recorded_speech_player.dart';
 
 final speechPlayerProvider = Provider<SpeechPlayer>(
-  (ref) => RecordedSpeechPlayer(rootBundle, DeviceSpeechPlayer()),
+  (ref) => RecordedSpeechPlayer(rootBundle, createDeviceSpeech()),
 );
 
 /// What this device can say. A slow or broken speech service must never hold

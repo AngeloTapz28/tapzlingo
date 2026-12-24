@@ -8,6 +8,7 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/page_scroll.dart';
 import '../../../core/widgets/status_views.dart';
 import '../../audio/presentation/speak_button.dart';
+import '../../audio/presentation/tap_to_hear.dart';
 import '../../gamification/domain/lesson_reward.dart';
 import '../../lesson/presentation/widgets/dialogue_view.dart';
 import '../domain/course.dart';
@@ -131,18 +132,21 @@ class _SoundWordCard extends StatelessWidget {
     child: Row(
       children: [
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(word.japanese, style: AppType.japanese(24)),
-              Text(
-                word.romaji,
-                style: context.text.bodyMedium?.copyWith(
-                  color: context.colors.textMuted,
+          child: TapToHear(
+            japanese: word.japanese,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(word.japanese, style: AppType.japanese(24)),
+                Text(
+                  word.romaji,
+                  style: context.text.bodyMedium?.copyWith(
+                    color: context.colors.textMuted,
+                  ),
                 ),
-              ),
-              Text(word.english, style: context.text.titleSmall),
-            ],
+                Text(word.english, style: context.text.titleSmall),
+              ],
+            ),
           ),
         ),
         SpeakButton(japanese: word.japanese),
@@ -157,16 +161,20 @@ class _KanaCard extends StatelessWidget {
   final Kana kana;
 
   @override
-  Widget build(BuildContext context) => Semantics(
+  Widget build(BuildContext context) => HearableTile(
+    japanese: kana.character,
     label: '${kana.character}, ${kana.romaji}',
-    excludeSemantics: true,
+    color: context.colors.surface,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(Corner.card),
+      side: BorderSide(color: context.colors.line),
+    ),
     child: Container(
       width: 110,
-      padding: const EdgeInsets.symmetric(vertical: Space.lg),
-      decoration: BoxDecoration(
-        color: context.colors.surface,
-        borderRadius: BorderRadius.circular(Corner.card),
-        border: Border.all(color: context.colors.line),
+      // One more all round for the border.
+      padding: const EdgeInsets.symmetric(
+        vertical: Space.lg + 1,
+        horizontal: 1,
       ),
       child: Column(
         children: [

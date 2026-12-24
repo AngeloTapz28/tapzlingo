@@ -61,9 +61,12 @@ class _WritingViewState extends State<WritingView> {
 
   void _lift() {
     if (_isFinished || _ink.isEmpty) return;
-    final isRight = _strokes[_done].matches(Stroke(_ink));
+    final drawn = Stroke(_ink);
+    final isRight = _strokes[_done].matches(drawn);
     setState(() {
       _ink = const [];
+      // Resting a hand on the pad is not a mistake.
+      if (!isRight && drawn.isTap) return;
       if (isRight) {
         _done++;
         _tries = 0;
@@ -155,7 +158,9 @@ class _WritingViewState extends State<WritingView> {
         const SizedBox(height: Space.sm),
         Text(
           _isFinished
-              ? 'Well written!'
+              ? exercise.grade(_misses).isCorrect
+                    ? 'Well written!'
+                    : 'All strokes done'
               : _tries > 0 && !_showsNext
               ? 'Not quite. Try that stroke again.'
               : 'Stroke ${_done + 1} of ${_strokes.length}',
