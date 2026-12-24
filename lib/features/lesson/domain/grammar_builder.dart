@@ -98,7 +98,10 @@ class GrammarBuilder {
     ExerciseKind.reply,
     (text) => text.reading.replaceAll('。', ''),
     prompt: said.text.japanese,
-    hint: '${said.text.reading}\n\nSay: ${answer.text.english}',
+    hint: [
+      if (said.text.needsReading) said.text.reading,
+      'Say: ${answer.text.english}',
+    ].join('\n\n'),
     among: [
       for (final line in dialogue.lines)
         if (line.isLearner) line.sentence,
@@ -120,7 +123,7 @@ class GrammarBuilder {
 
   static Introduction introduce(GrammarSentence sentence) => Introduction(
     japanese: sentence.text.japanese,
-    reading: sentence.text.reading,
+    reading: sentence.text.needsReading ? sentence.text.reading : null,
     romaji: sentence.text.romaji,
     meaning: sentence.text.english,
     speech: sentence.text.japanese,
@@ -205,7 +208,7 @@ class GrammarBuilder {
     ExerciseKind.multipleChoice,
     (text) => text.english,
     prompt: sentence.text.japanese,
-    hint: sentence.text.reading,
+    hint: sentence.text.needsReading ? sentence.text.reading : null,
   );
 
   ChoiceExercise hear(GrammarSentence sentence) => _choose(

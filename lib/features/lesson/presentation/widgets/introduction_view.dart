@@ -88,11 +88,12 @@ class ItemCard extends ConsumerWidget {
               style: AppType.japanese(20),
             ),
             const SizedBox(height: Space.xs),
-            Text(
-              step.exampleReading!,
-              textAlign: TextAlign.center,
-              style: context.text.bodyMedium,
-            ),
+            if (step.exampleReading case final reading?)
+              Text(
+                reading,
+                textAlign: TextAlign.center,
+                style: context.text.bodyMedium,
+              ),
             Text(
               step.exampleEnglish!,
               textAlign: TextAlign.center,

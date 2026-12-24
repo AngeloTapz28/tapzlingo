@@ -465,6 +465,77 @@ void main() {
     expect(await db.select(db.xpTransactions).get(), isEmpty);
   });
 
+  testWidgets('going back in the browser asks first too', (tester) async {
+    await pumpApp(tester, db);
+    final robot = LessonRobot(tester);
+    // What the browser sends when its Back button is pressed.
+    Future<void> goBack() async {
+      await robot.router.routeInformationProvider.didPushRouteInformation(
+        RouteInformation(uri: Uri.parse('/learn')),
+      );
+      await settle(tester);
+    }
+
+    await robot.open('hira-a');
+    await robot.step();
+    await goBack();
+    expect(find.text('Leave this lesson?'), findsOneWidget);
+    await tester.tap(find.text('Keep learning'));
+    await settle(tester);
+    expect(robot.session.done, 1);
+    // The lesson goes on, and asks again the next time.
+    await robot.step();
+    expect(robot.session.done, 2);
+    await goBack();
+    await tester.tap(find.text('Leave'));
+    await settle(tester);
+    expect(find.byTooltip('Leave lesson'), findsNothing);
+    expect(robot.router.state.uri.path, '/learn');
+
+    // Nothing is lost at the very start, so there is nothing to ask.
+    await robot.open('hira-a');
+    await goBack();
+    expect(find.text('Leave this lesson?'), findsNothing);
+    expect(find.byTooltip('Leave lesson'), findsNothing);
+  });
+
+  testWidgets('introduces a word whose example is all kana', (tester) async {
+    await pumpApp(tester, db);
+    final robot = LessonRobot(tester);
+    await robot.open('words-objects-1');
+    const example = 'スマホはどこですか。';
+    for (var i = 0; i < 20; i++) {
+      final step = robot.session.current;
+      if (step is Introduction && step.exampleJapanese == example) break;
+      await robot.step();
+    }
+    expect(find.text(example), findsOneWidget);
+    expect(find.text('スマホ は どこ です か。'), findsNothing);
+  });
+
+  testWidgets('says how many hearts are left', (tester) async {
+    await pumpApp(tester, db);
+    await tester.runAsync(
+      () => db
+          .into(db.settings)
+          .insert(
+            SettingsCompanion.insert(
+              key: 'hearts',
+              value: 'true',
+              updatedAt: testNow,
+            ),
+          ),
+    );
+    await settle(tester);
+    final robot = LessonRobot(tester);
+    await robot.open('hira-a');
+    expect(find.bySemanticsLabel('5 hearts left'), findsOneWidget);
+    while (robot.session.hearts! > 1) {
+      await robot.step(correct: robot.session.current is Introduction);
+    }
+    expect(find.bySemanticsLabel('1 heart left'), findsOneWidget);
+  });
+
   testWidgets('a failed save can be tried again, and counts once', (
     tester,
   ) async {

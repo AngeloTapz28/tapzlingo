@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,6 +33,8 @@ Widget _page(AppSection section) => switch (section) {
 };
 
 final routerProvider = Provider<GoRouter>((ref) {
+  FutureOr<bool> mayLeave(BuildContext _, GoRouterState _) =>
+      ref.read(leaveGuardProvider).mayLeave();
   final router = GoRouter(
     initialLocation: AppSection.home.path,
     errorBuilder: (context, _) => Scaffold(
@@ -44,6 +48,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: '/play/:id',
+        onExit: mayLeave,
         pageBuilder: (context, state) => _fadeUp(
           context,
           state,
@@ -52,6 +57,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/review/:mode',
+        onExit: mayLeave,
         redirect: (_, state) =>
             PracticeMode.values.asNameMap()[state.pathParameters['mode']] ==
                 null

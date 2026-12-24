@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +26,22 @@ import 'widgets/match_view.dart';
 import 'widgets/tile_view.dart';
 import 'widgets/type_view.dart';
 import 'widgets/writing_view.dart';
+
+/// Asks before a session that is under way is left. The router checks with it,
+/// since the Back button of a browser never reaches the page itself.
+class LeaveGuard {
+  Future<bool> Function()? _ask;
+  Future<bool>? _asking;
+
+  /// Going back again while the question is open does not ask it twice.
+  FutureOr<bool> mayLeave() {
+    final ask = _ask;
+    if (ask == null) return true;
+    return _asking ??= ask().whenComplete(() => _asking = null);
+  }
+}
+
+final leaveGuardProvider = Provider((_) => LeaveGuard());
 
 /// Plays a lesson or practice session full screen, without the navigation around it.
 class LessonPlayerPage extends ConsumerWidget {
@@ -86,6 +104,7 @@ class _Playing extends ConsumerStatefulWidget {
 class _PlayingState extends ConsumerState<_Playing> {
   final _focus = FocusNode(debugLabel: 'lesson');
   late final SpeechPlayer _speech;
+  late final LeaveGuard _guard;
 
   /// When the latest press began, until a button has used it, and when the
   /// latest press that a button used began. These are the times of the presses
@@ -134,6 +153,7 @@ class _PlayingState extends ConsumerState<_Playing> {
     super.initState();
     // Fetched now because dispose may no longer use ref.
     _speech = ref.read(speechPlayerProvider);
+    _guard = ref.read(leaveGuardProvider).._ask = _confirmLeaving;
     HardwareKeyboard.instance.addHandler(_onStrayKey);
   }
 
@@ -155,6 +175,8 @@ class _PlayingState extends ConsumerState<_Playing> {
   @override
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_onStrayKey);
+    // The next lesson may have taken over already.
+    if (_guard._ask == _confirmLeaving) _guard._ask = null;
     _speech.stop();
     _focus.dispose();
     super.dispose();
@@ -236,7 +258,12 @@ class _PlayingState extends ConsumerState<_Playing> {
     return KeyEventResult.ignored;
   }
 
-  Future<void> _leave() async {
+  /// The router asks [_confirmLeaving] on the way out.
+  void _leave() => context.canPop()
+      ? context.pop()
+      : context.go(_isPractice ? '/practice' : '/learn');
+
+  Future<bool> _confirmLeaving() async {
     final started = _session.done > 0 || _session.firstTries > 0;
     if (started) {
       final leave = await showDialog<bool>(
@@ -261,18 +288,15 @@ class _PlayingState extends ConsumerState<_Playing> {
           ],
         ),
       );
-      if (leave != true || !mounted) return;
+      if (leave != true || !mounted) return false;
       final messenger = ScaffoldMessenger.of(context);
       if (!await widget.player.saveUnfinished()) {
         messenger.showSnackBar(
           const SnackBar(content: Text('Your answers could not be saved.')),
         );
       }
-      if (!mounted) return;
     }
-    context.canPop()
-        ? context.pop()
-        : context.go(_isPractice ? '/practice' : '/learn');
+    return true;
   }
 
   @override
@@ -481,7 +505,7 @@ class _Header extends StatelessWidget {
             if (session.hearts case final hearts?) ...[
               const SizedBox(width: Space.lg),
               Semantics(
-                label: '$hearts hearts left',
+                label: hearts == 1 ? '1 heart left' : '$hearts hearts left',
                 excludeSemantics: true,
                 child: Row(
                   children: [

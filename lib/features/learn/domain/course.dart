@@ -52,6 +52,9 @@ class Example {
   final String reading;
   final String romaji;
   final String english;
+
+  /// Sentences already written in kana do not need their reading repeated.
+  bool get needsReading => reading.replaceAll(' ', '') != japanese;
 }
 
 class Word {

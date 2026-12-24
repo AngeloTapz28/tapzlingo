@@ -208,7 +208,10 @@ class LessonBuilder {
     meaning: word.english,
     speech: word.speech,
     exampleJapanese: word.example?.japanese,
-    exampleReading: word.example?.reading,
+    exampleReading: switch (word.example) {
+      final example? when example.needsReading => example.reading,
+      _ => null,
+    },
     exampleEnglish: word.example?.english,
   );
 

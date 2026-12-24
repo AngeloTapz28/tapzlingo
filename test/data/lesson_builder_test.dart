@@ -268,6 +268,41 @@ void main() {
     expect(prompts, {true, false});
   });
 
+  test('a line that is all kana is not shown twice', () {
+    String plain(String text) => text.replaceAll(RegExp(r'\s'), '');
+    var questions = 0;
+    for (final showRomaji in [true, false]) {
+      for (final lesson in course.lessons) {
+        for (var seed = 0; seed < 5; seed++) {
+          final steps = LessonBuilder(
+            course: course,
+            lesson: lesson,
+            random: Random(seed),
+            canSay: (_) => false,
+            showRomaji: showRomaji,
+          ).build();
+          for (final step in steps) {
+            final lines = switch (step) {
+              Introduction() => [step.exampleJapanese, step.exampleReading],
+              ChoiceExercise() => [step.prompt, ...?step.hint?.split('\n')],
+              TileExercise() => [step.prompt, step.hint],
+              _ => const <String?>[],
+            }.nonNulls.where((line) => line.isNotEmpty).map(plain).toList();
+            expect(lines.toSet(), hasLength(lines.length), reason: '$lines');
+            if (step is Exercise && lines.isNotEmpty) questions++;
+            if (step case ChoiceExercise(:final solution)) {
+              final parts = RegExp(r'^(.+) \((.+)\)$').firstMatch(solution);
+              if (parts != null) {
+                expect(plain(parts[1]!), isNot(plain(parts[2]!)));
+              }
+            }
+          }
+        }
+      }
+    }
+    expect(questions, greaterThan(1000));
+  });
+
   test('everything is introduced before it is asked, on the first visit', () {
     for (final (lesson, steps) in everyLesson(false)) {
       final met = <String>{};

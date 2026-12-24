@@ -11,9 +11,12 @@ class SentenceExercises {
   final Random random;
   final bool showRomaji;
 
-  String solutionFor(Example sentence) =>
-      '${sentence.japanese} '
-      '(${showRomaji ? sentence.romaji : sentence.reading})';
+  String solutionFor(Example sentence) => switch (sentence) {
+    _ when showRomaji => '${sentence.japanese} (${sentence.romaji})',
+    _ when sentence.needsReading =>
+      '${sentence.japanese} (${sentence.reading})',
+    _ => sentence.japanese,
+  };
 
   static bool canArrange(Example sentence) =>
       japaneseTiles(sentence.reading).length >= 3;
@@ -57,7 +60,7 @@ class SentenceExercises {
       item: item,
       spoken: sentence.japanese,
       prompt: sentence.japanese,
-      hint: sentence.reading,
+      hint: sentence.needsReading ? sentence.reading : null,
       tiles: _scrambled([
         ...model,
         ...spare.take(2),

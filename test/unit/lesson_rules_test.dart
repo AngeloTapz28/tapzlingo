@@ -27,6 +27,16 @@ void main() {
       });
     }
 
+    test('a dash makes a vowel long, as on a Japanese keyboard', () {
+      expect(sameReading('ke-ki', 'keeki'), isTrue);
+      expect(sameReading('ko-hi-', 'koohii'), isTrue);
+      expect(sameReading('suーpaー', 'suupaa'), isTrue);
+      // Between words it is only a dash.
+      expect(sameReading('ohayou-gozaimasu', 'ohayou gozaimasu'), isTrue);
+      expect(sameReading('su-pa', 'suupaa'), isFalse);
+      expect(sameReading('ko-hi', 'koohii'), isFalse);
+    });
+
     test('different sounds and lengths stay wrong', () {
       expect(sameReading('ki', 'ka'), isFalse);
       expect(sameReading('ojisan', 'ojiisan'), isFalse);

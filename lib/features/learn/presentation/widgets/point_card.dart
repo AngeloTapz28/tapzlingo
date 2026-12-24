@@ -80,7 +80,8 @@ class SentenceText extends ConsumerWidget {
             children: [
               Text(sentence.japanese, style: AppType.japanese(20)),
               const SizedBox(height: Space.xs),
-              Text(sentence.reading, style: context.text.bodyMedium),
+              if (sentence.needsReading)
+                Text(sentence.reading, style: context.text.bodyMedium),
               if (ref.watch(showRomajiProvider))
                 Text(sentence.romaji, style: muted),
               Text(sentence.english, style: context.text.titleSmall),

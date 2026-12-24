@@ -86,7 +86,11 @@ class WordCard extends ConsumerWidget {
                         children: [
                           Text(example.japanese, style: AppType.japanese(17)),
                           const SizedBox(height: Space.xs),
-                          Text(example.reading, style: context.text.bodyMedium),
+                          if (example.needsReading)
+                            Text(
+                              example.reading,
+                              style: context.text.bodyMedium,
+                            ),
                           if (showRomaji) Text(example.romaji, style: muted),
                           Text(example.english, style: context.text.titleSmall),
                         ],
