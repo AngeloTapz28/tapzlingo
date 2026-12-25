@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../design/app_colors.dart';
 import '../design/tokens.dart';
+import 'comic.dart';
 
 class AppCard extends StatelessWidget {
   const AppCard({
@@ -26,20 +27,14 @@ class AppCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(Corner.card),
-        boxShadow: [
-          BoxShadow(
-            color: colors.shadow,
-            blurRadius: 18,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        boxShadow: [BoxShadow(color: colors.ink, offset: const Offset(0, 5))],
       ),
       // Material, not a plain box, so ink ripples inside the card are visible.
       child: Material(
         color: colors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Corner.card),
-          side: BorderSide(color: colors.line),
+          side: BorderSide(color: colors.ink, width: Comic.line),
         ),
         clipBehavior: Clip.antiAlias,
         child: Padding(

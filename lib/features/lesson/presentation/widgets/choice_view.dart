@@ -6,6 +6,7 @@ import '../../../../core/design/tokens.dart';
 import '../../../../core/layout/breakpoints.dart';
 import '../../../audio/data/audio_providers.dart';
 import '../../../audio/presentation/tap_to_hear.dart';
+import '../../../learn/presentation/pictures/word_picture.dart';
 import '../../domain/exercise.dart';
 import 'answer_tile.dart';
 import 'prompt.dart';
@@ -43,9 +44,13 @@ class ChoiceView extends ConsumerWidget {
     final characters = exercise.choices.every(
       (choice) => isOneCharacter(choice.label),
     );
+    final pictures = exercise.choices.every(
+      (choice) => hasPicture(choice.word),
+    );
     Widget tile(int index) => AnswerTile(
       label: exercise.choices[index].label,
       reading: exercise.choices[index].reading,
+      picture: pictures ? exercise.choices[index].word : null,
       look: _look(index),
       number: showNumbers ? index + 1 : null,
       fontSize: characters ? 52 : 18,
@@ -65,6 +70,9 @@ class ChoiceView extends ConsumerWidget {
             text: prompt,
             hint: exercise.hint,
             speech: exercise.promptSpeech,
+            picture: hasPicture(exercise.promptWord)
+                ? exercise.promptWord
+                : null,
           )
         else
           _ListenPrompt(
@@ -73,18 +81,21 @@ class ChoiceView extends ConsumerWidget {
             onSkip: isGraded ? null : onSkipListening,
           ),
         const SizedBox(height: Space.sm),
-        if (characters)
+        if (characters || pictures)
           for (var i = 0; i < count; i += 2)
             Padding(
               padding: const EdgeInsets.only(bottom: Space.md),
-              child: Row(
-                spacing: Space.md,
-                children: [
-                  for (var j = i; j < i + 2; j++)
-                    Expanded(
-                      child: j < count ? tile(j) : const SizedBox.shrink(),
-                    ),
-                ],
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: Space.md,
+                  children: [
+                    for (var j = i; j < i + 2; j++)
+                      Expanded(
+                        child: j < count ? tile(j) : const SizedBox.shrink(),
+                      ),
+                  ],
+                ),
               ),
             )
         else

@@ -75,7 +75,8 @@ class _UpcomingRow extends StatelessWidget {
             height: 44,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: context.colors.muted,
+              color: context.colors.yolkSoft,
+              border: Border.all(color: context.colors.ink, width: 2),
               borderRadius: BorderRadius.circular(Corner.control),
             ),
             child: LessonSymbol(lesson: lesson, size: 22),
@@ -127,9 +128,6 @@ class RecentCard extends StatelessWidget {
                   japanese: item.speech,
                   label: '${item.japanese}, ${item.meaning}',
                   color: context.colors.primarySoft,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(Corner.control),
-                  ),
                   child: Container(
                     constraints: const BoxConstraints(minWidth: 56),
                     padding: const EdgeInsets.all(Space.sm),

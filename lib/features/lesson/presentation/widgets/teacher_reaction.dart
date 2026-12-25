@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/design/app_colors.dart';
 import '../../../../core/design/app_theme.dart';
 import '../../../../core/design/tokens.dart';
+import '../../../../core/widgets/comic.dart';
 import '../../../../core/widgets/hanamaru.dart';
 import '../../../../core/widgets/teacher.dart';
 
@@ -77,6 +78,17 @@ class TeacherReaction extends StatelessWidget {
                   child: const Hanamaru(size: 76, color: AppColors.redPen),
                 )
               : null;
+          // The sound of a quiz show: a chime, or a shock.
+          final sound = Transform.scale(
+            scale: Curves.easeOutBack.transform(value),
+            child: Transform.rotate(
+              angle: -0.07,
+              child: _Sound(
+                isCorrect ? 'ピンポン！' : 'ガーン！',
+                color: isCorrect ? context.colors.yolk : context.colors.wrong,
+              ),
+            ),
+          );
           final bubble = Opacity(
             opacity: value,
             child: _Bubble(japanese: japanese, english: english),
@@ -103,7 +115,7 @@ class TeacherReaction extends StatelessWidget {
             return Column(
               mainAxisSize: MainAxisSize.min,
               spacing: Space.sm,
-              children: [?flower, bubble, teacher],
+              children: [flower ?? sound, bubble, teacher],
             );
           }
           return Center(
@@ -114,8 +126,13 @@ class TeacherReaction extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: Space.lg),
               child: Row(
                 children: [
-                  ?flower,
-                  const Spacer(),
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: flower ?? sound,
+                    ),
+                  ),
                   bubble,
                   const SizedBox(width: Space.sm),
                   teacher,
@@ -178,7 +195,7 @@ class _Bubble extends StatelessWidget {
     ),
     decoration: BoxDecoration(
       color: context.colors.surface,
-      border: Border.all(color: context.colors.line, width: 2),
+      border: Border.all(color: context.colors.ink, width: Comic.line),
       borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(Corner.control),
         topRight: Radius.circular(Corner.control),
@@ -198,6 +215,33 @@ class _Bubble extends StatelessWidget {
           ),
         ),
       ],
+    ),
+  );
+}
+
+class _Sound extends StatelessWidget {
+  const _Sound(this.word, {required this.color});
+
+  final String word;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    painter: BurstPainter(fill: color, ink: context.colors.ink),
+    child: SizedBox(
+      width: 136,
+      height: 78,
+      child: Center(
+        child: Text(
+          word,
+          style: AppType.japanese(
+            17,
+            color: color == context.colors.yolk
+                ? AppColors.onWarm
+                : context.colors.text,
+          ),
+        ),
+      ),
     ),
   );
 }

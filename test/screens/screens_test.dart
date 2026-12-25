@@ -64,48 +64,32 @@ void main() {
     ('desktop_dark', desktop, dark, true, <String>[]),
     ('desktop_learn', desktop, light, true, ['Learn']),
     ('desktop_words', desktop, light, true, ['Learn', 'Words']),
-    (
-      'desktop_chart',
-      Size(1440, 2500),
-      light,
-      true,
-      ['Learn', 'Character chart'],
-    ),
+    ('desktop_chart', Size(1440, 2500), light, true, ['go:/learn/chart']),
     ('phone_conversations', phone, dark, true, ['Learn', 'Conversations']),
     ('desktop_conversations', desktop, light, true, ['Learn', 'Conversations']),
     ('phone_kanji', phone, light, true, ['Learn', 'Kanji']),
     ('phone_grammar', phone, light, true, ['Learn', 'Grammar']),
     ('desktop_grammar', desktop, dark, true, ['Learn', 'Grammar']),
-    ('phone_learn', phone, light, true, ['Learn']),
+    ('phone_learn', Size(390, 2700), light, true, ['Learn']),
+    ('phone_learn_dark', Size(390, 2700), dark, true, ['Learn', 'Words']),
+    ('tablet_learn', Size(820, 1500), light, true, ['go:/learn', 'Katakana']),
     ('phone_narrow', Size(320, 640), light, true, ['Learn']),
-    (
-      'phone_chart_chosen',
-      phone,
-      light,
-      true,
-      ['Learn', 'Character chart', 'き'],
-    ),
-    ('phone_chart', Size(390, 2640), light, true, ['Learn', 'Character chart']),
-    (
-      'phone_words',
-      Size(390, 1200),
-      dark,
-      true,
-      ['Learn', 'Words', 'Word list'],
-    ),
+    ('phone_chart_chosen', phone, light, true, ['go:/learn/chart', 'き']),
+    ('phone_chart', Size(390, 2640), light, true, ['go:/learn/chart']),
+    ('phone_words', Size(390, 1200), dark, true, ['go:/learn/words']),
     (
       'desktop_word_search',
       desktop,
       light,
       true,
-      ['Learn', 'Words', 'Word list', 'search:my'],
+      ['go:/learn/words', 'search:my'],
     ),
     (
       'phone_word_search',
       Size(390, 1200),
       light,
       true,
-      ['Learn', 'Words', 'Word list', 'search:station'],
+      ['go:/learn/words', 'search:station'],
     ),
     ('phone_practice', Size(390, 1680), light, true, ['Practice']),
     ('desktop_practice', desktop, dark, true, ['Practice']),
@@ -122,7 +106,7 @@ void main() {
       phone,
       light,
       false,
-      ['Learn', 'Character chart', 'あ', 'Open lesson'],
+      ['go:/learn/chart', 'あ', 'Open lesson'],
     ),
   ]) {
     testWidgets(name, (tester) async {
@@ -142,6 +126,8 @@ void main() {
       for (final label in path) {
         if (label.startsWith('search:')) {
           await tester.enterText(find.byType(TextField), label.substring(7));
+        } else if (label.startsWith('go:')) {
+          LessonRobot(tester).router.go(label.substring(3));
         } else {
           await tester.tap(find.text(label).last);
         }
@@ -293,6 +279,8 @@ void main() {
   }
 
   for (final (name, kind) in const [
+    ('play_word_introduction', null),
+    ('play_word_pictures', ExerciseKind.multipleChoice),
     ('play_pair_introduction', null),
     ('play_pair_choice', ExerciseKind.pickCharacter),
     ('play_talk_read', null),
@@ -313,6 +301,7 @@ void main() {
         _ when name.contains('grammar') => 'grammar-masen',
         _ when name.contains('kanji') => 'kanji-week-1',
         _ when name.contains('talk') => 'talk-directions',
+        _ when name.contains('word') => 'words-animals-1',
         _ => 'hira-kya',
       });
       if (kind != null) await robot.playUntil(kind);

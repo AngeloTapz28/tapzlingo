@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/design/app_colors.dart';
@@ -15,23 +13,18 @@ class YolkPath extends StatelessWidget {
     required this.lessons,
     required this.currentId,
     required this.onOpen,
-    this.axis = Axis.horizontal,
     super.key,
   });
 
   final List<Lesson> lessons;
   final String? currentId;
   final ValueChanged<Lesson> onOpen;
-  final Axis axis;
-
   static const _stopSize = 72.0;
-  static const _rowHeight = 124.0;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) => axis == Axis.horizontal
-        ? _horizontal(context, constraints.maxWidth)
-        : _vertical(context, constraints.maxWidth),
+    builder: (context, constraints) =>
+        _horizontal(context, constraints.maxWidth),
   );
 
   int get _reached {
@@ -54,7 +47,6 @@ class YolkPath extends StatelessWidget {
         points: [start, ...centers, end],
         // Point 0 is the loose end, so lesson n sits at point n + 1.
         reached: started ? _reached + 1 : 0,
-        axis: axis,
         base: colors.muted,
         baseLine: colors.line,
         yolk: colors.yolk,
@@ -111,69 +103,6 @@ class YolkPath extends StatelessWidget {
           ],
         ),
       ],
-    );
-  }
-
-  Widget _vertical(BuildContext context, double width) {
-    final middle = width / 2;
-    final sway = math.min(width * 0.28, 150.0);
-    final centers = [
-      for (var i = 0; i < lessons.length; i++)
-        Offset(middle + (i.isEven ? -sway : sway), _rowHeight * (i + 0.5)),
-    ];
-    final height = _rowHeight * lessons.length;
-    return SizedBox(
-      height: height,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          _trail(
-            context,
-            centers,
-            Size(width, height),
-            centers.first,
-            centers.last,
-          ),
-          for (final (i, lesson) in lessons.indexed) ...[
-            _positioned(centers[i], lesson),
-            // Labels sit on the roomy side, opposite the lesson.
-            Positioned(
-              top: centers[i].dy - 34,
-              height: 68,
-              left: i.isEven ? centers[i].dx + _stopSize / 2 + Space.lg : 0,
-              right: i.isEven
-                  ? 0
-                  : width - centers[i].dx + _stopSize / 2 + Space.lg,
-              child: ExcludeSemantics(
-                child: Align(
-                  alignment: i.isEven
-                      ? Alignment.centerLeft
-                      : Alignment.centerRight,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: context.colors.surface,
-                      borderRadius: BorderRadius.circular(Corner.control),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: Space.sm,
-                        vertical: Space.xs,
-                      ),
-                      child: Text(
-                        lesson.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: i.isEven ? TextAlign.left : TextAlign.right,
-                        style: context.text.titleMedium,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ],
-      ),
     );
   }
 
@@ -272,7 +201,6 @@ class _TrailPainter extends CustomPainter {
   _TrailPainter({
     required this.points,
     required this.reached,
-    required this.axis,
     required this.base,
     required this.baseLine,
     required this.yolk,
@@ -281,7 +209,6 @@ class _TrailPainter extends CustomPainter {
 
   final List<Offset> points;
   final int reached;
-  final Axis axis;
   final Color base;
   final Color baseLine;
   final Color yolk;
@@ -292,13 +219,8 @@ class _TrailPainter extends CustomPainter {
     for (var i = 1; i <= lastPoint; i++) {
       final a = points[i - 1];
       final b = points[i];
-      if (axis == Axis.horizontal) {
-        final mid = (a.dx + b.dx) / 2;
-        path.cubicTo(mid, a.dy, mid, b.dy, b.dx, b.dy);
-      } else {
-        final mid = (a.dy + b.dy) / 2;
-        path.cubicTo(a.dx, mid, b.dx, mid, b.dx, b.dy);
-      }
+      final mid = (a.dx + b.dx) / 2;
+      path.cubicTo(mid, a.dy, mid, b.dy, b.dx, b.dy);
     }
     return path;
   }

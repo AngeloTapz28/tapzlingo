@@ -157,14 +157,24 @@ class SpeedHeader extends StatelessWidget {
                 vertical: Space.xs,
               ),
               decoration: BoxDecoration(
-                color: colors.yolkSoft,
+                color: colors.yolk,
+                border: Border.all(color: colors.ink, width: 2),
                 borderRadius: BorderRadius.circular(Corner.control),
               ),
               child: Row(
                 spacing: Space.xs,
                 children: [
-                  Icon(Icons.check_rounded, size: 20, color: colors.text),
-                  Text('$right', style: context.text.titleMedium),
+                  const Icon(
+                    Icons.check_rounded,
+                    size: 20,
+                    color: AppColors.onWarm,
+                  ),
+                  Text(
+                    '$right',
+                    style: context.text.titleMedium?.copyWith(
+                      color: AppColors.onWarm,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -284,10 +294,6 @@ class _Missed extends StatelessWidget {
     japanese: item.speech,
     label: '${item.japanese}, ${item.meaning}',
     color: context.colors.surface,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(Corner.control),
-      side: BorderSide(color: context.colors.line),
-    ),
     child: Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: Space.lg,

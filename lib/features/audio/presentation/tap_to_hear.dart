@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/design/tokens.dart';
+import '../../../core/widgets/comic.dart';
 import '../data/audio_providers.dart';
 
 /// Says [japanese] aloud, or does nothing if that is not possible.
@@ -47,8 +49,8 @@ class HearableTile extends ConsumerWidget {
     required this.japanese,
     required this.label,
     required this.color,
-    required this.shape,
     required this.child,
+    this.radius = Corner.control,
     super.key,
   });
 
@@ -57,7 +59,7 @@ class HearableTile extends ConsumerWidget {
   /// What screen readers say in place of the contents.
   final String label;
   final Color color;
-  final ShapeBorder shape;
+  final double radius;
   final Widget child;
 
   @override
@@ -75,11 +77,12 @@ class HearableTile extends ConsumerWidget {
       onTapHint: onTap == null ? null : 'listen',
       onTap: onTap,
       excludeSemantics: true,
-      child: Material(
+      child: ComicTile(
         color: color,
-        shape: shape,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(onTap: onTap, child: child),
+        radius: radius,
+        depth: 4,
+        onTap: onTap,
+        child: child,
       ),
     );
   }

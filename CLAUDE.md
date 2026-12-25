@@ -9,7 +9,7 @@ own branding (the egg teacher, a Japanese school theme). Read `ARCHITECTURE.md` 
 - All seven phases and all six stages are built: hiragana, katakana, words, grammar, kanji,
   conversations. 119 lessons, content version 9, database version 8.
 - Repository: public, `AngeloTapz28/tapzlingo` on GitHub, branch `main`.
-- 411 tests pass, and 5 more in a browser. The Windows app was built and tested on a real PC. The browser copy works too.
+- 434 tests pass, and 5 more in a browser. The Windows app was built and tested on a real PC. The browser copy works too.
 
 Not done or not checked:
 
@@ -49,6 +49,8 @@ Not done or not checked:
 - After changing content, raise `version` in `curriculum.json`. After changing tables, follow
   "Changing the database" in `README.md`.
 - A very long project path breaks the Windows build. A short one such as `C:\dev\tapzlingo` works.
+- The look: soft places behind (`learn/presentation/places`), pen-lined cards and buttons in front
+  (`core/widgets/comic.dart`), word drawings (`learn/presentation/pictures`).
 - Japanese on screen is said when tapped: `TapToHear` beside a Listen button, `HearableTile` without one.
   In questions, leave `speech` null wherever hearing it would give the answer away.
 - `ref.read(provider.future)` waits forever when nobody listens: `LessonPlayer.build` listens first.

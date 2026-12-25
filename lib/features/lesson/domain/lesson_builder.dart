@@ -207,6 +207,7 @@ class LessonBuilder {
       : '${word.japanese} means "${word.english}".';
 
   static Introduction introduceWord(Word word) => Introduction(
+    word: word.id,
     japanese: word.japanese,
     reading: word.needsReading ? word.reading : null,
     romaji: word.romaji,
@@ -228,6 +229,7 @@ class LessonBuilder {
     String? hint,
     String? speech,
     String? promptSpeech,
+    String? promptWord,
     String? solution,
   }) {
     final others = _shuffled(lesson.words.where((other) => other != word))
@@ -241,11 +243,13 @@ class LessonBuilder {
       hint: hint,
       speech: speech,
       promptSpeech: promptSpeech,
+      promptWord: promptWord,
       choices: [
         for (final option in options)
           Choice(
             label(option),
             explanation: _means(option),
+            word: label(option) == option.english ? option.id : null,
             reading: option.needsReading && label(option) == option.japanese
                 ? option.reading
                 : null,
@@ -307,6 +311,7 @@ class LessonBuilder {
     word,
     (option) => option.japanese,
     prompt: word.english,
+    promptWord: word.id,
   );
 
   ChoiceExercise hearWord(Word word) => _wordChoice(

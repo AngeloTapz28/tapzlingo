@@ -7,6 +7,7 @@ import '../../../../core/design/tokens.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../audio/presentation/speak_button.dart';
 import '../../../audio/presentation/tap_to_hear.dart';
+import '../../../learn/presentation/pictures/word_picture.dart';
 import '../../../learn/presentation/widgets/kanji_card.dart';
 import '../../../profile/data/drift_learner_repository.dart';
 import '../../../writing/presentation/stroke_order_view.dart';
@@ -50,6 +51,10 @@ class ItemCard extends ConsumerWidget {
       padding: const EdgeInsets.all(Space.xl),
       child: Column(
         children: [
+          if (hasPicture(step.word)) ...[
+            WordPicture(step.word!, size: 132),
+            const SizedBox(height: Space.md),
+          ],
           TapToHear(
             japanese: step.speech,
             child: Text(

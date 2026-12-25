@@ -2,9 +2,24 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/learn/presentation/places/backdrop.dart';
+import '../../features/learn/presentation/places/place.dart';
+import '../design/app_colors.dart';
 import 'app_section.dart';
 import 'breakpoints.dart';
 import 'sidebar.dart';
+
+/// Each section has scenery of its own.
+Scenery sceneryOf(AppSection section) => (
+  place: switch (section) {
+    AppSection.home => Place.school,
+    AppSection.learn => Place.fuji,
+    AppSection.practice => Place.temple,
+    AppSection.leaderboard => Place.festival,
+    AppSection.profile => Place.seaside,
+  },
+  isAutumn: false,
+);
 
 /// Bottom bar on phones, sidebar on anything wider.
 class AdaptiveShell extends StatelessWidget {
@@ -47,30 +62,53 @@ class AdaptiveShell extends StatelessWidget {
             children: [
               if (!compact)
                 Sidebar(selected: shell.currentIndex, onSelect: _go),
-              Expanded(key: const ValueKey('content'), child: shell),
+              Expanded(
+                key: const ValueKey('content'),
+                child: Backdrop(
+                  scenery: sceneryOf(AppSection.values[shell.currentIndex]),
+                  child: shell,
+                ),
+              ),
             ],
           ),
           bottomNavigationBar: compact
-              ? NavigationBar(
-                  selectedIndex: shell.currentIndex,
-                  onDestinationSelected: _go,
-                  destinations: [
-                    for (final section in AppSection.values)
-                      NavigationDestination(
-                        icon: Icon(section.icon),
-                        selectedIcon: Icon(section.selectedIcon),
-                        // The full word breaks in two on the narrowest phones.
-                        label:
-                            section == AppSection.leaderboard &&
-                                MediaQuery.sizeOf(context).width < 360
-                            ? 'Ranking'
-                            : section.label,
-                      ),
-                  ],
+              ? _TopLine(
+                  child: NavigationBar(
+                    selectedIndex: shell.currentIndex,
+                    onDestinationSelected: _go,
+                    destinations: [
+                      for (final section in AppSection.values)
+                        NavigationDestination(
+                          icon: Icon(section.icon),
+                          selectedIcon: Icon(section.selectedIcon),
+                          // The full word breaks in two on the narrowest phones.
+                          label:
+                              section == AppSection.leaderboard &&
+                                  MediaQuery.sizeOf(context).width < 360
+                              ? 'Ranking'
+                              : section.label,
+                        ),
+                    ],
+                  ),
                 )
               : null,
         ),
       ),
     );
   }
+}
+
+class _TopLine extends StatelessWidget {
+  const _TopLine({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    position: DecorationPosition.foreground,
+    decoration: BoxDecoration(
+      border: Border(top: BorderSide(color: context.colors.ink, width: 2.5)),
+    ),
+    child: child,
+  );
 }

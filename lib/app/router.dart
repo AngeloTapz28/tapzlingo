@@ -16,6 +16,7 @@ import '../features/leaderboard/presentation/leaderboard_page.dart';
 import '../features/learn/presentation/chart_page.dart';
 import '../features/learn/presentation/learn_page.dart';
 import '../features/learn/presentation/lesson_page.dart';
+import '../features/learn/presentation/places/backdrop.dart';
 import '../features/learn/presentation/word_list_page.dart';
 import '../features/lesson/application/lesson_player.dart';
 import '../features/lesson/presentation/lesson_player_page.dart';
@@ -86,23 +87,28 @@ final routerProvider = Provider<GoRouter>((ref) {
                   builder: (_, _) => _page(section),
                   routes: [
                     if (section == AppSection.home)
-                      _subPage('attendance', const AttendancePage()),
+                      _subPage('attendance', const AttendancePage(), section),
                     if (section == AppSection.profile) ...[
-                      _subPage('achievements', const AchievementsPage()),
-                      _subPage('settings', const SettingsPage()),
+                      _subPage(
+                        'achievements',
+                        const AchievementsPage(),
+                        section,
+                      ),
+                      _subPage('settings', const SettingsPage(), section),
                     ],
                     if (section == AppSection.learn) ...[
                       for (final (path, page) in const [
                         ('chart', ChartPage()),
                         ('words', WordListPage()),
                       ])
-                        _subPage(path, page),
+                        _subPage(path, page, section),
                       GoRoute(
                         path: 'lesson/:id',
                         pageBuilder: (context, state) => _fadeUp(
                           context,
                           state,
                           LessonPage(lessonId: state.pathParameters['id']!),
+                          section,
                         ),
                       ),
                     ],
@@ -118,29 +124,39 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-GoRoute _subPage(String path, Widget page) => GoRoute(
+GoRoute _subPage(String path, Widget page, [AppSection? section]) => GoRoute(
   path: path,
-  pageBuilder: (context, state) => _fadeUp(context, state, page),
+  pageBuilder: (context, state) => _fadeUp(context, state, page, section),
 );
 
-Page<void> _fadeUp(BuildContext context, GoRouterState state, Widget child) =>
-    CustomTransitionPage(
-      key: state.pageKey,
-      transitionDuration: context.motion(Motion.transition),
-      reverseTransitionDuration: context.motion(Motion.transition),
-      // Opaque backing, so the lesson list does not show through mid-fade.
-      child: ColoredBox(color: context.colors.background, child: child),
-      transitionsBuilder: (_, animation, _, child) {
-        final curved = CurvedAnimation(parent: animation, curve: Motion.curve);
-        return FadeTransition(
-          opacity: curved,
-          child: SlideTransition(
-            position: Tween(
-              begin: const Offset(0, 0.03),
-              end: Offset.zero,
-            ).animate(curved),
-            child: child,
-          ),
-        );
-      },
+/// Pages inside a section keep its scenery. The others bring their own.
+Page<void> _fadeUp(
+  BuildContext context,
+  GoRouterState state,
+  Widget child, [
+  AppSection? section,
+]) => CustomTransitionPage(
+  key: state.pageKey,
+  transitionDuration: context.motion(Motion.transition),
+  reverseTransitionDuration: context.motion(Motion.transition),
+  // Opaque backing, so the lesson list does not show through mid-fade.
+  child: ColoredBox(
+    color: context.colors.background,
+    child: section == null
+        ? child
+        : Backdrop(scenery: sceneryOf(section), child: child),
+  ),
+  transitionsBuilder: (_, animation, _, child) {
+    final curved = CurvedAnimation(parent: animation, curve: Motion.curve);
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: Tween(
+          begin: const Offset(0, 0.03),
+          end: Offset.zero,
+        ).animate(curved),
+        child: child,
+      ),
     );
+  },
+);

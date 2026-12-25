@@ -9,6 +9,7 @@ import '../../../audio/presentation/speak_button.dart';
 import '../../../audio/presentation/tap_to_hear.dart';
 import '../../../profile/data/drift_learner_repository.dart';
 import '../../domain/course.dart';
+import '../pictures/word_picture.dart';
 
 class WordCard extends ConsumerWidget {
   const WordCard({required this.word, super.key});
@@ -29,6 +30,13 @@ class WordCard extends ConsumerWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (hasPicture(word.id)) ...[
+                TapToHear(
+                  japanese: word.speech,
+                  child: WordPicture(word.id, size: 72),
+                ),
+                const SizedBox(width: Space.md),
+              ],
               Expanded(
                 child: TapToHear(
                   japanese: word.speech,
