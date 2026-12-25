@@ -199,6 +199,7 @@ class DriftProgressRepository implements ProgressRepository {
         quests: quests,
         achievements: await _achievements.unlockEarned(),
         totalXpBefore: totalXpBefore,
+        isRepeat: isRepeat,
       );
     });
   }

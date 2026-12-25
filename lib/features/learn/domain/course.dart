@@ -1,3 +1,5 @@
+import '../../../core/utils/local_date.dart';
+
 enum Stage {
   hiragana('Hiragana'),
   katakana('Katakana'),
@@ -336,6 +338,7 @@ class Lesson {
     required this.subtitle,
     required this.xpReward,
     required this.isComplete,
+    this.finishedOn,
     this.icon,
     this.kana = const [],
     this.words = const [],
@@ -353,6 +356,9 @@ class Lesson {
   final String subtitle;
   final int xpReward;
   final bool isComplete;
+
+  /// The first day it was finished, or null before that.
+  final LocalDate? finishedOn;
 
   /// Set for word lessons, which have no single character to show.
   final String? icon;
@@ -406,6 +412,16 @@ class CourseUnit {
   final List<Lesson> lessons;
 
   int get completed => lessons.where((lesson) => lesson.isComplete).length;
+
+  bool get isComplete => completed == lessons.length;
+
+  /// The day the last of its lessons was finished, or null before that.
+  LocalDate? get finishedOn {
+    if (!isComplete) return null;
+    final days = [for (final lesson in lessons) ?lesson.finishedOn?.iso]
+      ..sort();
+    return days.isEmpty ? null : LocalDate.parse(days.last);
+  }
 }
 
 class Course {

@@ -12,9 +12,25 @@ import '../../../learn/presentation/places/backdrop.dart';
 import '../../../learn/presentation/places/place.dart';
 
 class ContinueCard extends StatelessWidget {
-  const ContinueCard({required this.course, super.key});
+  const ContinueCard({
+    required this.course,
+    required this.hour,
+    required this.isGoalReached,
+    super.key,
+  });
 
   final Course course;
+
+  /// The hour of the day, which decides what the teacher is doing.
+  final int hour;
+  final bool isGoalReached;
+
+  (Mood, Prop?) get _teacher => switch (hour) {
+    >= 22 || < 5 => (Mood.sleepy, null),
+    _ when isGoalReached => (Mood.thrilled, Prop.fan),
+    < 10 => (Mood.wink, Prop.tea),
+    _ => (Mood.happy, null),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -23,16 +39,17 @@ class ContinueCard extends StatelessWidget {
     final total = course.lessons.length;
     final muted = AppColors.onHero.withValues(alpha: 0.86);
     final unit = course.currentUnit;
+    final (mood, prop) = _teacher;
     final picture = Stack(
       children: [
         Positioned.fill(
           child: PlaceView(scenery: sceneryOf(unit.id, unit.number)),
         ),
         // Cut off by the edge below.
-        const Positioned(
+        Positioned(
           right: Space.lg,
           bottom: -14,
-          child: Teacher(width: 104, mood: Mood.happy),
+          child: Teacher(width: 104, mood: mood, prop: prop),
         ),
       ],
     );

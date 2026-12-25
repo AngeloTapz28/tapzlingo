@@ -1,0 +1,80 @@
+{"stories": [
+{"id":"snow","title":"ゆきの ともだち","english":"A friend in the snow","unit":"words-greetings","cover":{"place":"village","who":"inu"},
+"panels": [
+  {"place":"village","actors":[{"who":"inu","x":0.3,"size":96},{"who":"teacher","x":0.75,"size":120,"mood":"happy"}],"speaker":0,"japanese":"おはようございます、先生。","reading":"おはよう ございます、 せんせい。","romaji":"Ohayou gozaimasu, sensei.","english":"Good morning, Teacher."},
+  {"place":"village","actors":[{"who":"teacher","x":0.35,"size":124,"mood":"surprised"},{"who":"yuki","x":0.76,"size":70}],"speaker":0,"japanese":"おはようございます。雪ですね。","reading":"おはよう ございます。 ゆき です ね。","romaji":"Ohayou gozaimasu. Yuki desu ne.","english":"Good morning. It is snowing, isn't it?"},
+  {"place":"village","sound":"ブルブル","actors":[{"who":"inu","x":0.5,"size":112}],"speaker":0,"japanese":"とても寒いです。","reading":"とても さむい です。","romaji":"Totemo samui desu.","english":"I am very cold."},
+  {"place":"village","actors":[{"who":"teacher","x":0.32,"size":124,"mood":"wink"},{"who":"ocha","x":0.6,"size":56},{"who":"inu","x":0.82,"size":88}],"speaker":0,"japanese":"お茶をどうぞ。","reading":"おちゃ を どうぞ。","romaji":"Ocha o douzo.","english":"Here, have some tea."},
+  {"place":"village","actors":[{"who":"inu","x":0.36,"size":108},{"who":"ocha","x":0.68,"size":60}],"speaker":0,"japanese":"ありがとうございます。","reading":"ありがとう ございます。","romaji":"Arigatou gozaimasu.","english":"Thank you very much."},
+  {"place":"village","actors":[{"who":"inu","x":0.24,"size":84},{"who":"teacher","x":0.68,"size":124,"mood":"happy","prop":"tea"}],"speaker":1,"japanese":"どういたしまして。","reading":"どういたしまして。","romaji":"Dou itashimashite.","english":"You're welcome."},
+  {"place":"village","actors":[{"who":"inu","x":0.34,"size":108},{"who":"teacher","x":0.78,"size":104,"mood":"happy"}],"speaker":0,"japanese":"温かいです。先生はやさしいです。","reading":"あたたかい です。 せんせい は やさしい です。","romaji":"Atatakai desu. Sensei wa yasashii desu.","english":"It is warm. You are kind, Teacher."},
+  {"place":"village","sound":"ワンワン！","actors":[{"who":"teacher","x":0.36,"size":126,"mood":"laughing"},{"who":"inu","x":0.76,"size":98}],"speaker":0,"japanese":"私たちは友だちです。","reading":"わたしたち は ともだち です。","romaji":"Watashitachi wa tomodachi desu.","english":"We are friends."}],
+"questions": [
+  {"ask":"What was the weather like?","choices":[{"text":"Snow","picture":"yuki"},{"text":"Rain","picture":"ame"},{"text":"Sunny","picture":"hare"}],"answer":0},
+  {"ask":"What did they drink?","choices":[{"text":"Coffee","picture":"koohii"},{"text":"Tea","picture":"ocha"},{"text":"Juice","picture":"juusu"}],"answer":1}]},
+{"id":"festival","title":"おまつりの よる","english":"Festival night","unit":"words-numbers","cover":{"place":"festival","who":"usagi"},
+"panels": [
+  {"place":"festival","actors":[{"who":"usagi","x":0.3,"size":98},{"who":"teacher","x":0.75,"size":116,"mood":"happy"}],"speaker":0,"japanese":"こんばんは、先生。","reading":"こんばんは、 せんせい。","romaji":"Konbanwa, sensei.","english":"Good evening, Teacher."},
+  {"place":"festival","sound":"ドンドン！","actors":[{"who":"teacher","x":0.4,"size":126,"mood":"thrilled","prop":"fan"},{"who":"usagi","x":0.8,"size":84}],"speaker":0,"japanese":"こんばんは。お祭りですね！","reading":"こんばんは。 おまつり です ね！","romaji":"Konbanwa. Omatsuri desu ne!","english":"Good evening. It is the festival!"},
+  {"place":"festival","actors":[{"who":"teacher","x":0.28,"size":116,"mood":"happy"},{"who":"ringo","x":0.56,"size":48},{"who":"kuma","x":0.82,"size":96}],"speaker":0,"japanese":"りんごはいくらですか。","reading":"りんご は いくら です か。","romaji":"Ringo wa ikura desu ka?","english":"How much are the apples?"},
+  {"place":"festival","actors":[{"who":"ringo","x":0.24,"size":54},{"who":"kuma","x":0.6,"size":116}],"speaker":1,"japanese":"一つ百円です。","reading":"ひとつ ひゃくえん です。","romaji":"Hitotsu hyakuen desu.","english":"They are 100 yen each."},
+  {"place":"festival","actors":[{"who":"teacher","x":0.36,"size":126,"mood":"thrilled"},{"who":"ringo","x":0.74,"size":60}],"speaker":0,"japanese":"五つください！","reading":"いつつ ください！","romaji":"Itsutsu kudasai!","english":"Five, please!"},
+  {"place":"festival","sound":"モグモグ","actors":[{"who":"usagi","x":0.4,"size":112},{"who":"ringo","x":0.72,"size":54}],"speaker":0,"japanese":"おいしいです！","reading":"おいしい です！","romaji":"Oishii desu!","english":"It is delicious!"},
+  {"place":"festival","sound":"ガーン！","actors":[{"who":"teacher","x":0.4,"size":126,"mood":"worried","prop":"sweat"},{"who":"okane","x":0.8,"size":54}],"speaker":0,"japanese":"もうお金がありません。","reading":"もう おかね が ありません。","romaji":"Mou okane ga arimasen.","english":"I have no money left."},
+  {"place":"festival","actors":[{"who":"usagi","x":0.3,"size":104},{"who":"teacher","x":0.74,"size":118,"mood":"laughing"}],"speaker":0,"japanese":"大丈夫ですよ。楽しい夜です。","reading":"だいじょうぶ です よ。 たのしい よる です。","romaji":"Daijoubu desu yo. Tanoshii yoru desu.","english":"It is all right. It is a fun night."}],
+"questions": [
+  {"ask":"How much was one apple?","choices":[{"text":"10 yen"},{"text":"100 yen"},{"text":"1,000 yen"}],"answer":1},
+  {"ask":"How many apples did the teacher buy?","choices":[{"text":"Three"},{"text":"Seven"},{"text":"Five"}],"answer":2}]},
+{"id":"eggs","title":"たまごを ください","english":"Eggs, please","unit":"words-food","cover":{"place":"village","autumn":true,"who":"tamago"},
+"panels": [
+  {"place":"village","autumn":true,"sound":"ふあー","actors":[{"who":"teacher","x":0.4,"size":126,"mood":"sleepy"},{"who":"shichiji","x":0.78,"size":64}],"speaker":0,"japanese":"朝です。七時です。","reading":"あさ です。 しちじ です。","romaji":"Asa desu. Shichiji desu.","english":"It is morning. It is seven o'clock."},
+  {"place":"village","autumn":true,"actors":[{"who":"teacher","x":0.38,"size":126,"mood":"happy"},{"who":"gohan","x":0.74,"size":68}],"speaker":0,"japanese":"ご飯を食べます。","reading":"ごはん を たべます。","romaji":"Gohan o tabemasu.","english":"I am going to eat."},
+  {"place":"village","autumn":true,"actors":[{"who":"teacher","x":0.5,"size":128,"mood":"surprised"}],"speaker":0,"japanese":"あれ？卵がありません。","reading":"あれ？ たまご が ありません。","romaji":"Are? Tamago ga arimasen.","english":"Huh? There are no eggs."},
+  {"place":"school","autumn":true,"actors":[{"who":"usagi","x":0.36,"size":112},{"who":"mise","x":0.78,"size":84}],"speaker":0,"japanese":"おはようございます、先生。","reading":"おはよう ございます、 せんせい。","romaji":"Ohayou gozaimasu, sensei.","english":"Good morning, Teacher."},
+  {"place":"school","autumn":true,"actors":[{"who":"teacher","x":0.34,"size":122,"mood":"happy"},{"who":"usagi","x":0.78,"size":98}],"speaker":0,"japanese":"卵をください。","reading":"たまご を ください。","romaji":"Tamago o kudasai.","english":"Eggs, please."},
+  {"place":"school","autumn":true,"actors":[{"who":"usagi","x":0.32,"size":108},{"who":"tamago","x":0.62,"size":48},{"who":"tamago","x":0.77,"size":48}],"speaker":0,"japanese":"はい、どうぞ。三百円です。","reading":"はい、 どうぞ。 さんびゃくえん です。","romaji":"Hai, douzo. Sanbyakuen desu.","english":"Here you are. That is 300 yen."},
+  {"place":"school","autumn":true,"actors":[{"who":"usagi","x":0.3,"size":108},{"who":"teacher","x":0.74,"size":118,"mood":"surprised","prop":"question"}],"speaker":0,"japanese":"先生も卵ですか。","reading":"せんせい も たまご です か。","romaji":"Sensei mo tamago desu ka?","english":"Are you an egg too, Teacher?"},
+  {"place":"school","autumn":true,"sound":"ハハハ！","actors":[{"who":"teacher","x":0.42,"size":130,"mood":"laughing"},{"who":"tamago","x":0.78,"size":56}],"speaker":0,"japanese":"はい、私も卵です！","reading":"はい、 わたし も たまご です！","romaji":"Hai, watashi mo tamago desu!","english":"Yes, I am an egg too!"}],
+"questions": [
+  {"ask":"What time was it?","choices":[{"text":"Seven o'clock","picture":"shichiji"},{"text":"Four o'clock","picture":"yoji"},{"text":"Nine o'clock","picture":"kuji"}],"answer":0},
+  {"ask":"What did the teacher buy?","choices":[{"text":"Bread","picture":"pan"},{"text":"Milk","picture":"gyuunyuu"},{"text":"Eggs","picture":"tamago"}],"answer":2}]},
+{"id":"cat","title":"ねこは どこ？","english":"Where is the cat?","unit":"words-animals","cover":{"place":"temple","who":"neko"},
+"panels": [
+  {"place":"temple","actors":[{"who":"teacher","x":0.5,"size":128,"mood":"worried","prop":"sweat"}],"speaker":0,"japanese":"猫がいません。","reading":"ねこ が いません。","romaji":"Neko ga imasen.","english":"The cat is not here."},
+  {"place":"temple","actors":[{"who":"teacher","x":0.3,"size":120,"mood":"thinking"},{"who":"inu","x":0.76,"size":98}],"speaker":0,"japanese":"犬さん、猫はどこですか。","reading":"いぬさん、 ねこ は どこ です か。","romaji":"Inu-san, neko wa doko desu ka?","english":"Dog, where is the cat?"},
+  {"place":"temple","actors":[{"who":"inu","x":0.36,"size":112},{"who":"kouen","x":0.78,"size":72}],"speaker":0,"japanese":"公園にいますよ。","reading":"こうえん に います よ。","romaji":"Kouen ni imasu yo.","english":"It is in the park."},
+  {"place":"school","actors":[{"who":"teacher","x":0.32,"size":120,"mood":"happy"},{"who":"tori","x":0.76,"size":84}],"speaker":0,"japanese":"鳥さん、猫はいますか。","reading":"とりさん、 ねこ は います か。","romaji":"Tori-san, neko wa imasu ka?","english":"Bird, is the cat here?"},
+  {"place":"school","actors":[{"who":"tori","x":0.36,"size":104},{"who":"mise","x":0.76,"size":78}],"speaker":0,"japanese":"いいえ。猫は店にいます。","reading":"いいえ。 ねこ は みせ に います。","romaji":"Iie. Neko wa mise ni imasu.","english":"No. The cat is at the shop."},
+  {"place":"seaside","sound":"ハッ！","actors":[{"who":"teacher","x":0.43,"size":116,"mood":"surprised"},{"who":"neko","x":0.82,"size":92}],"speaker":0,"japanese":"いました！","reading":"いました！","romaji":"Imashita!","english":"There you are!"},
+  {"place":"seaside","sound":"ニャー","actors":[{"who":"neko","x":0.45,"size":116},{"who":"sakana","x":0.8,"size":70}],"speaker":0,"japanese":"魚はおいしいです。","reading":"さかな は おいしい です。","romaji":"Sakana wa oishii desu.","english":"The fish is delicious."},
+  {"place":"seaside","actors":[{"who":"teacher","x":0.34,"size":122,"mood":"laughing"},{"who":"neko","x":0.76,"size":96}],"speaker":0,"japanese":"一緒に家に帰りましょう。","reading":"いっしょ に いえ に かえりましょう。","romaji":"Issho ni ie ni kaerimashou.","english":"Let's go home together."}],
+"questions": [
+  {"ask":"Where was the cat?","choices":[{"text":"In the park","picture":"kouen"},{"text":"At the shop","picture":"mise"},{"text":"At the station","picture":"eki"}],"answer":1},
+  {"ask":"What did the cat eat?","choices":[{"text":"Fish","picture":"sakana"},{"text":"Eggs","picture":"tamago"},{"text":"An apple","picture":"ringo"}],"answer":0}]},
+{"id":"train","title":"ちがう でんしゃ","english":"The wrong train","unit":"words-transport","cover":{"place":"seaside","who":"densha"},
+"panels": [
+  {"place":"school","actors":[{"who":"teacher","x":0.32,"size":120,"mood":"happy"},{"who":"densha","x":0.76,"size":96}],"speaker":0,"japanese":"この電車は学校に行きますか。","reading":"この でんしゃ は がっこう に いきます か。","romaji":"Kono densha wa gakkou ni ikimasu ka?","english":"Does this train go to the school?"},
+  {"place":"school","actors":[{"who":"saru","x":0.36,"size":112},{"who":"densha","x":0.76,"size":88}],"speaker":0,"japanese":"はい、行きます。","reading":"はい、 いきます。","romaji":"Hai, ikimasu.","english":"Yes, it does."},
+  {"place":"fuji","sound":"ビューン！","actors":[{"who":"teacher","x":0.36,"size":124,"mood":"thrilled"},{"who":"shinkansen","x":0.77,"size":86}],"speaker":0,"japanese":"電車は速いです！","reading":"でんしゃ は はやい です！","romaji":"Densha wa hayai desu!","english":"The train is fast!"},
+  {"place":"seaside","sound":"ザザーン","actors":[{"who":"teacher","x":0.42,"size":128,"mood":"surprised"}],"speaker":0,"japanese":"海です！学校はどこですか。","reading":"うみ です！ がっこう は どこ です か。","romaji":"Umi desu! Gakkou wa doko desu ka?","english":"It is the sea! Where is the school?"},
+  {"place":"seaside","actors":[{"who":"saru","x":0.36,"size":112},{"who":"teacher","x":0.78,"size":104,"mood":"thinking","prop":"question"}],"speaker":0,"japanese":"すみません、分かりません。","reading":"すみません、 わかりません。","romaji":"Sumimasen, wakarimasen.","english":"I am sorry, I do not know."},
+  {"place":"seaside","actors":[{"who":"teacher","x":0.4,"size":126,"mood":"happy"},{"who":"fune","x":0.78,"size":70}],"speaker":0,"japanese":"大丈夫です。海はきれいです。","reading":"だいじょうぶ です。 うみ は きれい です。","romaji":"Daijoubu desu. Umi wa kirei desu.","english":"It is all right. The sea is beautiful."},
+  {"place":"seaside","actors":[{"who":"saru","x":0.32,"size":106},{"who":"teacher","x":0.76,"size":112,"mood":"wink"}],"speaker":0,"japanese":"先生、授業は何時ですか。","reading":"せんせい、 じゅぎょう は なんじ です か。","romaji":"Sensei, jugyou wa nanji desu ka?","english":"Teacher, what time is class?"},
+  {"place":"seaside","sound":"ガーン！","actors":[{"who":"teacher","x":0.4,"size":128,"mood":"surprised","prop":"sweat"},{"who":"kuji","x":0.8,"size":66}],"speaker":0,"japanese":"九時です。今、九時です！","reading":"くじ です。 いま、 くじ です！","romaji":"Kuji desu. Ima, kuji desu!","english":"At nine. It is nine now!"}],
+"questions": [
+  {"ask":"Where did the train go?","choices":[{"text":"To the school"},{"text":"To the sea"},{"text":"To the hospital"}],"answer":1},
+  {"ask":"What time was class?","choices":[{"text":"Four o'clock","picture":"yoji"},{"text":"Seven o'clock","picture":"shichiji"},{"text":"Nine o'clock","picture":"kuji"}],"answer":2}]},
+{"id":"umbrella","title":"くまさんの かさ","english":"The bear's umbrella","unit":"words-weather","cover":{"place":"fuji","who":"kasa"},
+"panels": [
+  {"place":"fuji","actors":[{"who":"teacher","x":0.4,"size":126,"mood":"happy"},{"who":"hare","x":0.8,"size":64}],"speaker":0,"japanese":"今日はいい天気です。","reading":"きょう は いい てんき です。","romaji":"Kyou wa ii tenki desu.","english":"The weather is nice today."},
+  {"place":"fuji","actors":[{"who":"teacher","x":0.32,"size":120,"mood":"wink","prop":"thumb"},{"who":"kuma","x":0.78,"size":98}],"speaker":0,"japanese":"熊さん、公園に行きましょう。","reading":"くまさん、 こうえん に いきましょう。","romaji":"Kuma-san, kouen ni ikimashou.","english":"Bear, let's go to the park."},
+  {"place":"fuji","actors":[{"who":"kuma","x":0.36,"size":114},{"who":"kasa","x":0.74,"size":72}],"speaker":0,"japanese":"傘はいりますか。","reading":"かさ は いります か。","romaji":"Kasa wa irimasu ka?","english":"Do we need an umbrella?"},
+  {"place":"fuji","actors":[{"who":"teacher","x":0.4,"size":126,"mood":"laughing"},{"who":"hare","x":0.8,"size":64}],"speaker":0,"japanese":"いいえ、晴れですよ！","reading":"いいえ、 はれ です よ！","romaji":"Iie, hare desu yo!","english":"No, it is sunny!"},
+  {"place":"school","autumn":true,"sound":"ザーザー","actors":[{"who":"teacher","x":0.4,"size":128,"mood":"surprised"},{"who":"ame","x":0.78,"size":86}],"speaker":0,"japanese":"雨です！","reading":"あめ です！","romaji":"Ame desu!","english":"It is raining!"},
+  {"place":"school","autumn":true,"actors":[{"who":"teacher","x":0.42,"size":126,"mood":"worried","prop":"sweat"},{"who":"ame","x":0.8,"size":76}],"speaker":0,"japanese":"寒いです。傘がありません。","reading":"さむい です。 かさ が ありません。","romaji":"Samui desu. Kasa ga arimasen.","english":"I am cold. I have no umbrella."},
+  {"place":"school","autumn":true,"actors":[{"who":"kuma","x":0.34,"size":112},{"who":"kasa","x":0.64,"size":74},{"who":"teacher","x":0.85,"size":84,"mood":"surprised"}],"speaker":0,"japanese":"私の傘をどうぞ。","reading":"わたし の かさ を どうぞ。","romaji":"Watashi no kasa o douzo.","english":"Please use my umbrella."},
+  {"place":"school","autumn":true,"actors":[{"who":"teacher","x":0.34,"size":122,"mood":"happy"},{"who":"kuma","x":0.77,"size":102}],"speaker":0,"japanese":"ありがとうございます、熊さん。","reading":"ありがとう ございます、 くまさん。","romaji":"Arigatou gozaimasu, kuma-san.","english":"Thank you very much, Bear."}],
+"questions": [
+  {"ask":"How was the weather at first?","choices":[{"text":"Rainy","picture":"ame"},{"text":"Sunny","picture":"hare"},{"text":"Snowy","picture":"yuki"}],"answer":1},
+  {"ask":"Who had an umbrella?","choices":[{"text":"The dog","picture":"inu"},{"text":"The monkey","picture":"saru"},{"text":"The bear","picture":"kuma"}],"answer":2}]}
+]}

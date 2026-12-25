@@ -49,6 +49,10 @@ class _LearnViewState extends State<_LearnView> {
   void _showCurrent() => SchedulerBinding.instance.addPostFrameCallback((_) {
     final lesson = _current.currentContext;
     if (lesson == null || !lesson.mounted) return;
+    // The first lesson of a stage is near the top, where the page begins.
+    final course = widget.course;
+    final first = course.unitsIn(course.currentUnit.stage).first.lessons.first;
+    if (course.current?.id == first.id) return;
     final box = lesson.findRenderObject()! as RenderBox;
     final bottom = box.localToGlobal(Offset(0, box.size.height)).dy;
     // The bar with the sections takes up the last part of a phone.
@@ -137,10 +141,28 @@ class _LearnViewState extends State<_LearnView> {
                   color: context.colors.textMuted,
                 ),
               ),
-              TextButton.icon(
-                onPressed: () => context.go(path),
-                icon: Icon(icon),
-                label: Text(reference),
+              Wrap(
+                children: [
+                  for (final (label, path, icon) in [
+                    (reference, path, icon),
+                    ('Stories', '/learn/stories', Icons.auto_stories_rounded),
+                    (
+                      'Travel book',
+                      '/learn/travel-book',
+                      Icons.approval_rounded,
+                    ),
+                  ])
+                    TextButton.icon(
+                      // All three fit in one row on a phone.
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        iconSize: 18,
+                      ),
+                      onPressed: () => context.go(path),
+                      icon: Icon(icon),
+                      label: Text(label),
+                    ),
+                ],
               ),
             ],
           ),

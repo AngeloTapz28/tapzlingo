@@ -17,6 +17,7 @@ import '../features/learn/presentation/chart_page.dart';
 import '../features/learn/presentation/learn_page.dart';
 import '../features/learn/presentation/lesson_page.dart';
 import '../features/learn/presentation/places/backdrop.dart';
+import '../features/learn/presentation/stamps/travel_book_page.dart';
 import '../features/learn/presentation/word_list_page.dart';
 import '../features/lesson/application/lesson_player.dart';
 import '../features/lesson/presentation/lesson_player_page.dart';
@@ -25,6 +26,8 @@ import '../features/practice/presentation/practice_page.dart';
 import '../features/practice/presentation/speed_round_page.dart';
 import '../features/profile/presentation/profile_page.dart';
 import '../features/profile/presentation/settings_page.dart';
+import '../features/stories/presentation/stories_page.dart';
+import '../features/stories/presentation/story_page.dart';
 
 Widget _page(AppSection section) => switch (section) {
   AppSection.home => const HomePage(),
@@ -76,6 +79,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       _subPage('/speed', const SpeedRoundPage()),
+      GoRoute(
+        path: '/story/:id',
+        pageBuilder: (context, state) => _fadeUp(
+          context,
+          state,
+          StoryPage(storyId: state.pathParameters['id']!),
+        ),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AdaptiveShell(shell: shell),
         branches: [
@@ -100,6 +111,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                       for (final (path, page) in const [
                         ('chart', ChartPage()),
                         ('words', WordListPage()),
+                        ('stories', StoriesPage()),
+                        ('travel-book', TravelBookPage()),
                       ])
                         _subPage(path, page, section),
                       GoRoute(

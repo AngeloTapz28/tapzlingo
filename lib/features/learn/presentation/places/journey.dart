@@ -8,6 +8,7 @@ import '../../../../core/widgets/comic.dart';
 import '../../../../core/widgets/progress_bar.dart';
 import '../../../../core/widgets/teacher.dart';
 import '../../domain/course.dart';
+import '../stamps/unit_stamp.dart';
 import 'lesson_disc.dart';
 import 'place.dart';
 import 'place_painter.dart';
@@ -114,12 +115,28 @@ class _Plate extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Semantics(
-            header: true,
-            child: Text(
-              'Unit ${unit.number}: ${unit.title}',
-              style: context.text.titleLarge,
-            ),
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    'Unit ${unit.number}: ${unit.title}',
+                    style: context.text.titleLarge,
+                  ),
+                ),
+              ),
+              // On paper, as its ink is too dark for the night.
+              if (unit.isComplete)
+                Container(
+                  padding: const EdgeInsets.all(3),
+                  decoration: const BoxDecoration(
+                    color: stampPaper,
+                    shape: BoxShape.circle,
+                  ),
+                  child: UnitStamp(unit: unit, size: 44),
+                ),
+            ],
           ),
           Text(
             unit.subtitle,

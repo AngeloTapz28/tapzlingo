@@ -71,8 +71,8 @@ Exercises are generated from the lesson content, so new words need no extra work
 are in `lib/features/lesson/domain/sentence_order.dart`. A new sentence with a movable word that
 has no particle, such as まいあさ, needs that word added to `_freeWords`.
 
-Sound uses the device's own Japanese voice. Without one, listening questions are left out.
-To add recordings of a person, follow [assets/audio/README.md](assets/audio/README.md): no code
+Characters and 159 words are recorded by people. Everything else uses the device's own Japanese
+voice, and without one, listening questions for those parts are left out. To add recordings of a person, follow [assets/audio/README.md](assets/audio/README.md): no code
 changes are needed.
 
 ## Changing rewards

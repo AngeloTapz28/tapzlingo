@@ -9,14 +9,15 @@ own branding (the egg teacher, a Japanese school theme). Read `ARCHITECTURE.md` 
 - All seven phases and all six stages are built: hiragana, katakana, words, grammar, kanji,
   conversations. 119 lessons, content version 9, database version 8.
 - Repository: public, `AngeloTapz28/tapzlingo` on GitHub, branch `main`.
-- 434 tests pass, and 5 more in a browser. The Windows app was built and tested on a real PC. The browser copy works too.
+- 462 tests pass, and 5 more in a browser. The Windows app was built and tested on a real PC. The browser copy works too.
 
 Not done or not checked:
 
 - Windows' Japanese voice plays in Chrome and in the Windows app. The owner tried the web version and found it good.
 - `flutter test --platform chrome` did not start on the second PC, not even with an empty test. The
   browser tests ran there as a page: `flutter build web -t test/browser/browser_speech_test.dart`.
-- No native recordings yet (`assets/audio/README.md` says how to add them).
+- Characters and 159 words have recordings of people (`assets/audio/README.md`). Combined sounds, other words,
+  sentences and stories use the device's voice.
 - No fluent speaker has checked the Japanese.
 - `.github/workflows/build.yml` builds for all five platforms. The Android, iPhone, Mac and Linux
   apps were never tried on a device.
@@ -51,6 +52,8 @@ Not done or not checked:
 - A very long project path breaks the Windows build. A short one such as `C:\dev\tapzlingo` works.
 - The look: soft places behind (`learn/presentation/places`), pen-lined cards and buttons in front
   (`core/widgets/comic.dart`), word drawings (`learn/presentation/pictures`).
+- The teacher (`core/widgets/teacher.dart`) has a `Mood` and may hold a `Prop`. New small drawings use
+  the language of `core/design/ink_drawing.dart`.
 - Japanese on screen is said when tapped: `TapToHear` beside a Listen button, `HearableTile` without one.
   In questions, leave `speech` null wherever hearing it would give the answer away.
 - `ref.read(provider.future)` waits forever when nobody listens: `LessonPlayer.build` listens first.

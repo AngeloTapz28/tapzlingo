@@ -14,7 +14,9 @@ import '../../../../core/widgets/teacher.dart';
 import '../../../gamification/data/drift_attendance_repository.dart';
 import '../../../gamification/domain/attendance.dart';
 import '../../../learn/data/drift_curriculum_repository.dart';
+import '../../../learn/domain/course.dart';
 import '../../../learn/presentation/places/while_visible.dart';
+import '../../../learn/presentation/stamps/travel_book_page.dart';
 import '../../application/lesson_player.dart';
 import 'reward_list.dart';
 
@@ -29,6 +31,22 @@ class CompletionView extends ConsumerWidget {
   final PlayerState player;
   final PlayRequest request;
   final VoidCallback onRetrySave;
+
+  /// The unit this lesson was the last one of, if it was.
+  CourseUnit? _newStamp(WidgetRef ref) {
+    final request = this.request;
+    if (request is! PlayLesson || (player.reward?.isRepeat ?? true)) {
+      return null;
+    }
+    for (final unit
+        in ref.watch(courseProvider).value?.units ?? <CourseUnit>[]) {
+      if (unit.isComplete &&
+          unit.lessons.any((lesson) => lesson.id == request.id)) {
+        return unit;
+      }
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -129,6 +147,10 @@ class CompletionView extends ConsumerWidget {
                                 ],
                               ),
                             ),
+                          if (_newStamp(ref) case final unit?) ...[
+                            const SizedBox(height: Space.lg),
+                            NewStampCard(unit: unit),
+                          ],
                           if (player.reward case final reward?) ...[
                             const SizedBox(height: Space.lg),
                             RewardList(reward: reward),
@@ -251,7 +273,7 @@ class _FullMarks extends StatelessWidget {
               1,
               curve: Curves.easeOutBack,
             ).transform(value),
-            child: const Teacher(width: 106, mood: Mood.happy),
+            child: const Teacher(width: 106, mood: Mood.thrilled),
           ),
         ],
       ),

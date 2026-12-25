@@ -1,14 +1,6 @@
 part of 'word_picture.dart';
 
-// One line for each shape, on a sheet of 80 by 80:
-//   o COLOR SHAPE        filled, with a pen line around it
-//   f COLOR SHAPE        filled
-//   l WIDTH COLOR SHAPE  a line
-//   i WIDTH COLOR SHAPE  a line with a pen line around it
-//   p COLOR              a splash of paint
-//   t HOUR MINUTE        a clock
-// A shape is an SVG path, or C (circle: x y radius), E (ellipse: x y and two
-// radii) or R (rounded box: x y width height radius).
+/// On a sheet of 80 by 80, in the language of [drawInk].
 const _drawings = <String, String>{
   'inu': '''
 o 8a5a34 M22 34Q8 30 9 50Q11 62 22 56Z

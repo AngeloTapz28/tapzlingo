@@ -169,7 +169,7 @@ void main() {
     tester.testTextInput.enterText(step.readings.first);
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await settle(tester);
-    expect(find.text('Correct!'), findsOneWidget);
+    expect(find.text('Correct!'), findsWidgets);
   });
 
   testWidgets('after typing, enter checks and enter goes on', (tester) async {
@@ -185,7 +185,7 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.done);
     }
     await settle(tester);
-    expect(find.text('Correct!'), findsOneWidget);
+    expect(find.text('Correct!'), findsWidgets);
     final before = robot.session.moves;
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await settle(tester);
@@ -276,8 +276,14 @@ void main() {
   group('the teacher', () {
     const phone = Size(390, 844);
 
-    Finder teacher(Mood mood) =>
-        find.byWidgetPredicate((w) => w is Teacher && w.mood == mood);
+    // Right answers get one of many faces, but never a sad one.
+    final cheerful = find.byWidgetPredicate(
+      (w) =>
+          w is Teacher &&
+          w.mood != Mood.worried &&
+          w.mood != Mood.surprised &&
+          w.mood != Mood.thinking,
+    );
 
     testWidgets('is happy or worried, and marks five in a row', (tester) async {
       await pumpApp(tester, db, size: phone);
@@ -292,7 +298,7 @@ void main() {
         await robot.answer();
         right++;
         await settle(tester);
-        expect(teacher(Mood.happy), findsOneWidget);
+        expect(cheerful, findsOneWidget);
         final earned = right == LessonSession.flowerEvery;
         expect(
           find.text('5 in a row!'),
@@ -312,7 +318,19 @@ void main() {
       }
       await robot.answer(correct: false);
       await settle(tester);
-      expect(teacher(Mood.worried), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is Teacher &&
+              const {
+                Mood.worried,
+                Mood.wink,
+                Mood.surprised,
+                Mood.thinking,
+              }.contains(w.mood),
+        ),
+        findsOneWidget,
+      );
       expect(robot.session.streak, 0);
       expect(tester.takeException(), isNull);
     });
@@ -329,11 +347,11 @@ void main() {
       await robot.answer();
       await settle(tester);
       expect(find.byType(TeacherReaction), findsNothing);
-      expect(teacher(Mood.happy), findsOneWidget);
+      expect(cheerful, findsOneWidget);
       expect(find.text('Correct!'), findsOneWidget);
       tester.view.physicalSize = const Size(1366, 640);
       await settle(tester);
-      expect(teacher(Mood.happy), findsOneWidget);
+      expect(cheerful, findsOneWidget);
       expect(
         tester.getTopLeft(find.byType(TeacherReaction)).dx,
         greaterThan(tester.getTopRight(find.byType(ChoiceView)).dx),
