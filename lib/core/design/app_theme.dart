@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
+import 'comic_shape.dart';
 import 'tokens.dart';
 
 abstract final class AppType {
@@ -36,6 +37,11 @@ abstract final class AppType {
 abstract final class AppTheme {
   static final light = _build(AppColors.light, Brightness.light);
   static final dark = _build(AppColors.dark, Brightness.dark);
+
+  static const _depth = 5.0;
+
+  static double _sink(Set<WidgetState> states) =>
+      states.contains(WidgetState.pressed) ? _depth : 0;
 
   static ThemeData _build(AppColors c, Brightness brightness) {
     final text = TextTheme(
@@ -96,12 +102,27 @@ abstract final class AppTheme {
         trackOutlineColor: WidgetStatePropertyAll(c.textMuted),
       ),
       filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          minimumSize: const Size(48, 52),
-          padding: buttonPadding,
-          shape: buttonShape,
-          textStyle: text.labelLarge,
-        ),
+        style:
+            FilledButton.styleFrom(
+              minimumSize: const Size(48, 52),
+              padding: buttonPadding,
+              textStyle: text.labelLarge,
+            ).copyWith(
+              shape: WidgetStateProperty.resolveWith(
+                (states) => states.contains(WidgetState.disabled)
+                    ? ComicShape(side: BorderSide(color: c.line, width: 2.5))
+                    : ComicShape(
+                        side: BorderSide(color: c.ink, width: 2.5),
+                        depth: _depth,
+                        sink: _sink(states),
+                      ),
+              ),
+              // The label goes down with the button.
+              foregroundBuilder: (_, states, child) => Transform.translate(
+                offset: Offset(0, _sink(states)),
+                child: child,
+              ),
+            ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
@@ -114,6 +135,8 @@ abstract final class AppTheme {
         style: SegmentedButton.styleFrom(
           minimumSize: const Size(48, 48),
           textStyle: text.titleSmall,
+          backgroundColor: c.surface,
+          side: BorderSide(color: c.ink, width: 2),
           selectedBackgroundColor: c.primarySoft,
           selectedForegroundColor: c.text,
         ),
@@ -124,13 +147,18 @@ abstract final class AppTheme {
         titleTextStyle: text.titleLarge,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Corner.hero),
+          side: BorderSide(color: c.ink, width: 2.5),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: c.background,
+        fillColor: c.surface,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(Corner.control),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(Corner.control),
+          borderSide: BorderSide(color: c.ink, width: 2),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(

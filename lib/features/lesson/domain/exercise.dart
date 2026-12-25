@@ -21,7 +21,11 @@ class Introduction extends LessonStep {
     this.strokes,
     this.words = const [],
     this.teachesReading = false,
+    this.word,
   });
+
+  /// The id of the word, if this is one.
+  final String? word;
 
   final String japanese;
   final String meaning;
@@ -125,9 +129,14 @@ class Choice {
     required this.explanation,
     this.reading,
     this.speech,
+    this.word,
   });
 
   final String label;
+
+  /// The id of the word meant by an English label. Null when a picture would
+  /// give the answer away.
+  final String? word;
 
   /// How a label with kanji is read, for learners who only know kana.
   final String? reading;
@@ -150,9 +159,13 @@ class ChoiceExercise extends Exercise<int> {
     this.hint,
     this.speech,
     this.promptSpeech,
+    this.promptWord,
     super.item,
     super.spoken,
   });
+
+  /// The id of the word the prompt means, if it is English.
+  final String? promptWord;
 
   /// Null for listening questions, where [speech] is the prompt.
   final String? prompt;

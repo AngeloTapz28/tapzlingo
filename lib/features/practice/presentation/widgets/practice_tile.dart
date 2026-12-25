@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/design/app_colors.dart';
 import '../../../../core/design/app_theme.dart';
 import '../../../../core/design/tokens.dart';
+import '../../../../core/widgets/comic.dart';
 import '../../domain/practice_book.dart';
 
 void startPractice(BuildContext context, PracticeMode mode) =>
@@ -51,50 +52,50 @@ class PracticeTile extends StatelessWidget {
     return Semantics(
       button: true,
       enabled: isOpen,
-      child: Material(
+      child: ComicTile(
         color: isOpen ? colors.surface : colors.background,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Corner.card),
-          side: BorderSide(color: colors.line),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: isOpen ? () => startPractice(context, mode) : null,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ExcludeSemantics(
-                  child: Container(
-                    width: 48,
-                    height: 48,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: isOpen ? colors.yolkSoft : colors.muted,
-                      borderRadius: BorderRadius.circular(Corner.control),
+        radius: Corner.card,
+        isRaised: isOpen,
+        onTap: isOpen ? () => startPractice(context, mode) : null,
+        child: Padding(
+          padding: const EdgeInsets.all(Space.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ExcludeSemantics(
+                child: Container(
+                  width: 48,
+                  height: 48,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: isOpen ? colors.yolk : colors.muted,
+                    border: isOpen
+                        ? Border.all(color: colors.ink, width: 2)
+                        : null,
+                    borderRadius: BorderRadius.circular(Corner.control),
+                  ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: _symbol(
+                      isOpen ? AppColors.onWarm : colors.textMuted,
                     ),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: _symbol(isOpen ? colors.text : colors.textMuted),
-                    ),
                   ),
                 ),
-                const SizedBox(height: Space.md),
-                Text(
-                  mode.title,
-                  style: context.text.titleMedium?.copyWith(
-                    color: isOpen ? null : colors.textMuted,
-                  ),
+              ),
+              const SizedBox(height: Space.md),
+              Text(
+                mode.title,
+                style: context.text.titleMedium?.copyWith(
+                  color: isOpen ? null : colors.textMuted,
                 ),
-                Text(
-                  detail,
-                  style: context.text.bodyMedium?.copyWith(
-                    color: colors.textMuted,
-                  ),
+              ),
+              Text(
+                detail,
+                style: context.text.bodyMedium?.copyWith(
+                  color: colors.textMuted,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

@@ -14,7 +14,7 @@ an identity of its own instead of a recoloured Duolingo.
 | Concept | In Tapzlingo |
 |---|---|
 | Mascot | Egg teacher: greets, reacts to answers, celebrates |
-| Learning path | A trail of egg yolk that runs from lesson to lesson as they are finished |
+| Learning path | A road through drawn places in Japan, with the egg teacher at the next lesson |
 | Streak | An attendance card stamped with a hanamaru, the flower mark Japanese teachers give |
 | Daily quests | "Today's homework" |
 | Mistake system | Optional and off by default. Practice never uses it, and it never blocks learning |
@@ -235,6 +235,29 @@ charcoal text, because white on them is too hard to read.
 - Motion: 120 ms press, 240 ms transitions, 600 ms rewards. All of it respects the system
   reduce-motion setting.
 - Touch targets are at least 48 px, with visible keyboard focus.
+
+### Places
+
+Each unit on the Learn page is a place in Japan, drawn in code by `PlacePainter`, so nothing is
+downloaded and nothing blurs. `Place` lists them and says which unit goes where.
+
+- Soft shapes without lines are scenery. A pen line (`AppColors.ink`) goes around what stands on it:
+  cards, buttons and answers. The parts are in `core/widgets/comic.dart` and `core/design/comic_shape.dart`.
+- Every place has two seasons, and evening colours for the dark theme.
+- `PlaceMotionPainter` draws what moves. `WhileVisible` stops it off the screen and when the system
+  asks for less motion.
+- After changing a drawing, look at `test/screens/images/places_day.png` and `places_night.png`.
+- `Backdrop` is a pale version behind pages and lessons. `sceneryOf` says which section has which
+  place; a lesson uses the place of its unit. A test checks that text stays readable on each.
+
+### Word pictures
+
+`WordPicture` shows a drawing for about half of the words, the ones that can be drawn. The drawings
+are short text in `learn/presentation/pictures/drawings.dart`, with the format explained at the top.
+
+- A picture shows a meaning, so it only stands beside English, never beside a Japanese answer or
+  on the front of a flashcard. `LessonBuilder` decides this with `Choice.word` and `promptWord`.
+- After changing one, look at `test/screens/images/word_pictures.png`.
 
 ### Responsive layouts
 

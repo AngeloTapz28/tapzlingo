@@ -32,7 +32,7 @@ class Sidebar extends ConsumerWidget {
       width: collapsed ? _narrow : _wide,
       decoration: BoxDecoration(
         color: colors.surface,
-        border: Border(right: BorderSide(color: colors.line)),
+        border: Border(right: BorderSide(color: colors.ink, width: 2.5)),
       ),
       child: SafeArea(
         right: false,
@@ -105,7 +105,12 @@ class _SidebarItem extends StatelessWidget {
     final colors = context.colors;
     final item = Material(
       color: selected ? colors.primarySoft : Colors.transparent,
-      borderRadius: BorderRadius.circular(Corner.control),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Corner.control),
+        side: selected
+            ? BorderSide(color: colors.ink, width: 2)
+            : BorderSide.none,
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,

@@ -7,11 +7,16 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design/app_colors.dart';
 import '../../../core/design/tokens.dart';
+import '../../../core/widgets/comic.dart';
 import '../../../core/widgets/progress_bar.dart';
 import '../../../core/widgets/status_views.dart';
 import '../../../core/widgets/teacher.dart';
 import '../../audio/data/audio_providers.dart';
 import '../../audio/domain/speech_player.dart';
+import '../../learn/data/drift_curriculum_repository.dart';
+import '../../learn/domain/course.dart';
+import '../../learn/presentation/places/backdrop.dart';
+import '../../learn/presentation/places/place.dart';
 import '../../learn/presentation/widgets/point_card.dart';
 import '../../practice/domain/practice_book.dart';
 import '../application/lesson_player.dart';
@@ -51,44 +56,59 @@ class LessonPlayerPage extends ConsumerWidget {
 
   final PlayRequest request;
 
+  /// The place where the lesson's unit is on the Learn page.
+  Scenery _scenery(Course? course) {
+    if (request case PlayLesson(:final id)) {
+      for (final unit in course?.units ?? const <CourseUnit>[]) {
+        if (unit.lessons.any((lesson) => lesson.id == id)) {
+          return sceneryOf(unit.id, unit.number);
+        }
+      }
+    }
+    return (place: Place.temple, isAutumn: false);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final provider = lessonPlayerProvider(request);
     final notifier = ref.read(provider.notifier);
     return Scaffold(
-      body: switch (ref.watch(provider)) {
-        AsyncData(value: null) when request is PlayPractice => MessageView(
-          title: 'Nothing to practice here',
-          message: 'You are up to date. Pick something else to practice.',
-          actionLabel: 'See all practice',
-          onAction: () => context.go('/practice'),
-        ),
-        AsyncData(value: null) => MessageView(
-          title: 'That lesson is not on the timetable',
-          message: 'It may have moved. All lessons are listed under Learn.',
-          actionLabel: 'See all lessons',
-          onAction: () => context.go('/learn'),
-        ),
-        AsyncValue(value: final player?) => switch (player.session.phase) {
-          SessionPhase.finished => CompletionView(
-            player: player,
-            request: request,
-            onRetrySave: notifier.save,
+      body: Backdrop(
+        scenery: _scenery(ref.watch(courseProvider).value),
+        child: switch (ref.watch(provider)) {
+          AsyncData(value: null) when request is PlayPractice => MessageView(
+            title: 'Nothing to practice here',
+            message: 'You are up to date. Pick something else to practice.',
+            actionLabel: 'See all practice',
+            onAction: () => context.go('/practice'),
           ),
-          SessionPhase.outOfHearts => _OutOfHearts(
-            onContinue: notifier.continueWithoutHearts,
-            onRestart: () => ref.invalidate(provider),
+          AsyncData(value: null) => MessageView(
+            title: 'That lesson is not on the timetable',
+            message: 'It may have moved. All lessons are listed under Learn.',
+            actionLabel: 'See all lessons',
+            onAction: () => context.go('/learn'),
           ),
-          _ => _Playing(session: player.session, player: notifier),
+          AsyncValue(value: final player?) => switch (player.session.phase) {
+            SessionPhase.finished => CompletionView(
+              player: player,
+              request: request,
+              onRetrySave: notifier.save,
+            ),
+            SessionPhase.outOfHearts => _OutOfHearts(
+              onContinue: notifier.continueWithoutHearts,
+              onRestart: () => ref.invalidate(provider),
+            ),
+            _ => _Playing(session: player.session, player: notifier),
+          },
+          AsyncError() => MessageView(
+            title: 'This could not be opened',
+            message: 'Your progress is safe. Try opening it again.',
+            actionLabel: 'Try again',
+            onAction: () => ref.invalidate(provider),
+          ),
+          _ => const PageSkeleton(),
         },
-        AsyncError() => MessageView(
-          title: 'This could not be opened',
-          message: 'Your progress is safe. Try opening it again.',
-          actionLabel: 'Try again',
-          onAction: () => ref.invalidate(provider),
-        ),
-        _ => const PageSkeleton(),
-      },
+      ),
     );
   }
 }
@@ -343,6 +363,10 @@ class _PlayingState extends ConsumerState<_Playing> {
                       child: Stack(
                         children: [
                           Positioned.fill(child: _content(context)),
+                          if (grade != null && _isGraded && grade.isCorrect)
+                            Positioned.fill(
+                              child: Confetti(key: ValueKey(_session.moves)),
+                            ),
                           if (place == TeacherPlace.beside && reaction != null)
                             Positioned(
                               // Just right of the question, which is 608 wide.
@@ -536,10 +560,17 @@ class _Header extends StatelessWidget {
             ),
             const SizedBox(width: Space.sm),
             Expanded(
-              child: ProgressBar(
-                value: session.progress,
-                label: 'Lesson progress',
-                height: 14,
+              child: DecoratedBox(
+                position: DecorationPosition.foreground,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(9),
+                  border: Border.all(color: context.colors.ink, width: 2.5),
+                ),
+                child: ProgressBar(
+                  value: session.progress,
+                  label: 'Lesson progress',
+                  height: 18,
+                ),
               ),
             ),
             if (session.hearts case final hearts?) ...[

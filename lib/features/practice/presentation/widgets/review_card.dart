@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/design/app_colors.dart';
 import '../../../../core/design/tokens.dart';
 import '../../../../core/utils/local_date.dart';
+import '../../../../core/widgets/comic.dart';
 import '../../domain/practice_book.dart';
 import 'practice_tile.dart';
 
@@ -38,8 +39,9 @@ class ReviewCard extends StatelessWidget {
     final colors = context.colors;
     return Container(
       padding: const EdgeInsets.all(Space.xl),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(Corner.hero),
+      decoration: comicBox(
+        context,
+        radius: Corner.hero,
         gradient: LinearGradient(colors: [colors.heroStart, colors.heroEnd]),
       ),
       child: Column(

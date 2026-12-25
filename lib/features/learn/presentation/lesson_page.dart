@@ -165,10 +165,7 @@ class _KanaCard extends StatelessWidget {
     japanese: kana.character,
     label: '${kana.character}, ${kana.romaji}',
     color: context.colors.surface,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(Corner.card),
-      side: BorderSide(color: context.colors.line),
-    ),
+    radius: Corner.card,
     child: Container(
       width: 110,
       // One more all round for the border.

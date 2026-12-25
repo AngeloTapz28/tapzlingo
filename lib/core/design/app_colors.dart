@@ -21,6 +21,9 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.heroEnd,
     required this.shadow,
     required this.chart,
+    required this.ink,
+    required this.right,
+    required this.wrong,
   });
 
   static const light = AppColors(
@@ -41,6 +44,9 @@ class AppColors extends ThemeExtension<AppColors> {
     heroEnd: Color(0xFF12633A),
     shadow: Color(0x143A3320),
     chart: Color(0xFF1B7F45),
+    ink: Color(0xFF26332B),
+    right: Color(0xFFA7E8BD),
+    wrong: Color(0xFFFFC39B),
   );
 
   static const dark = AppColors(
@@ -61,6 +67,9 @@ class AppColors extends ThemeExtension<AppColors> {
     heroEnd: Color(0xFF164C30),
     shadow: Color(0x00000000),
     chart: Color(0xFF3DAA69),
+    ink: Color(0xFF0A0F0C),
+    right: Color(0xFF2A6B42),
+    wrong: Color(0xFF7A4420),
   );
 
   /// Text on yolk and orange, in both themes: white is unreadable there.
@@ -92,6 +101,13 @@ class AppColors extends ThemeExtension<AppColors> {
   /// Bars in charts: like [primary], but less bright on dark cards.
   final Color chart;
 
+  /// The pen line around buttons and cards, as in a comic.
+  final Color ink;
+
+  /// Answers that were right or wrong.
+  final Color right;
+  final Color wrong;
+
   @override
   AppColors copyWith() => this;
 
@@ -117,6 +133,9 @@ class AppColors extends ThemeExtension<AppColors> {
       heroEnd: mix(heroEnd, other.heroEnd),
       shadow: mix(shadow, other.shadow),
       chart: mix(chart, other.chart),
+      ink: mix(ink, other.ink),
+      right: mix(right, other.right),
+      wrong: mix(wrong, other.wrong),
     );
   }
 }

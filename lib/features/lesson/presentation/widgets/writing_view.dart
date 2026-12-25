@@ -130,7 +130,7 @@ class _WritingViewState extends State<WritingView> {
                         color: colors.surface,
                         borderRadius: BorderRadius.circular(Corner.card),
                         border: Border.all(
-                          color: _isFinished ? colors.primary : colors.line,
+                          color: _isFinished ? colors.primary : colors.ink,
                           width: 2,
                         ),
                       ),

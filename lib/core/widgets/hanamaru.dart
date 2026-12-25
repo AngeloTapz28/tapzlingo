@@ -4,18 +4,30 @@ import 'package:flutter/widgets.dart';
 
 /// The spiral flower Japanese teachers draw on good work.
 class Hanamaru extends StatelessWidget {
-  const Hanamaru({required this.size, required this.color, super.key});
+  const Hanamaru({
+    required this.size,
+    required this.color,
+    this.drawn = 1,
+    super.key,
+  });
+
+  /// How much of it the pen has drawn, from 0 to 1.
+  final double drawn;
 
   final double size;
   final Color color;
 
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(size: Size.square(size), painter: _HanamaruPainter(color));
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size.square(size),
+    painter: _HanamaruPainter(color, drawn),
+  );
 }
 
 class _HanamaruPainter extends CustomPainter {
-  const _HanamaruPainter(this.color);
+  const _HanamaruPainter(this.color, this.drawn);
+
+  final double drawn;
 
   static const _petals = 8;
 
@@ -51,11 +63,20 @@ class _HanamaruPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..strokeWidth = size.width * 0.075
       ..color = color;
-    canvas
-      ..drawPath(petals, pen)
-      ..drawPath(spiral, pen);
+    // From the middle outwards, in one go.
+    _trace(canvas, spiral, drawn * 2.4, pen);
+    _trace(canvas, petals, (drawn - 1 / 2.4) * 2.4 / 1.4, pen);
   }
 
   @override
-  bool shouldRepaint(_HanamaruPainter old) => old.color != color;
+  bool shouldRepaint(_HanamaruPainter old) =>
+      old.color != color || old.drawn != drawn;
+
+  static void _trace(Canvas canvas, Path path, double part, Paint pen) {
+    if (part <= 0) return;
+    if (part >= 1) return canvas.drawPath(path, pen);
+    for (final line in path.computeMetrics()) {
+      canvas.drawPath(line.extractPath(0, line.length * part), pen);
+    }
+  }
 }

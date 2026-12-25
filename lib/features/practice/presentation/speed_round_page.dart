@@ -8,11 +8,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/design/app_colors.dart';
 import '../../../core/design/app_theme.dart';
 import '../../../core/design/tokens.dart';
+import '../../../core/widgets/comic.dart';
 import '../../../core/widgets/status_views.dart';
 import '../../audio/data/audio_providers.dart';
 import '../../audio/domain/speech_player.dart';
 import '../../gamification/data/drift_progress_repository.dart';
 import '../../gamification/domain/lesson_reward.dart';
+import '../../learn/presentation/places/backdrop.dart';
+import '../../learn/presentation/places/place.dart';
 import '../../lesson/application/lesson_player.dart';
 import '../../lesson/presentation/widgets/answer_tile.dart';
 import '../../profile/data/drift_learner_repository.dart';
@@ -207,35 +210,38 @@ class _SpeedRoundPageState extends ConsumerState<SpeedRoundPage>
       );
     }
     return Scaffold(
-      body: SafeArea(
-        child: Focus(
-          focusNode: _focus,
-          onKeyEvent: _onKey,
-          child: switch (_phase) {
-            _Phase.ready when !deck.canPlay => MessageView(
-              title: 'Learn a little more first',
-              message:
-                  'The speed round needs at least four characters or words '
-                  'that you have learned.',
-              actionLabel: 'See lessons',
-              onAction: () => context.go('/learn'),
-            ),
-            _Phase.ready => SpeedReadyView(
-              best: best,
-              onStart: _start,
-              onLeave: _leave,
-            ),
-            _Phase.playing => _playing(context),
-            _Phase.finished => SpeedFinishedView(
-              result: _result,
-              bestBefore: _bestBefore,
-              save: _save,
-              reward: _reward,
-              onAgain: _start,
-              onRetrySave: _saveResult,
-              onLeave: _leave,
-            ),
-          },
+      body: Backdrop(
+        scenery: const (place: Place.fuji, isAutumn: true),
+        child: SafeArea(
+          child: Focus(
+            focusNode: _focus,
+            onKeyEvent: _onKey,
+            child: switch (_phase) {
+              _Phase.ready when !deck.canPlay => MessageView(
+                title: 'Learn a little more first',
+                message:
+                    'The speed round needs at least four characters or words '
+                    'that you have learned.',
+                actionLabel: 'See lessons',
+                onAction: () => context.go('/learn'),
+              ),
+              _Phase.ready => SpeedReadyView(
+                best: best,
+                onStart: _start,
+                onLeave: _leave,
+              ),
+              _Phase.playing => _playing(context),
+              _Phase.finished => SpeedFinishedView(
+                result: _result,
+                bestBefore: _bestBefore,
+                save: _save,
+                reward: _reward,
+                onAgain: _start,
+                onRetrySave: _saveResult,
+                onLeave: _leave,
+              ),
+            },
+          ),
         ),
       ),
     );
@@ -267,10 +273,15 @@ class _SpeedRoundPageState extends ConsumerState<SpeedRoundPage>
                             children: [
                               Text(
                                 item.japanese,
-                                style: AppType.japanese(
-                                  item.isCharacter ? 88 : 52,
-                                  color: context.colors.text,
-                                ),
+                                style:
+                                    AppType.japanese(
+                                      item.isCharacter ? 88 : 52,
+                                      color: context.colors.text,
+                                    ).copyWith(
+                                      shadows: Comic.outline(
+                                        context.colors.surface,
+                                      ),
+                                    ),
                               ),
                               if (item.reading case final reading?)
                                 Text(

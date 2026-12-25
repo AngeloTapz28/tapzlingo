@@ -1,15 +1,14 @@
+import 'package:flutter/scheduler.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design/app_colors.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/layout/breakpoints.dart';
-import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/page_scroll.dart';
-import '../../../core/widgets/progress_bar.dart';
 import '../domain/course.dart';
+import 'places/journey.dart';
 import 'widgets/learn_scaffolding.dart';
-import 'widgets/yolk_path.dart';
 
 class LearnPage extends StatelessWidget {
   const LearnPage({super.key});
@@ -31,6 +30,31 @@ class _LearnView extends StatefulWidget {
 class _LearnViewState extends State<_LearnView> {
   /// Null until the learner picks one: follow their progress until then.
   Stage? _picked;
+
+  final _current = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    _showCurrent();
+  }
+
+  @override
+  void didUpdateWidget(_LearnView old) {
+    super.didUpdateWidget(old);
+    if (old.course.current?.id != widget.course.current?.id) _showCurrent();
+  }
+
+  /// Brings the next lesson into view, unless it already is.
+  void _showCurrent() => SchedulerBinding.instance.addPostFrameCallback((_) {
+    final lesson = _current.currentContext;
+    if (lesson == null || !lesson.mounted) return;
+    final box = lesson.findRenderObject()! as RenderBox;
+    final bottom = box.localToGlobal(Offset(0, box.size.height)).dy;
+    // The bar with the sections takes up the last part of a phone.
+    if (bottom > 0 && bottom < MediaQuery.sizeOf(lesson).height - 100) return;
+    Scrollable.ensureVisible(lesson, alignment: 0.6);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -54,12 +78,22 @@ class _LearnViewState extends State<_LearnView> {
 
     final cards = [
       for (final unit in units)
-        _UnitCard(unit: unit, currentId: course.current?.id),
+        Journey(
+          // A new place comes with its own movement.
+          key: ValueKey(unit.id),
+          unit: unit,
+          currentId: course.current?.id,
+          currentKey: _current,
+          onOpen: (lesson) => context.go('/learn/lesson/${lesson.id}'),
+        ),
     ];
-    final twoColumns = ScreenSize.of(context) == ScreenSize.expanded;
+    final size = ScreenSize.of(context);
+    final twoColumns = size == ScreenSize.expanded;
 
     return PageScroll(
-      maxWidth: twoColumns ? 1080 : 720,
+      maxWidth: twoColumns ? 1080 : 600,
+      // On a phone the places reach the edges and follow one another.
+      footer: size == ScreenSize.compact ? Column(children: cards) : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -76,6 +110,7 @@ class _LearnViewState extends State<_LearnView> {
                     showCheckmark: false,
                     materialTapTargetSize: MaterialTapTargetSize.padded,
                     selected: option == stage,
+                    side: BorderSide(color: context.colors.ink, width: 2),
                     onSelected: (_) => setState(() => _picked = option),
                   ),
               ],
@@ -109,7 +144,7 @@ class _LearnViewState extends State<_LearnView> {
               ),
             ],
           ),
-          const SizedBox(height: Space.md),
+          if (size != ScreenSize.compact) const SizedBox(height: Space.md),
           if (twoColumns)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,7 +154,7 @@ class _LearnViewState extends State<_LearnView> {
                 Expanded(child: _column(cards, 1, 2)),
               ],
             )
-          else
+          else if (size == ScreenSize.medium)
             _column(cards, 0, 1),
         ],
       ),
@@ -130,49 +165,28 @@ class _LearnViewState extends State<_LearnView> {
   static Widget _column(List<Widget> cards, int start, int step) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: Space.lg,
-    children: [for (var i = start; i < cards.length; i += step) cards[i]],
+    children: [
+      for (var i = start; i < cards.length; i += step) _Framed(cards[i]),
+    ],
   );
 }
 
-class _UnitCard extends StatelessWidget {
-  const _UnitCard({required this.unit, required this.currentId});
+/// A place as a picture with a pen line around it.
+class _Framed extends StatelessWidget {
+  const _Framed(this.child);
 
-  final CourseUnit unit;
-  final String? currentId;
+  final Widget child;
 
   @override
-  Widget build(BuildContext context) => AppCard(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            'Unit ${unit.number}: ${unit.title}',
-            style: context.text.titleLarge,
-          ),
-        ),
-        Text(
-          unit.subtitle,
-          style: context.text.bodyMedium?.copyWith(
-            color: context.colors.textMuted,
-          ),
-        ),
-        const SizedBox(height: Space.md),
-        ProgressBar(
-          value: unit.completed / unit.lessons.length,
-          label:
-              '${unit.completed} of ${unit.lessons.length} '
-              'lessons finished in unit ${unit.number}',
-        ),
-        const SizedBox(height: Space.lg),
-        YolkPath(
-          axis: Axis.vertical,
-          lessons: unit.lessons,
-          currentId: currentId,
-          onOpen: (lesson) => context.go('/learn/lesson/${lesson.id}'),
-        ),
-      ],
+  Widget build(BuildContext context) => DecoratedBox(
+    position: DecorationPosition.foreground,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(Corner.hero),
+      border: Border.all(color: context.colors.ink, width: 3),
+    ),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(Corner.hero),
+      child: child,
     ),
   );
 }

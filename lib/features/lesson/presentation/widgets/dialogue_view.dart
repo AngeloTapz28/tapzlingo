@@ -155,7 +155,7 @@ class _Bubble extends StatelessWidget {
             decoration: BoxDecoration(
               color: isLearner ? colors.primarySoft : colors.surface,
               border: Border.all(
-                color: isPlaying ? colors.accent : colors.line,
+                color: isPlaying ? colors.accent : colors.ink,
                 width: 2,
               ),
               borderRadius: BorderRadius.only(

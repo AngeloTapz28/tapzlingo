@@ -44,7 +44,8 @@ class TileView extends ConsumerWidget {
             constraints: const BoxConstraints(minHeight: 84),
             padding: const EdgeInsets.all(Space.md),
             decoration: BoxDecoration(
-              color: colors.muted,
+              color: colors.surface.withValues(alpha: 0.7),
+              border: Border.all(color: colors.ink, width: 2),
               borderRadius: BorderRadius.circular(Corner.card),
             ),
             child: chosen.isEmpty

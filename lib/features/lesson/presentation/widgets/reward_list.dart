@@ -92,7 +92,7 @@ class _RewardRow extends StatelessWidget {
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(Corner.control),
-        border: Border.all(color: context.colors.line),
+        border: Border.all(color: context.colors.ink, width: 2),
       ),
       child: Row(
         spacing: Space.md,
