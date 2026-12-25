@@ -110,7 +110,7 @@ void main() {
     ('desktop_practice', desktop, dark, true, ['Practice']),
     ('phone_profile', Size(390, 1350), dark, true, ['Profile']),
     ('desktop_profile', desktop, light, true, ['Profile']),
-    ('phone_settings', Size(390, 1600), light, true, ['Profile', 'Settings']),
+    ('phone_settings', Size(390, 1850), light, true, ['Profile', 'Settings']),
     ('phone_leaderboard', Size(390, 1100), light, true, ['Leaderboard']),
     ('desktop_leaderboard', desktop, dark, true, ['Leaderboard']),
     ('phone_attendance', Size(390, 1900), light, true, ['Calendar']),

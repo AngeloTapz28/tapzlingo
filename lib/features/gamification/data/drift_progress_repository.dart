@@ -24,7 +24,7 @@ class DriftProgressRepository implements ProgressRepository {
   static const _repeatSource = 'repeat';
   static const _perfectSource = 'perfect';
   static const _practiceSource = 'practice';
-  static const _questSource = 'quest';
+  static const questSource = 'quest';
 
   final AppDatabase _db;
   final Clock _clock;
@@ -73,7 +73,7 @@ class DriftProgressRepository implements ProgressRepository {
         '''
         SELECT
           COALESCE(SUM(amount), 0) AS xp,
-          COALESCE(SUM(amount) FILTER (WHERE source <> '$_questSource'), 0)
+          COALESCE(SUM(amount) FILTER (WHERE source <> '$questSource'), 0)
             AS study_xp,
           COUNT(*) FILTER (WHERE source IN ('$_lessonSource', '$_repeatSource'))
             AS lessons,
@@ -284,7 +284,7 @@ class DriftProgressRepository implements ProgressRepository {
               createdAt: now,
             ),
           );
-      await _addXp(DailyQuest.xpReward, _questSource, now);
+      await _addXp(DailyQuest.xpReward, questSource, now);
     }
     return finished;
   }

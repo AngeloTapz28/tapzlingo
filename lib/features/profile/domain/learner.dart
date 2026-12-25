@@ -23,6 +23,8 @@ enum DailyGoal {
 class LearnerProfile {
   const LearnerProfile({required this.id, required this.name});
 
+  static const maxNameLength = 24;
+
   final String id;
   final String name;
 }

@@ -24,7 +24,7 @@ Rendered screens are saved in `test/screens/images`. They are compared pixel by 
 refresh them on the same operating system they were made on (Windows).
 
 The browser build is for trying the app out. It has no daily backup, and its data stays in that
-browser.
+browser, unless you move it with a file (Settings, Move progress).
 
 ## Building for release
 

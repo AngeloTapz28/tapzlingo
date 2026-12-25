@@ -57,7 +57,7 @@ class _EditProfileDialogState extends ConsumerState<_EditProfileDialog> {
         children: [
           TextField(
             controller: _name,
-            maxLength: 24,
+            maxLength: LearnerProfile.maxNameLength,
             textInputAction: TextInputAction.done,
             decoration: InputDecoration(labelText: 'Name', errorText: _error),
             onSubmitted: (_) => _save(),

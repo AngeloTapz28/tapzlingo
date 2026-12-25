@@ -192,6 +192,9 @@ Every character and word in a finished lesson gets a row in `review_schedules`.
 - Everything a lesson earns is saved in one transaction, in write-ahead mode.
 - The file is checked for damage at every start, and copied once a day. A damaged file fails to
   copy, so it never replaces a good backup.
+- Settings can save all progress to a JSON file and load it on another device. Loading merges: XP
+  entries keep their ids, so none counts twice, and nothing on the device is ever taken away. The
+  whole file is checked first, because one wrong date would be read again at every start.
 - If the data cannot be opened, the app offers the backup or a fresh start. Both set the old file
   aside under a new name: nothing is ever deleted.
 - A file saved by a newer version is refused, with a request to update.

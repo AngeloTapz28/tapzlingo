@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
@@ -11,6 +12,13 @@ class DeviceSpeechPlayer implements SpeechPlayer {
   // Half is the normal speed on every platform but the web.
   static const _normalRate = 0.45;
   static const _slowRate = 0.25;
+
+  /// On Windows, flutter_tts adds a half to the rate, so this is half speed.
+  static const _slowRateOnWindows = 0.0;
+
+  static double get _slow => defaultTargetPlatform == TargetPlatform.windows
+      ? _slowRateOnWindows
+      : _slowRate;
 
   FlutterTts? _engine;
 
@@ -44,7 +52,7 @@ class DeviceSpeechPlayer implements SpeechPlayer {
     try {
       await _silence();
       if (request != _request) return false;
-      await _engine?.setSpeechRate(slowly ? _slowRate : _normalRate);
+      await _engine?.setSpeechRate(slowly ? _slow : _normalRate);
       if (request != _request) return false;
       _isSpeaking = true;
       await _engine?.speak(japanese);
