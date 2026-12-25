@@ -43,12 +43,12 @@ void main() {
       final course = await curriculum().watchCourse().first;
       expect(
         course.lessons.map((lesson) => lesson.number),
-        List.generate(104, (i) => i + 1),
+        List.generate(119, (i) => i + 1),
       );
       expect(course.current?.id, 'hira-a');
       expect(course.unitsIn(Stage.hiragana), hasLength(6));
       expect(course.unitsIn(Stage.katakana), hasLength(6));
-      expect(course.unitsIn(Stage.words), hasLength(10));
+      expect(course.unitsIn(Stage.words), hasLength(14));
       final dog = course.lessonById('words-animals-1')!.words.first;
       expect((dog.japanese, dog.reading, dog.english), ('犬', 'いぬ', 'Dog'));
       expect(dog.example?.romaji, 'Inu ga nihiki imasu.');
@@ -95,7 +95,7 @@ void main() {
 
     test('conversations load with speakers and word meanings', () async {
       final course = await curriculum().watchCourse().first;
-      expect(course.unitsIn(Stage.conversations), hasLength(3));
+      expect(course.unitsIn(Stage.conversations), hasLength(4));
       final talk = course.lessonById('talk-directions')!.dialogue!;
       expect(talk.partner, 'Passerby');
       expect(talk.lines.map((line) => line.isLearner).take(3), [
@@ -111,7 +111,7 @@ void main() {
 
     test('importing twice changes nothing', () async {
       await curriculum().syncBundledContent();
-      expect((await db.select(db.lessons).get()).length, 104);
+      expect((await db.select(db.lessons).get()).length, 119);
     });
 
     test('a newer curriculum replaces content but keeps progress', () async {
@@ -168,7 +168,7 @@ void main() {
         throwsA(anything),
       );
       final course = await curriculum().watchCourse().first;
-      expect(course.lessons, hasLength(104));
+      expect(course.lessons, hasLength(119));
     });
 
     test('completing a lesson updates XP, streak, activity and path', () async {

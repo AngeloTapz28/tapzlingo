@@ -9,6 +9,7 @@ import '../../../core/design/app_colors.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/widgets/progress_bar.dart';
 import '../../../core/widgets/status_views.dart';
+import '../../../core/widgets/teacher.dart';
 import '../../audio/data/audio_providers.dart';
 import '../../audio/domain/speech_player.dart';
 import '../../learn/presentation/widgets/point_card.dart';
@@ -23,6 +24,7 @@ import 'widgets/flashcard_view.dart';
 import 'widgets/introduction_view.dart';
 import 'widgets/lesson_footer.dart';
 import 'widgets/match_view.dart';
+import 'widgets/teacher_reaction.dart';
 import 'widgets/tile_view.dart';
 import 'widgets/type_view.dart';
 import 'widgets/writing_view.dart';
@@ -155,6 +157,13 @@ class _PlayingState extends ConsumerState<_Playing> {
     _speech = ref.read(speechPlayerProvider);
     _guard = ref.read(leaveGuardProvider).._ask = _confirmLeaving;
     HardwareKeyboard.instance.addHandler(_onStrayKey);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Ready before the first answer.
+    precacheImage(Teacher.picture, context);
   }
 
   @override
@@ -300,59 +309,90 @@ class _PlayingState extends ConsumerState<_Playing> {
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: false,
-    onPopInvokedWithResult: (didPop, _) {
-      if (!didPop) _leave();
-    },
-    child: Listener(
-      onPointerDown: (event) => _pressedAt = event.timeStamp,
-      child: Column(
-        children: [
-          SafeArea(
-            bottom: false,
-            child: _Header(session: _session, onClose: _leave),
-          ),
-          Expanded(
-            child: Focus(
-              focusNode: _focus,
-              autofocus: true,
-              onKeyEvent: _onKey,
-              child: Column(
-                children: [
-                  Expanded(child: _content(context)),
-                  if (_session.current is Flashcard && _isFlipped)
-                    FlashcardButtons(
-                      onRate: (knew) {
-                        if (!_isSecondClick()) _rate(knew);
-                      },
-                    )
-                  else
-                    LessonFooter(
-                      label: switch (_session.current) {
-                        _ when _isGraded => 'Continue',
-                        Introduction() ||
-                        Explanation() ||
-                        Conversation() => 'Got it',
-                        Flashcard() => 'Show answer',
-                        MatchExercise() || WritingExercise() => null,
-                        _ => 'Check',
-                      },
-                      onPressed: _primary,
-                      grade: _session.grade,
-                      spoken: switch (_session.current) {
-                        final Exercise<Object?> exercise => exercise.spoken,
-                        _ => null,
-                      },
+  Widget build(BuildContext context) {
+    final place = TeacherPlace.of(context);
+    final grade = _session.grade;
+    final reaction = grade == null || !_isGraded
+        ? null
+        : TeacherReaction(
+            isCorrect: grade.isCorrect,
+            turn: _session.moves,
+            earnedFlower: _session.earnedFlower,
+          );
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _leave();
+      },
+      child: Listener(
+        onPointerDown: (event) => _pressedAt = event.timeStamp,
+        child: Column(
+          children: [
+            SafeArea(
+              bottom: false,
+              child: _Header(session: _session, onClose: _leave),
+            ),
+            Expanded(
+              child: Focus(
+                focusNode: _focus,
+                autofocus: true,
+                onKeyEvent: _onKey,
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Stack(
+                        children: [
+                          Positioned.fill(child: _content(context)),
+                          if (place == TeacherPlace.beside && reaction != null)
+                            Positioned(
+                              // Just right of the question, which is 608 wide.
+                              left:
+                                  MediaQuery.sizeOf(context).width / 2 +
+                                  304 +
+                                  Space.xl,
+                              bottom: 0,
+                              child: reaction,
+                            ),
+                        ],
+                      ),
                     ),
-                ],
+                    if (place == TeacherPlace.above) ?reaction,
+                    if (_session.current is Flashcard && _isFlipped)
+                      FlashcardButtons(
+                        onRate: (knew) {
+                          if (!_isSecondClick()) _rate(knew);
+                        },
+                      )
+                    else
+                      LessonFooter(
+                        label: switch (_session.current) {
+                          _ when _isGraded => 'Continue',
+                          Introduction() ||
+                          Explanation() ||
+                          Conversation() => 'Got it',
+                          Flashcard() => 'Show answer',
+                          MatchExercise() || WritingExercise() => null,
+                          _ => 'Check',
+                        },
+                        onPressed: _primary,
+                        grade: _session.grade,
+                        flowerFor: _session.earnedFlower
+                            ? _session.streak
+                            : null,
+                        spoken: switch (_session.current) {
+                          final Exercise<Object?> exercise => exercise.spoken,
+                          _ => null,
+                        },
+                      ),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 
   Widget _content(BuildContext context) => SingleChildScrollView(
     key: ValueKey(_session.moves),

@@ -8,13 +8,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapzlingo/app/bootstrap.dart';
+import 'package:tapzlingo/core/widgets/teacher.dart';
 import 'package:tapzlingo/features/lesson/domain/exercise.dart';
+import 'package:tapzlingo/features/lesson/domain/lesson_session.dart';
 import 'package:tapzlingo/features/practice/domain/practice_book.dart';
 import 'package:tapzlingo/features/profile/data/drift_learner_repository.dart';
 import 'package:tapzlingo/features/profile/domain/learner.dart';
 
 import '../support/harness.dart';
 import '../support/lesson_robot.dart';
+
+/// Pictures load outside the test clock, so a lesson's is fetched first.
+Future<void> loadTeacher(WidgetTester tester) => tester.runAsync(
+  () =>
+      precacheImage(Teacher.picture, tester.element(find.byType(MaterialApp))),
+);
 
 /// Renders real screens with the real fonts and pictures. Refresh with:
 ///   flutter test --tags screens --update-goldens
@@ -68,6 +76,7 @@ void main() {
     ('phone_grammar', phone, light, true, ['Learn', 'Grammar']),
     ('desktop_grammar', desktop, dark, true, ['Learn', 'Grammar']),
     ('phone_learn', phone, light, true, ['Learn']),
+    ('phone_narrow', Size(320, 640), light, true, ['Learn']),
     (
       'phone_chart_chosen',
       phone,
@@ -207,6 +216,7 @@ void main() {
           size: wide ? desktop : phone,
           speech: FakeSpeech(available: true),
         );
+        await loadTeacher(tester);
         final robot = LessonRobot(tester);
         await robot.open(lesson);
         await robot.playUntil(kind);
@@ -236,6 +246,7 @@ void main() {
         size: phone,
         speech: FakeSpeech(available: true),
       );
+      await loadTeacher(tester);
       final robot = LessonRobot(tester);
       await robot.open(lesson);
       if (kind != null) await robot.playUntil(kind);
@@ -268,6 +279,7 @@ void main() {
         size: phone,
         speech: FakeSpeech(available: true),
       );
+      await loadTeacher(tester);
       final robot = LessonRobot(tester);
       await robot.openPractice(PracticeMode.flashcards);
       if (flipped) await robot.press('Show answer');
@@ -294,6 +306,7 @@ void main() {
       debugDisableShadows = false;
       final db = memoryDatabase();
       await pumpApp(tester, db, size: phone);
+      await loadTeacher(tester);
       final robot = LessonRobot(tester);
       await robot.open(switch (name) {
         _ when name.contains('grammar') => 'grammar-masen',
@@ -316,10 +329,36 @@ void main() {
     });
   }
 
+  for (final (name, size) in const [
+    ('play_teacher_beside', Size(1366, 640)),
+    ('play_teacher_above', phone),
+    ('play_teacher_face', Size(320, 640)),
+  ]) {
+    testWidgets(name, (tester) async {
+      debugDisableShadows = false;
+      await pumpApp(tester, memoryDatabase(), size: size);
+      await loadTeacher(tester);
+      final robot = LessonRobot(tester);
+      await robot.open('hira-ka');
+      while (robot.session.streak < LessonSession.flowerEvery - 1 ||
+          robot.session.current is! Exercise) {
+        await robot.step();
+      }
+      await robot.answer();
+      await settle(tester);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('images/$name.png'),
+      );
+      debugDisableShadows = true;
+    });
+  }
+
   testWidgets('play_finished', (tester) async {
     debugDisableShadows = false;
     final db = memoryDatabase();
     await pumpApp(tester, db, size: phone);
+    await loadTeacher(tester);
     final robot = LessonRobot(tester);
     await robot.open('hira-a');
     await robot.playToEnd();

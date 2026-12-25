@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "course": {"id":"ja-beginner","title":"Japanese for beginners"},
   "units": [
     {"id":"hira-1","stage":"hiragana","title":"First day of class","subtitle":"Vowels and the first three rows of hiragana", "lessons": [
@@ -116,6 +116,25 @@
       {"id":"words-objects-1","title":"In your bag","subtitle":"Things you carry","xp":10,"words":["hon","pen","kaban","tokei","sumaho"]},
       {"id":"words-objects-2","title":"Around the room","subtitle":"Furniture and essentials","xp":10,"words":["tsukue","isu","kagi","kasa","okane"]}
     ]},
+    {"id":"words-time","stage":"words","icon":"time","title":"Telling the time","subtitle":"Hours, minutes and parts of the day", "lessons": [
+      {"id":"words-time-1","title":"Now and o'clock","subtitle":"Four, seven and nine have special readings","xp":10,"words":["ima","nanji","ichiji","yoji","shichiji","kuji"]},
+      {"id":"words-time-2","title":"Parts of the day","subtitle":"Morning, noon and night","xp":10,"words":["asa","hiru","yoru","gozen","gogo","han"]},
+      {"id":"words-time-3","title":"Minutes and hours","subtitle":"Say how long something takes","xp":10,"words":["gofun","juugofun","nijuppun","sanjuppun","ichijikan"]}
+    ]},
+    {"id":"words-weather","stage":"words","icon":"weather","title":"Weather","subtitle":"Sun, rain, heat and the seasons", "lessons": [
+      {"id":"words-weather-1","title":"Sun and rain","subtitle":"What the sky is doing","xp":10,"words":["tenki","hare","ame","yuki","kumori","kaze"]},
+      {"id":"words-weather-2","title":"Hot and cold","subtitle":"How the air feels","xp":10,"words":["atsui","samui","atatakai","suzushii"]},
+      {"id":"words-weather-3","title":"The four seasons","subtitle":"Spring, summer, autumn and winter","xp":10,"words":["kisetsu","haru","natsu","aki","fuyu"]}
+    ]},
+    {"id":"words-body","stage":"words","icon":"health","title":"Body and health","subtitle":"Name what hurts, and get help", "lessons": [
+      {"id":"words-body-1","title":"Head to toe","subtitle":"The words a doctor asks about","xp":10,"words":["atama","me","mimi","kuchi","te","ashi"]},
+      {"id":"words-body-2","title":"Feeling sick","subtitle":"Pain, fever and medicine","xp":10,"words":["itai","onaka","netsu","byouki","kusuri","isha"]}
+    ]},
+    {"id":"words-routine","stage":"words","icon":"routine","title":"Daily routine","subtitle":"From getting up to going to bed", "lessons": [
+      {"id":"words-routine-1","title":"Starting the day","subtitle":"Verbs for the morning","xp":10,"words":["okimasu","araimasu","tabemasu","dekakemasu","arukimasu"]},
+      {"id":"words-routine-2","title":"Work, study and rest","subtitle":"The rest of the day","xp":10,"words":["hatarakimasu","benkyoushimasu","kaerimasu","yasumimasu","nemasu"]},
+      {"id":"words-routine-3","title":"Things to do at home","subtitle":"Cooking, cleaning and a hot bath","xp":10,"words":["ryouri","souji","sentaku","kaimono","ofuro"]}
+    ]},
     {"id":"grammar-1","stage":"grammar","title":"Building sentences","subtitle":"Say what things are, ask, and act", "lessons": [
       {"id":"grammar-desu","title":"A is B","subtitle":"Your first full sentence","xp":10,"grammar":true},
       {"id":"grammar-ka","title":"Asking questions","subtitle":"One small word at the end","xp":10,"grammar":true},
@@ -169,6 +188,12 @@
       {"id":"talk-price","title":"Asking the price","subtitle":"Too expensive, or just right","xp":10,"dialogue":true},
       {"id":"talk-clothes","title":"Shopping for clothes","subtitle":"Color, size and trying it on","xp":10,"dialogue":true},
       {"id":"talk-plans","title":"Making plans","subtitle":"Meet a friend on Saturday","xp":10,"dialogue":true}
+    ]},
+    {"id":"talk-u4","stage":"conversations","icon":"routine","title":"Everyday life","subtitle":"Time, weather, health and your day", "lessons": [
+      {"id":"talk-time","title":"What time is it?","subtitle":"Catch the movie on time","xp":10,"dialogue":true},
+      {"id":"talk-weather","title":"Talking about the weather","subtitle":"Pick a sunny day for a picnic","xp":10,"dialogue":true},
+      {"id":"talk-doctor","title":"At the doctor","subtitle":"Say what hurts, and since when","xp":10,"dialogue":true},
+      {"id":"talk-routine","title":"Your day","subtitle":"What you do from morning to night","xp":10,"dialogue":true}
     ]}
   ]
 }

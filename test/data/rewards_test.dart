@@ -107,9 +107,9 @@ void main() {
     final repository = DriftAchievementRepository(db, () => testNow);
     final stats = await repository.watchStats().first;
     expect((stats.hiragana, stats.katakana), (46, 46));
-    expect((stats.voiced, stats.words), (116, 128));
+    expect((stats.voiced, stats.words), (116, 187));
     expect((stats.grammarLessons, stats.kanji), (12, 60));
-    expect(stats.conversations, 10);
+    expect(stats.conversations, 14);
     expect(await repository.unlockEarned(), isEmpty);
     expect(await repository.watchUnlocked().first, hasLength(earned.length));
   });

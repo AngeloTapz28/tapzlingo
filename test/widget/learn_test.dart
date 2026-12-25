@@ -26,7 +26,7 @@ void main() {
     expect(find.text('Unit 1: First day of class'), findsNothing);
     await open(tester, ['Words']);
     expect(find.text('Unit 13: Greetings'), findsOneWidget);
-    expect(find.text('0 of 25 lessons finished'), findsOneWidget);
+    expect(find.text('0 of 36 lessons finished'), findsOneWidget);
   });
 
   testWidgets('a word lesson lists its words', (tester) async {
@@ -147,7 +147,7 @@ void main() {
   testWidgets('word list searches every field and clears', (tester) async {
     await pumpApp(tester, db);
     await open(tester, ['Learn', 'Words', 'Word list']);
-    expect(find.text('128 words'), findsOneWidget);
+    expect(find.text('187 words'), findsOneWidget);
     for (final query in ['猫', 'ねこ', 'NEKO', ' cat ']) {
       await tester.enterText(find.byType(TextField), query);
       await settle(tester);
@@ -158,7 +158,7 @@ void main() {
     expect(find.textContaining('No words match "zzz"'), findsOneWidget);
     await tester.tap(find.byTooltip('Clear search'));
     await settle(tester);
-    expect(find.text('128 words'), findsOneWidget);
+    expect(find.text('187 words'), findsOneWidget);
   });
 
   testWidgets('learned words reach the home screen and quests', (tester) async {
