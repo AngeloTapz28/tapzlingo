@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,10 +18,12 @@ import '../../learn/domain/course.dart';
 import '../../writing/data/stroke_repository.dart';
 import '../data/drift_review_repository.dart';
 import '../domain/practice_book.dart';
+import '../domain/speed_round.dart';
 import 'widgets/finished_lessons_card.dart';
 import 'widgets/memory_card.dart';
 import 'widgets/practice_tile.dart';
 import 'widgets/review_card.dart';
+import 'widgets/speed_card.dart';
 
 class PracticePage extends ConsumerWidget {
   const PracticePage({super.key});
@@ -128,6 +132,7 @@ class _PracticeView extends StatelessWidget {
             child: Text('Practice', style: context.text.headlineMedium),
           ),
           ReviewCard(book: book, today: today),
+          SpeedCard(canPlay: SpeedDeck(book, Random()).canPlay),
           for (var row = 0; row < tiles.length; row += columns)
             IntrinsicHeight(
               child: Row(

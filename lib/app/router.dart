@@ -21,6 +21,7 @@ import '../features/lesson/application/lesson_player.dart';
 import '../features/lesson/presentation/lesson_player_page.dart';
 import '../features/practice/domain/practice_book.dart';
 import '../features/practice/presentation/practice_page.dart';
+import '../features/practice/presentation/speed_round_page.dart';
 import '../features/profile/presentation/profile_page.dart';
 import '../features/profile/presentation/settings_page.dart';
 
@@ -73,6 +74,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ),
       ),
+      _subPage('/speed', const SpeedRoundPage()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AdaptiveShell(shell: shell),
         branches: [
