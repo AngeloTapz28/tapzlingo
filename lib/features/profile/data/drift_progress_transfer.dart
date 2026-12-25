@@ -13,6 +13,7 @@ import '../../gamification/data/drift_progress_repository.dart';
 import '../../practice/data/drift_review_repository.dart';
 import '../../practice/data/speed_record_repository.dart';
 import '../../practice/domain/review_state.dart';
+import '../../stories/data/story_repository.dart';
 import '../domain/learner.dart';
 import '../domain/progress_file.dart';
 import 'drift_learner_repository.dart';
@@ -122,6 +123,7 @@ class DriftProgressTransfer implements ProgressTransfer {
 
   static bool _moves(SettingRow row) =>
       row.key == SpeedRecordRepository.key ||
+      row.key.startsWith(StoryRepository.prefix) ||
       DriftLearnerRepository.movedSettings.contains(row.key);
 
   static void _check(bool isRight) {

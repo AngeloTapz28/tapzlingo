@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design/tokens.dart';
 import '../../../core/layout/breakpoints.dart';
+import '../../../core/utils/clock.dart';
 import '../../../core/widgets/page_scroll.dart';
 import '../../../core/widgets/status_views.dart';
 import '../../practice/data/drift_review_repository.dart';
@@ -44,7 +45,11 @@ class _HomeView extends ConsumerWidget {
     final due = ref.watch(practiceBookProvider).value?.dueCount(d.today) ?? 0;
     final review = [if (due > 0) DueCard(count: due)];
     final header = HomeHeader(dashboard: d);
-    final hero = ContinueCard(course: d.course);
+    final hero = ContinueCard(
+      course: d.course,
+      hour: ref.watch(clockProvider)().hour,
+      isGoalReached: d.goalReached,
+    );
     final journey = JourneyCard(course: d.course);
     final goal = GoalCard(dashboard: d);
     final streak = StreakCard(dashboard: d);

@@ -47,25 +47,47 @@ class TeacherReaction extends StatelessWidget {
   final bool earnedFlower;
 
   static const _praise = [
-    ('せいかい！', 'Correct!'),
-    ('すごい！', 'Amazing!'),
-    ('いいね！', 'Nice!'),
-    ('やった！', 'You did it!'),
+    _Act('せいかい！', 'Correct!', 'ピンポン！', Mood.happy),
+    _Act('すごい！', 'Amazing!', 'キラキラ！', Mood.thrilled, prop: Prop.fan),
+    _Act('いいね！', 'Nice!', 'グッ！', Mood.wink, prop: Prop.thumb, move: _Move.tilt),
+    _Act('やった！', 'You did it!', 'ワーイ！', Mood.laughing, move: _Move.sway),
+    _Act('そのとおり！', 'Exactly!', 'ピカッ！', Mood.happy, prop: Prop.bulb),
   ];
   static const _comfort = [
-    ('だいじょうぶ！', 'It\'s okay!'),
-    ('がんばって！', 'Keep going!'),
-    ('つぎはできる！', 'Next time!'),
+    _Act(
+      'だいじょうぶ！',
+      'It\'s okay!',
+      'ガーン！',
+      Mood.worried,
+      prop: Prop.sweat,
+      move: _Move.tilt,
+    ),
+    _Act('がんばって！', 'Keep going!', 'ファイト！', Mood.wink, prop: Prop.thumb),
+    _Act('つぎはできる！', 'Next time!', 'あれっ？', Mood.surprised),
+    _Act(
+      'おしい！',
+      'So close!',
+      'ウーン…',
+      Mood.thinking,
+      prop: Prop.question,
+      move: _Move.tilt,
+    ),
   ];
+  static const _flower = _Act(
+    'はなまる！',
+    'Full marks!',
+    '',
+    Mood.thrilled,
+    prop: Prop.fan,
+    move: _Move.sway,
+  );
   static const _width = 92.0;
   static const _height = 92.0;
 
   @override
   Widget build(BuildContext context) {
-    final words = isCorrect ? _praise : _comfort;
-    final (japanese, english) = earnedFlower
-        ? ('はなまる！', 'Full marks!')
-        : words[turn % words.length];
+    final acts = isCorrect ? _praise : _comfort;
+    final act = earnedFlower ? _flower : acts[turn % acts.length];
     final beside = TeacherPlace.of(context) == TeacherPlace.beside;
     return ExcludeSemantics(
       child: TweenAnimationBuilder<double>(
@@ -84,14 +106,14 @@ class TeacherReaction extends StatelessWidget {
             child: Transform.rotate(
               angle: -0.07,
               child: _Sound(
-                isCorrect ? 'ピンポン！' : 'ガーン！',
+                act.sound,
                 color: isCorrect ? context.colors.yolk : context.colors.wrong,
               ),
             ),
           );
           final bubble = Opacity(
             opacity: value,
-            child: _Bubble(japanese: japanese, english: english),
+            child: _Bubble(japanese: act.japanese, english: act.english),
           );
           // Cut off by the answer bar below.
           final teacher = ClipRect(
@@ -101,12 +123,10 @@ class TeacherReaction extends StatelessWidget {
               child: OverflowBox(
                 alignment: Alignment.topCenter,
                 maxHeight: _width * Teacher.ratio,
-                child: _move(
+                child: act.move.at(
                   value,
-                  Teacher(
-                    width: _width,
-                    mood: isCorrect ? Mood.happy : Mood.worried,
-                  ),
+                  _height,
+                  Teacher(width: _width, mood: act.mood, prop: act.prop),
                 ),
               ),
             ),
@@ -144,21 +164,49 @@ class TeacherReaction extends StatelessWidget {
       ),
     );
   }
+}
 
-  /// A hop for a right answer, and a tilt of the head for a wrong one.
-  Widget _move(double value, Widget child) => isCorrect
-      ? Transform.translate(
-          offset: Offset(
-            0,
-            _height * (1 - Curves.easeOutBack.transform(value)) + 6,
-          ),
-          child: child,
-        )
-      : Transform.rotate(
-          alignment: Alignment.bottomCenter,
-          angle: -math.pi / 28 * Curves.easeOut.transform(value),
-          child: child,
-        );
+enum _Move {
+  hop,
+  tilt,
+  sway;
+
+  Widget at(double value, double height, Widget child) => switch (this) {
+    hop => Transform.translate(
+      offset: Offset(0, height * (1 - Curves.easeOutBack.transform(value)) + 6),
+      child: child,
+    ),
+    tilt => Transform.rotate(
+      alignment: Alignment.bottomCenter,
+      angle: -math.pi / 28 * Curves.easeOut.transform(value),
+      child: child,
+    ),
+    // From side to side, ending where it began.
+    sway => Transform.rotate(
+      alignment: Alignment.bottomCenter,
+      angle: 0.12 * (1 - value) * math.sin(value * 5 * math.pi),
+      child: child,
+    ),
+  };
+}
+
+/// One thing the teacher can do: what is said, the sound, and how it looks.
+class _Act {
+  const _Act(
+    this.japanese,
+    this.english,
+    this.sound,
+    this.mood, {
+    this.prop,
+    this.move = _Move.hop,
+  });
+
+  final String japanese;
+  final String english;
+  final String sound;
+  final Mood mood;
+  final Prop? prop;
+  final _Move move;
 }
 
 /// Just the egg, as small as an icon.

@@ -220,7 +220,16 @@ class SpeedFinishedView extends StatelessWidget {
         Center(
           child: Teacher(
             width: 130,
-            mood: right > 0 ? Mood.happy : Mood.worried,
+            mood: right == 0
+                ? Mood.worried
+                : _isRecord
+                ? Mood.thrilled
+                : Mood.happy,
+            prop: right == 0
+                ? Prop.sweat
+                : _isRecord
+                ? Prop.fan
+                : null,
           ),
         ),
         const SizedBox(height: Space.lg),

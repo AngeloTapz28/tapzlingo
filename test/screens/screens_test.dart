@@ -9,11 +9,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapzlingo/app/bootstrap.dart';
 import 'package:tapzlingo/core/widgets/teacher.dart';
+import 'package:tapzlingo/features/learn/data/drift_curriculum_repository.dart';
 import 'package:tapzlingo/features/lesson/domain/exercise.dart';
 import 'package:tapzlingo/features/lesson/domain/lesson_session.dart';
 import 'package:tapzlingo/features/practice/domain/practice_book.dart';
 import 'package:tapzlingo/features/profile/data/drift_learner_repository.dart';
 import 'package:tapzlingo/features/profile/domain/learner.dart';
+import 'package:tapzlingo/features/stories/data/story_repository.dart';
 
 import '../support/harness.dart';
 import '../support/lesson_robot.dart';
@@ -139,6 +141,79 @@ void main() {
         }
       });
       await settle(tester);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('images/$name.png'),
+      );
+      debugDisableShadows = true;
+    });
+  }
+
+  // Two finished units, and each story from its first picture to its last.
+  for (final (name, size, theme, path) in const [
+    ('phone_travel_book', Size(390, 1500), light, '/learn/travel-book'),
+    ('desktop_travel_book', desktop, dark, '/learn/travel-book'),
+    ('phone_learn_stamp', phone, light, '/learn'),
+    ('phone_stories', Size(390, 2100), light, '/learn/stories'),
+    ('desktop_stories', desktop, dark, '/learn/stories'),
+    ('story_snow', Size(390, 2700), light, '/story/snow'),
+    ('story_festival', Size(390, 2700), dark, '/story/festival'),
+    ('story_eggs', Size(390, 2700), light, '/story/eggs'),
+    ('story_cat', Size(390, 2700), light, '/story/cat'),
+    ('story_train', Size(390, 2700), light, '/story/train'),
+    ('story_umbrella', Size(390, 2700), dark, '/story/umbrella'),
+    ('story_question', phone, light, '/story/snow'),
+    ('story_end', phone, light, '/story/snow'),
+    ('play_new_stamp', phone, light, '/play'),
+  ]) {
+    testWidgets(name, (tester) async {
+      debugDisableShadows = false;
+      final db = memoryDatabase();
+      late List<String> last;
+      await tester.runAsync(() async {
+        await seed(db);
+        final course = await DriftCurriculumRepository(
+          db,
+          rootBundle,
+          () => testNow,
+        ).watchCourse().first;
+        last = [for (final l in course.units[1].lessons) l.id];
+        for (final lesson in course.units.take(2).expand((u) => u.lessons)) {
+          if (name == 'play_new_stamp' && lesson.id == last.last) break;
+          await progressAt(
+            db,
+            testNow,
+          ).recordLessonCompletion(lessonId: lesson.id, xp: 10, accuracy: 0.9);
+        }
+        await StoryRepository(db, () => testNow).markRead('snow');
+        await DriftLearnerRepository(db, () => testNow).setTheme(theme);
+      });
+      await pumpApp(tester, db, size: size);
+      await loadTeacher(tester);
+      final robot = LessonRobot(tester);
+      if (name == 'play_new_stamp') {
+        await robot.open(last.last);
+        await robot.playToEnd();
+      } else {
+        robot.router.go(path);
+        await settle(tester);
+      }
+      if (name.startsWith('story_')) {
+        for (var i = 0; i < 7; i++) {
+          await robot.press('Next');
+        }
+      }
+      if (name == 'story_question' || name == 'story_end') {
+        await robot.press('Two questions');
+        await tester.tap(find.text('Snow'));
+        await settle(tester);
+      }
+      if (name == 'story_end') {
+        await robot.press('Continue');
+        await tester.tap(find.text('Tea'));
+        await tester.pump();
+        await robot.press('Continue');
+      }
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('images/$name.png'),

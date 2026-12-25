@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/utils/clock.dart';
+import '../../../core/utils/local_date.dart';
 import '../domain/course.dart';
 import '../domain/curriculum_repository.dart';
 
@@ -545,13 +546,17 @@ class DriftCurriculumRepository implements CurriculumRepository {
       final lessonRow = row.readTable(_db.lessons);
       units[unit.id] = unit;
       final lesson = lessons.putIfAbsent(lessonRow.id, () {
+        final progress = row.readTableOrNull(_db.lessonProgress);
         final created = Lesson(
           id: lessonRow.id,
           number: lessons.length + 1,
           title: lessonRow.title,
           subtitle: lessonRow.subtitle,
           xpReward: lessonRow.xpReward,
-          isComplete: row.readTableOrNull(_db.lessonProgress) != null,
+          isComplete: progress != null,
+          finishedOn: progress == null
+              ? null
+              : LocalDate.parse(progress.firstCompletedOn),
           icon: unit.icon,
           kana: [],
           words: [],

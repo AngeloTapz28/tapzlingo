@@ -10,6 +10,7 @@ class LessonReward {
     required this.quests,
     required this.achievements,
     required this.totalXpBefore,
+    this.isRepeat = false,
   });
 
   /// Extra XP for a lesson without a single mistake.
@@ -25,6 +26,9 @@ class LessonReward {
   final List<QuestKind> quests;
   final List<Achievement> achievements;
   final int totalXpBefore;
+
+  /// Whether the lesson had been finished before.
+  final bool isRepeat;
 
   int get questXp => quests.length * DailyQuest.xpReward;
   int get xp => lessonXp + perfectBonus + questXp;
