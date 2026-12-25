@@ -21,6 +21,10 @@ class DriftLearnerRepository implements LearnerRepository {
   static const _reminders = 'reminders';
   static const _reminderMinute = 'reminder_minute';
 
+  /// What goes along to another device. The rest suits one device only, such
+  /// as the theme, the sound and whether notifications are allowed.
+  static const movedSettings = {_goal, _hearts, _protection, _avatar, _romaji};
+
   final AppDatabase _db;
   final Clock _clock;
 

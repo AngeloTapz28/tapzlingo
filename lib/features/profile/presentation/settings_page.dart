@@ -12,6 +12,7 @@ import '../../reminders/data/reminder_providers.dart';
 import '../data/drift_learner_repository.dart';
 import '../domain/learner.dart';
 import 'goal_dialog.dart';
+import 'widgets/move_progress_card.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -91,6 +92,7 @@ class SettingsPage extends ConsumerWidget {
             ],
           ),
         ),
+        const MoveProgressCard(),
         AppCard(
           title: 'About',
           child: Align(
