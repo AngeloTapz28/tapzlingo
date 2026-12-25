@@ -61,6 +61,29 @@ void main() {
     expect(find.text('Start lesson'), findsOneWidget);
   });
 
+  testWidgets('words can be heard slowly, single sounds need not', (
+    tester,
+  ) async {
+    final speech = FakeSpeech(available: true);
+    await pumpApp(tester, db, speech: speech);
+    await open(tester, ['Learn', 'Character chart']);
+    for (final label in ['あ, a', 'きゃ, kya']) {
+      final cell = find.bySemanticsLabel(label);
+      await tester.ensureVisible(cell);
+      await tester.tap(cell);
+      await settle(tester);
+      expect(find.byTooltip(RegExp('Listen')), findsOneWidget);
+      expect(find.byTooltip(RegExp('slowly')), findsNothing);
+    }
+    final mark = find.bySemanticsLabel('っ, A silent beat');
+    await tester.ensureVisible(mark);
+    await tester.tap(mark);
+    await settle(tester);
+    expect(speech.slow, isEmpty);
+    await tester.tap(find.byTooltip('Listen slowly'));
+    expect(speech.slow, ['きって']);
+  });
+
   testWidgets('without a voice the chart still leads to lessons', (
     tester,
   ) async {

@@ -95,6 +95,7 @@ class SentenceText extends ConsumerWidget {
         SpeakButton(
           japanese: sentence.japanese,
           label: 'Listen to the sentence',
+          direction: Axis.vertical,
         ),
       ],
     );

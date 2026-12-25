@@ -283,6 +283,22 @@ void main() {
       expect(find.text('Play the conversation'), findsOneWidget);
     });
 
+    testWidgets('plays slowly, and each line can be heard slowly', (
+      tester,
+    ) async {
+      final speech = FakeSpeech(available: true);
+      await pumpApp(tester, db, speech: speech);
+      final robot = LessonRobot(tester);
+      await robot.open('talk-plans');
+      await tester.tap(find.text('Play slowly'));
+      await settle(tester);
+      expect(speech.slow, hasLength(8));
+      expect(speech.slow, speech.spoken);
+      await tester.tap(find.byTooltip('Listen to the sentence slowly').first);
+      expect(speech.slow, hasLength(9));
+      expect(speech.slow.last, '土曜日は暇ですか。');
+    });
+
     testWidgets('stops when asked, and when left', (tester) async {
       final speech = FakeSpeech(available: true)..saying = Completer<void>();
       await pumpApp(tester, db, speech: speech);

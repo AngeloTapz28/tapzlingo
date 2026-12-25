@@ -9,7 +9,7 @@ own branding (the egg teacher, a Japanese school theme). Read `ARCHITECTURE.md` 
 - All seven phases and all six stages are built: hiragana, katakana, words, grammar, kanji,
   conversations. 104 lessons, content version 8, database version 8.
 - Repository: public, `AngeloTapz28/tapzlingo` on GitHub, branch `main`.
-- 366 tests pass, and 5 more in a browser. The Windows app was built and tested on a real PC. The browser copy works too.
+- 368 tests pass, and 5 more in a browser. The Windows app was built and tested on a real PC. The browser copy works too.
 
 Not done or not checked:
 
