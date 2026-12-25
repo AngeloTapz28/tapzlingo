@@ -119,7 +119,7 @@ void main() {
     await reviews().record({for (final id in (await states()).keys) id: false});
     final full = await course();
     final book = PracticeBook.from(full, (await states()).values.toList());
-    expect(book.entries, hasLength(208 + 128 + 72 + 60 + 80 + 18));
+    expect(book.entries, hasLength(208 + 187 + 72 + 60 + 112 + 18));
     final day = today.addDays(1);
     for (final mode in PracticeMode.values) {
       for (final canListen in [true, false]) {

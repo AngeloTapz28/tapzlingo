@@ -12,7 +12,8 @@ const _particles = {
 /// Words that stand alone and can also move, like "every morning".
 const _freeWords = {
   'まいあさ', 'まいにち', 'きのう', 'あした', //
-  'ふたつ', 'みっつ', 'にひき', 'いちまい', 'いっしょに',
+  'ふたつ', 'みっつ', 'にひき', 'いちまい', 'いっしょに', //
+  'ごふん', 'さんじゅっぷん', 'いちじかん',
 };
 
 /// Splits a spaced reading into movable phrases and the fixed ending.
@@ -79,7 +80,7 @@ bool isValidEnglishOrder(List<String> answer, List<String> model) {
   if (_same(answer, model)) return true;
   const canLead = {
     'in', 'on', 'at', 'by', 'to', 'with', 'every', 'please', 'mom', //
-    'yesterday', 'today', 'tomorrow',
+    'yesterday', 'today', 'tomorrow', 'now', 'for', 'from',
   };
   for (var cut = 1; cut < model.length; cut++) {
     final tail = model.sublist(cut);

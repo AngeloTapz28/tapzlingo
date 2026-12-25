@@ -2,8 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/design/app_colors.dart';
 import '../../../../core/design/tokens.dart';
+import '../../../../core/widgets/hanamaru.dart';
+import '../../../../core/widgets/teacher.dart';
 import '../../../audio/presentation/speak_button.dart';
 import '../../domain/exercise.dart';
+import 'teacher_reaction.dart';
 
 /// The main button, joined by the verdict once an answer is checked.
 class LessonFooter extends StatelessWidget {
@@ -12,6 +15,7 @@ class LessonFooter extends StatelessWidget {
     required this.onPressed,
     this.grade,
     this.spoken,
+    this.flowerFor,
     super.key,
   });
 
@@ -22,6 +26,9 @@ class LessonFooter extends StatelessWidget {
 
   /// Japanese that can be heard along with the verdict.
   final String? spoken;
+
+  /// How many right answers in a row have just earned a flower mark.
+  final int? flowerFor;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +60,7 @@ class LessonFooter extends StatelessWidget {
                   if (grade != null) ...[
                     Flexible(
                       child: SingleChildScrollView(
-                        child: _Verdict(grade, spoken),
+                        child: _Verdict(grade, spoken, flowerFor),
                       ),
                     ),
                     const SizedBox(height: Space.md),
@@ -71,10 +78,11 @@ class LessonFooter extends StatelessWidget {
 }
 
 class _Verdict extends StatelessWidget {
-  const _Verdict(this.grade, this.spoken);
+  const _Verdict(this.grade, this.spoken, this.flowerFor);
 
   final Grade grade;
   final String? spoken;
+  final int? flowerFor;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -84,12 +92,15 @@ class _Verdict extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(
-              grade.isCorrect
-                  ? Icons.check_circle_rounded
-                  : Icons.lightbulb_rounded,
-              color: context.colors.text,
-            ),
+            if (TeacherPlace.of(context) == TeacherPlace.bar)
+              TeacherFace(mood: grade.isCorrect ? Mood.happy : Mood.worried)
+            else
+              Icon(
+                grade.isCorrect
+                    ? Icons.check_circle_rounded
+                    : Icons.lightbulb_rounded,
+                color: context.colors.text,
+              ),
             const SizedBox(width: Space.sm),
             Expanded(
               child: Text(
@@ -100,6 +111,21 @@ class _Verdict extends StatelessWidget {
             if (spoken != null) SpeakButton(japanese: spoken!),
           ],
         ),
+        if (flowerFor != null) ...[
+          const SizedBox(height: Space.xs),
+          Row(
+            spacing: Space.sm,
+            children: [
+              const Hanamaru(size: 24, color: AppColors.redPen),
+              Expanded(
+                child: Text(
+                  '$flowerFor in a row!',
+                  style: context.text.titleMedium,
+                ),
+              ),
+            ],
+          ),
+        ],
         const SizedBox(height: Space.xs),
         Text(grade.solution, style: context.text.titleMedium),
         if (grade.explanation case final explanation?)

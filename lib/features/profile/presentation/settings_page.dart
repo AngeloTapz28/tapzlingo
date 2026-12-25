@@ -236,7 +236,11 @@ class _SoundCard extends ConsumerWidget {
                 ),
               ),
               if (canSpeak && settings.voice)
-                const SpeakButton(japanese: _sample, label: 'Hear a sample'),
+                const SpeakButton(
+                  japanese: _sample,
+                  label: 'Hear a sample',
+                  canSlow: false,
+                ),
             ],
           ),
         ],

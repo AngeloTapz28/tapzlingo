@@ -64,6 +64,9 @@ class AppColors extends ThemeExtension<AppColors> {
   );
 
   /// Text on yolk and orange, in both themes: white is unreadable there.
+  /// The pen a teacher marks good work with.
+  static const redPen = Color(0xFFE2473F);
+
   static const onWarm = Color(0xFF2A2E2B);
 
   /// Text on the hero card, which stays dark green in both themes.

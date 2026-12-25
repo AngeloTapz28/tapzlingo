@@ -14,6 +14,7 @@ class LessonSession {
     required this.answered,
     required this.missed,
     required this.moves,
+    required this.streak,
     this.hearts,
     this.grade,
   });
@@ -28,6 +29,7 @@ class LessonSession {
         answered: const {},
         missed: const {},
         moves: 0,
+        streak: 0,
         hearts: hearts ? maxHearts : null,
       );
 
@@ -47,6 +49,17 @@ class LessonSession {
 
   /// Goes up with every step, so a repeated question gets a fresh screen.
   final int moves;
+
+  /// Right answers in a row, up to the latest one.
+  final int streak;
+
+  static const flowerEvery = 5;
+
+  /// Whether the answer just given earned a flower mark from the teacher.
+  bool get earnedFlower =>
+      phase == SessionPhase.feedback &&
+      grade!.isCorrect &&
+      streak % flowerEvery == 0;
 
   /// Null when the learner plays without hearts.
   final int? hearts;
@@ -80,6 +93,7 @@ class LessonSession {
       firstTryCorrect: firstTryCorrect + (!isRetry && grade.isCorrect ? 1 : 0),
       answered: {...answered, current},
       missed: grade.isCorrect ? missed : {...missed, current},
+      streak: grade.isCorrect ? streak + 1 : 0,
       hearts: hearts == null || grade.isCorrect ? hearts : hearts! - 1,
     );
   }
@@ -108,6 +122,7 @@ class LessonSession {
     answered: answered,
     missed: missed,
     moves: moves,
+    streak: streak,
     grade: grade,
   ).next();
 
@@ -134,6 +149,7 @@ class LessonSession {
     Set<LessonStep>? answered,
     Set<LessonStep>? missed,
     int? moves,
+    int? streak,
     int? hearts,
     Grade? grade,
   }) => LessonSession._(
@@ -145,6 +161,7 @@ class LessonSession {
     answered: answered ?? this.answered,
     missed: missed ?? this.missed,
     moves: moves ?? this.moves,
+    streak: streak ?? this.streak,
     hearts: hearts ?? this.hearts,
     grade: grade ?? (phase == SessionPhase.outOfHearts ? this.grade : null),
   );

@@ -109,6 +109,7 @@ class WordCard extends ConsumerWidget {
                     SpeakButton(
                       japanese: example.japanese,
                       label: 'Listen to the sentence',
+                      direction: Axis.vertical,
                     ),
                   ],
                 ),

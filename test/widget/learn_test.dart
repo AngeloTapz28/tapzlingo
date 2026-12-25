@@ -26,7 +26,7 @@ void main() {
     expect(find.text('Unit 1: First day of class'), findsNothing);
     await open(tester, ['Words']);
     expect(find.text('Unit 13: Greetings'), findsOneWidget);
-    expect(find.text('0 of 25 lessons finished'), findsOneWidget);
+    expect(find.text('0 of 36 lessons finished'), findsOneWidget);
   });
 
   testWidgets('a word lesson lists its words', (tester) async {
@@ -59,6 +59,29 @@ void main() {
     await open(tester, ['Open lesson']);
     expect(find.text('The N row'), findsOneWidget);
     expect(find.text('Start lesson'), findsOneWidget);
+  });
+
+  testWidgets('words can be heard slowly, single sounds need not', (
+    tester,
+  ) async {
+    final speech = FakeSpeech(available: true);
+    await pumpApp(tester, db, speech: speech);
+    await open(tester, ['Learn', 'Character chart']);
+    for (final label in ['あ, a', 'きゃ, kya']) {
+      final cell = find.bySemanticsLabel(label);
+      await tester.ensureVisible(cell);
+      await tester.tap(cell);
+      await settle(tester);
+      expect(find.byTooltip(RegExp('Listen')), findsOneWidget);
+      expect(find.byTooltip(RegExp('slowly')), findsNothing);
+    }
+    final mark = find.bySemanticsLabel('っ, A silent beat');
+    await tester.ensureVisible(mark);
+    await tester.tap(mark);
+    await settle(tester);
+    expect(speech.slow, isEmpty);
+    await tester.tap(find.byTooltip('Listen slowly'));
+    expect(speech.slow, ['きって']);
   });
 
   testWidgets('without a voice the chart still leads to lessons', (
@@ -124,7 +147,7 @@ void main() {
   testWidgets('word list searches every field and clears', (tester) async {
     await pumpApp(tester, db);
     await open(tester, ['Learn', 'Words', 'Word list']);
-    expect(find.text('128 words'), findsOneWidget);
+    expect(find.text('187 words'), findsOneWidget);
     for (final query in ['猫', 'ねこ', 'NEKO', ' cat ']) {
       await tester.enterText(find.byType(TextField), query);
       await settle(tester);
@@ -135,7 +158,7 @@ void main() {
     expect(find.textContaining('No words match "zzz"'), findsOneWidget);
     await tester.tap(find.byTooltip('Clear search'));
     await settle(tester);
-    expect(find.text('128 words'), findsOneWidget);
+    expect(find.text('187 words'), findsOneWidget);
   });
 
   testWidgets('learned words reach the home screen and quests', (tester) async {

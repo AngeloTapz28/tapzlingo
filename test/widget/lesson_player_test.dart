@@ -4,12 +4,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapzlingo/core/database/app_database.dart';
+import 'package:tapzlingo/core/widgets/teacher.dart';
 import 'package:tapzlingo/features/audio/domain/speech_player.dart';
 import 'package:tapzlingo/features/gamification/data/drift_progress_repository.dart';
 import 'package:tapzlingo/features/gamification/domain/lesson_reward.dart';
 import 'package:tapzlingo/features/lesson/domain/exercise.dart';
 import 'package:tapzlingo/features/lesson/domain/lesson_session.dart';
 
+import 'package:tapzlingo/features/lesson/presentation/widgets/choice_view.dart';
+import 'package:tapzlingo/features/lesson/presentation/widgets/teacher_reaction.dart';
 import 'package:tapzlingo/features/lesson/presentation/widgets/writing_view.dart';
 import 'package:tapzlingo/features/writing/domain/stroke.dart';
 
@@ -270,6 +273,75 @@ void main() {
     expect(robot.session.moves, before);
   });
 
+  group('the teacher', () {
+    const phone = Size(390, 844);
+
+    Finder teacher(Mood mood) =>
+        find.byWidgetPredicate((w) => w is Teacher && w.mood == mood);
+
+    testWidgets('is happy or worried, and marks five in a row', (tester) async {
+      await pumpApp(tester, db, size: phone);
+      final robot = LessonRobot(tester);
+      await robot.open('hira-ka');
+      var right = 0;
+      while (right < LessonSession.flowerEvery) {
+        while (robot.session.current is! Exercise) {
+          await robot.press('Got it');
+        }
+        expect(find.byType(Teacher), findsNothing);
+        await robot.answer();
+        right++;
+        await settle(tester);
+        expect(teacher(Mood.happy), findsOneWidget);
+        final earned = right == LessonSession.flowerEvery;
+        expect(
+          find.text('5 in a row!'),
+          earned ? findsOneWidget : findsNothing,
+        );
+        expect(find.text('はなまる！'), earned ? findsOneWidget : findsNothing);
+        await robot.press('Continue');
+      }
+      while (robot.session.current is! Exercise ||
+          robot.session.current is MatchExercise) {
+        robot.session.current is Exercise
+            ? await robot.answer()
+            : await robot.press('Got it');
+        if (robot.session.phase == SessionPhase.feedback) {
+          await robot.press('Continue');
+        }
+      }
+      await robot.answer(correct: false);
+      await settle(tester);
+      expect(teacher(Mood.worried), findsOneWidget);
+      expect(robot.session.streak, 0);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('is only a face on a small phone, and beside a wide question', (
+      tester,
+    ) async {
+      await pumpApp(tester, db, size: const Size(320, 640));
+      final robot = LessonRobot(tester);
+      await robot.open('hira-ka');
+      while (robot.session.current is! Exercise) {
+        await robot.press('Got it');
+      }
+      await robot.answer();
+      await settle(tester);
+      expect(find.byType(TeacherReaction), findsNothing);
+      expect(teacher(Mood.happy), findsOneWidget);
+      expect(find.text('Correct!'), findsOneWidget);
+      tester.view.physicalSize = const Size(1366, 640);
+      await settle(tester);
+      expect(teacher(Mood.happy), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.byType(TeacherReaction)).dx,
+        greaterThan(tester.getTopRight(find.byType(ChoiceView)).dx),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   group('a conversation', () {
     testWidgets('plays line by line, to the end', (tester) async {
       final speech = FakeSpeech(available: true);
@@ -281,6 +353,22 @@ void main() {
       expect(speech.spoken, hasLength(8));
       expect(speech.spoken.first, '土曜日は暇ですか。');
       expect(find.text('Play the conversation'), findsOneWidget);
+    });
+
+    testWidgets('plays slowly, and each line can be heard slowly', (
+      tester,
+    ) async {
+      final speech = FakeSpeech(available: true);
+      await pumpApp(tester, db, speech: speech);
+      final robot = LessonRobot(tester);
+      await robot.open('talk-plans');
+      await tester.tap(find.text('Play slowly'));
+      await settle(tester);
+      expect(speech.slow, hasLength(8));
+      expect(speech.slow, speech.spoken);
+      await tester.tap(find.byTooltip('Listen to the sentence slowly').first);
+      expect(speech.slow, hasLength(9));
+      expect(speech.slow.last, '土曜日は暇ですか。');
     });
 
     testWidgets('stops when asked, and when left', (tester) async {

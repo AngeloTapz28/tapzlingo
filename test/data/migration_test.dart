@@ -60,7 +60,7 @@ void main() {
       Achievement.firstLesson,
       Achievement.perfectLesson,
     ]);
-    expect(course.lessons, hasLength(104));
+    expect(course.lessons, hasLength(119));
     expect(course.lessonById('hira-a')!.isComplete, isTrue);
     expect(course.current?.id, 'hira-ka');
     await db.close();

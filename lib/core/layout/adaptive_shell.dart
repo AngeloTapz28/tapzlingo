@@ -59,7 +59,12 @@ class AdaptiveShell extends StatelessWidget {
                       NavigationDestination(
                         icon: Icon(section.icon),
                         selectedIcon: Icon(section.selectedIcon),
-                        label: section.label,
+                        // The full word breaks in two on the narrowest phones.
+                        label:
+                            section == AppSection.leaderboard &&
+                                MediaQuery.sizeOf(context).width < 360
+                            ? 'Ranking'
+                            : section.label,
                       ),
                   ],
                 )

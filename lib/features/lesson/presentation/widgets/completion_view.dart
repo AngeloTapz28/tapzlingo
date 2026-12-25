@@ -3,9 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/design/app_colors.dart';
+import '../../../../core/design/app_theme.dart';
 import '../../../../core/design/tokens.dart';
 import '../../../../core/utils/clock.dart';
 import '../../../../core/widgets/hanamaru.dart';
+import '../../../../core/widgets/teacher.dart';
 import '../../../gamification/data/drift_attendance_repository.dart';
 import '../../../gamification/domain/attendance.dart';
 import '../../../learn/data/drift_curriculum_repository.dart';
@@ -45,7 +47,9 @@ class CompletionView extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Center(child: _Stamp()),
+              Center(
+                child: session.isPerfect ? const _FullMarks() : const _Stamp(),
+              ),
               const SizedBox(height: Space.lg),
               Text(
                 switch ((isPractice, session.isPerfect)) {
@@ -57,6 +61,13 @@ class CompletionView extends ConsumerWidget {
                 textAlign: TextAlign.center,
                 style: context.text.headlineMedium,
               ),
+              if (session.isPerfect)
+                Text(
+                  'はなまる！',
+                  textAlign: TextAlign.center,
+                  semanticsLabel: 'Full marks from your teacher',
+                  style: AppType.japanese(22, color: AppColors.redPen),
+                ),
               const SizedBox(height: Space.xs),
               Text(
                 player.title,
@@ -125,6 +136,32 @@ class CompletionView extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// A big flower mark, drawn around the teacher when nothing was missed.
+class _FullMarks extends StatelessWidget {
+  const _FullMarks();
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(begin: 0, end: 1),
+    duration: context.motion(Motion.reward),
+    curve: Curves.easeOutBack,
+    builder: (_, value, child) => Transform.rotate(
+      angle: (1 - value) * -0.6,
+      child: Transform.scale(scale: value, child: child),
+    ),
+    child: const SizedBox.square(
+      dimension: 184,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Hanamaru(size: 184, color: AppColors.redPen),
+          Teacher(width: 106, mood: Mood.happy),
+        ],
+      ),
+    ),
+  );
 }
 
 /// The teacher's flower stamp, pressed onto the page.

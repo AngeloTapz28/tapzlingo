@@ -131,7 +131,7 @@ void main() {
     expect(taught.toSet(), words.map((word) => word['id']).toSet());
   });
 
-  test('all ten topics are present and have an icon', () {
+  test('all fourteen topics are present and have an icon', () {
     final topics = units.where((unit) => unit['stage'] == Stage.words.name);
     expect(topics.map((unit) => unit['title']), [
       'Greetings',
@@ -144,6 +144,10 @@ void main() {
       'Places',
       'Transportation',
       'Everyday objects',
+      'Telling the time',
+      'Weather',
+      'Body and health',
+      'Daily routine',
     ]);
     for (final unit in topics) {
       expect(lessonIcons, contains(unit['icon']), reason: '${unit['id']}');

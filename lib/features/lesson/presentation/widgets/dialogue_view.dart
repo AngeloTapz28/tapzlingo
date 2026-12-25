@@ -41,13 +41,13 @@ class _DialogueViewState extends ConsumerState<DialogueView> {
     super.dispose();
   }
 
-  Future<void> _playAll() async {
+  Future<void> _playAll({bool slowly = false}) async {
     final run = ++_run;
     for (final (index, line) in widget.dialogue.lines.indexed) {
       setState(() => _playing = index);
       final wasSaid = await _speech
-          .speak(line.sentence.text.japanese)
-          .timeout(const Duration(seconds: 15), onTimeout: () => true);
+          .speak(line.sentence.text.japanese, slowly: slowly)
+          .timeout(Duration(seconds: slowly ? 30 : 15), onTimeout: () => true);
       // Stopped, or the page was left, while the line was being said.
       if (!mounted || run != _run) return;
       // The learner listens to something else instead.
@@ -79,14 +79,28 @@ class _DialogueViewState extends ConsumerState<DialogueView> {
           const SizedBox(height: Space.sm),
           Align(
             alignment: Alignment.centerLeft,
-            child: FilledButton.tonalIcon(
-              onPressed: _playing == null ? _playAll : _stop,
-              icon: Icon(
-                _playing == null
-                    ? Icons.play_arrow_rounded
-                    : Icons.stop_rounded,
-              ),
-              label: Text(_playing == null ? 'Play the conversation' : 'Stop'),
+            child: Wrap(
+              spacing: Space.sm,
+              runSpacing: Space.xs,
+              children: [
+                FilledButton.tonalIcon(
+                  onPressed: _playing == null ? _playAll : _stop,
+                  icon: Icon(
+                    _playing == null
+                        ? Icons.play_arrow_rounded
+                        : Icons.stop_rounded,
+                  ),
+                  label: Text(
+                    _playing == null ? 'Play the conversation' : 'Stop',
+                  ),
+                ),
+                if (_playing == null)
+                  TextButton.icon(
+                    onPressed: () => _playAll(slowly: true),
+                    icon: const Icon(Icons.slow_motion_video_rounded),
+                    label: const Text('Play slowly'),
+                  ),
+              ],
             ),
           ),
         ],

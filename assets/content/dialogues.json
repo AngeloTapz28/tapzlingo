@@ -129,6 +129,58 @@
         {"id":"plans-7","isLearner":false,"japanese":"楽しみです。","reading":"たのしみ です。","romaji":"Tanoshimi desu.","english":"I am looking forward to it.","gap":0,"wrong":["たいへん=hard","だめ=no good","びょうき=ill"]},
         {"id":"plans-8","isLearner":true,"japanese":"また土曜日に。","reading":"また どようび に。","romaji":"Mata doyoubi ni.","english":"See you on Saturday.","gap":0,"wrong":["まだ=still","もう=already","いま=now"]}
       ]
+    },
+    "talk-time": {
+      "partner": "Haruka", "scene": "You and Haruka are going to a movie.",
+      "lines": [
+        {"id":"time-1","isLearner":false,"japanese":"今、何時ですか。","reading":"いま、 なんじ です か。","romaji":"Ima, nanji desu ka?","english":"What time is it now?","gap":1,"wrong":["どこ","だれ","いくら=how much"]},
+        {"id":"time-2","isLearner":true,"japanese":"二時半です。","reading":"にじはん です。","romaji":"Nijihan desu.","english":"It is half past two.","gap":0,"wrong":["さんじはん=half past three","よじはん=half past four","にじかん=two hours"]},
+        {"id":"time-3","isLearner":false,"japanese":"映画は何時からですか。","reading":"えいが は なんじ から です か。","romaji":"Eiga wa nanji kara desu ka?","english":"What time does the movie start?","gap":3,"wrong":["を","が","と"]},
+        {"id":"time-4","isLearner":true,"japanese":"三時からです。","reading":"さんじ から です。","romaji":"Sanji kara desu.","english":"It starts at three.","gap":0,"wrong":["さんぷん=three minutes","さんにん=three people","みっか=the third"]},
+        {"id":"time-5","isLearner":false,"japanese":"ここから何分かかりますか。","reading":"ここ から なんぷん かかります か。","romaji":"Koko kara nanpun kakarimasu ka?","english":"How many minutes does it take from here?","gap":2,"wrong":["なんじ=what time","だれ","なに"]},
+        {"id":"time-6","isLearner":true,"japanese":"歩いて十五分です。","reading":"あるいて じゅうごふん です。","romaji":"Aruite juugofun desu.","english":"It is fifteen minutes on foot.","gap":1,"wrong":["じゅうごにち=the fifteenth","じゅうごさい=fifteen years old","じゅうごえん=fifteen yen"]},
+        {"id":"time-7","isLearner":false,"japanese":"じゃあ、そろそろ行きましょう。","reading":"じゃあ、 そろそろ いきましょう。","romaji":"Jaa, sorosoro ikimashou.","english":"Then let us get going.","gap":2,"wrong":["いきました","いきません","です"]},
+        {"id":"time-8","isLearner":true,"japanese":"はい、急ぎましょう。","reading":"はい、 いそぎましょう。","romaji":"Hai, isogimashou.","english":"Yes, let us hurry.","gap":1,"wrong":["やすみましょう=let us rest","ねましょう=let us sleep","まちましょう=let us wait"]}
+      ]
+    },
+    "talk-weather": {
+      "partner": "Mei", "scene": "You and Mei are planning a picnic.",
+      "lines": [
+        {"id":"weather-1","isLearner":false,"japanese":"明日の天気はどうですか。","reading":"あした の てんき は どう です か。","romaji":"Ashita no tenki wa dou desu ka?","english":"How is the weather tomorrow?","gap":4,"wrong":["どこ","だれ","いつ"]},
+        {"id":"weather-2","isLearner":true,"japanese":"明日は雨です。","reading":"あした は あめ です。","romaji":"Ashita wa ame desu.","english":"It will rain tomorrow.","gap":2,"wrong":["はれ=sunny","ゆき=snow","くもり=cloudy"]},
+        {"id":"weather-3","isLearner":false,"japanese":"じゃあ、日曜日はどうですか。","reading":"じゃあ、 にちようび は どう です か。","romaji":"Jaa, nichiyoubi wa dou desu ka?","english":"Then how about Sunday?","gap":1,"wrong":["きのう=yesterday","きょねん=last year","せんしゅう=last week"]},
+        {"id":"weather-4","isLearner":true,"japanese":"日曜日は晴れです。","reading":"にちようび は はれ です。","romaji":"Nichiyoubi wa hare desu.","english":"It will be sunny on Sunday.","gap":2,"wrong":["あめ=rain","ゆき=snow","くもり=cloudy"]},
+        {"id":"weather-5","isLearner":false,"japanese":"寒いですか。","reading":"さむい です か。","romaji":"Samui desu ka?","english":"Will it be cold?","gap":0,"wrong":["あつい=hot","あたたかい=warm","すずしい=cool"]},
+        {"id":"weather-6","isLearner":true,"japanese":"いいえ、暖かいです。","reading":"いいえ、 あたたかい です。","romaji":"Iie, atatakai desu.","english":"No, it will be warm.","gap":1,"wrong":["さむい=cold","あつい=hot","すずしい=cool"]},
+        {"id":"weather-7","isLearner":false,"japanese":"公園でお弁当を食べましょう。","reading":"こうえん で おべんとう を たべましょう。","romaji":"Kouen de obentou o tabemashou.","english":"Let us eat lunch in the park.","gap":1,"wrong":["を","が","と"]},
+        {"id":"weather-8","isLearner":true,"japanese":"いいですね、楽しみにしています。","reading":"いい です ね、 たのしみ に しています。","romaji":"Ii desu ne, tanoshimi ni shiteimasu.","english":"That sounds nice, I can hardly wait.","gap":3,"wrong":["びょうき=ill","しごと=work","てんき=weather"]}
+      ]
+    },
+    "talk-doctor": {
+      "partner": "Doctor", "scene": "You feel sick, so you see a doctor.",
+      "lines": [
+        {"id":"doctor-1","isLearner":false,"japanese":"どうしましたか。","reading":"どう しました か。","romaji":"Dou shimashita ka?","english":"What is the matter?","gap":0,"wrong":["どこ","だれ","いつ"]},
+        {"id":"doctor-2","isLearner":true,"japanese":"頭が痛いです。","reading":"あたま が いたい です。","romaji":"Atama ga itai desu.","english":"My head hurts.","gap":0,"wrong":["あし=foot","みみ=ear","おなか=stomach"]},
+        {"id":"doctor-3","isLearner":false,"japanese":"熱はありますか。","reading":"ねつ は あります か。","romaji":"Netsu wa arimasu ka?","english":"Do you have a fever?","gap":0,"wrong":["くすり=medicine","みず=water","じかん=time"]},
+        {"id":"doctor-4","isLearner":true,"japanese":"はい、少しあります。","reading":"はい、 すこし あります。","romaji":"Hai, sukoshi arimasu.","english":"Yes, a little.","gap":1,"wrong":["たくさん=a lot","いつも=always","ぜんぜん=not at all"]},
+        {"id":"doctor-5","isLearner":false,"japanese":"いつからですか。","reading":"いつ から です か。","romaji":"Itsu kara desu ka?","english":"Since when?","gap":0,"wrong":["どこ","だれ","なに"]},
+        {"id":"doctor-6","isLearner":true,"japanese":"昨日の夜からです。","reading":"きのう の よる から です。","romaji":"Kinou no yoru kara desu.","english":"Since last night.","gap":2,"wrong":["あさ=morning","ひる=noon","ごご=afternoon"]},
+        {"id":"doctor-7","isLearner":false,"japanese":"この薬を飲んでください。","reading":"この くすり を のんで ください。","romaji":"Kono kusuri o nonde kudasai.","english":"Please take this medicine.","gap":3,"wrong":["たべて=eat","みて=look","かって=buy"]},
+        {"id":"doctor-8","isLearner":true,"japanese":"わかりました、ありがとうございます。","reading":"わかりました、 ありがとう ございます。","romaji":"Wakarimashita, arigatou gozaimasu.","english":"I understand, thank you.","gap":1,"wrong":["こんにちは=hello","さようなら=goodbye","すみません=excuse me"]}
+      ]
+    },
+    "talk-routine": {
+      "partner": "Ren", "scene": "Ren wants to know about your day.",
+      "lines": [
+        {"id":"routine-1","isLearner":false,"japanese":"毎朝何時に起きますか。","reading":"まいあさ なんじ に おきます か。","romaji":"Maiasa nanji ni okimasu ka?","english":"What time do you get up every morning?","gap":3,"wrong":["ねます=go to bed","かえります=go home","たべます=eat"]},
+        {"id":"routine-2","isLearner":true,"japanese":"六時半に起きます。","reading":"ろくじはん に おきます。","romaji":"Rokujihan ni okimasu.","english":"I get up at half past six.","gap":1,"wrong":["を","が","と"]},
+        {"id":"routine-3","isLearner":false,"japanese":"朝ご飯は何を食べますか。","reading":"あさごはん は なに を たべます か。","romaji":"Asagohan wa nani o tabemasu ka?","english":"What do you eat for breakfast?","gap":2,"wrong":["どこ","だれ","いつ"]},
+        {"id":"routine-4","isLearner":true,"japanese":"パンと卵を食べます。","reading":"パン と たまご を たべます。","romaji":"Pan to tamago o tabemasu.","english":"I eat bread and eggs.","gap":4,"wrong":["のみます=drink","よみます=read","かいます=buy"]},
+        {"id":"routine-5","isLearner":false,"japanese":"夜は何をしますか。","reading":"よる は なに を します か。","romaji":"Yoru wa nani o shimasu ka?","english":"What do you do at night?","gap":0,"wrong":["あさ=morning","ひる=noon","しゅうまつ=weekend"]},
+        {"id":"routine-6","isLearner":true,"japanese":"日本語を勉強します。","reading":"にほんご を べんきょう します。","romaji":"Nihongo o benkyou shimasu.","english":"I study Japanese.","gap":2,"wrong":["そうじ=cleaning","せんたく=laundry","りょうり=cooking"]},
+        {"id":"routine-7","isLearner":false,"japanese":"すごいですね、毎日ですか。","reading":"すごい です ね、 まいにち です か。","romaji":"Sugoi desu ne, mainichi desu ka?","english":"Wow, every day?","gap":3,"wrong":["まいあさ=every morning","まいつき=every month","まいとし=every year"]},
+        {"id":"routine-8","isLearner":true,"japanese":"はい、毎日少しだけです。","reading":"はい、 まいにち すこし だけ です。","romaji":"Hai, mainichi sukoshi dake desu.","english":"Yes, just a little every day.","gap":2,"wrong":["たくさん=a lot","ぜんぶ=all","いつも=always"]}
+      ]
     }
   }
 }
