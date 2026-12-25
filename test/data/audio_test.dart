@@ -19,11 +19,8 @@ class _Bundle extends CachingAssetBundle {
   final List<Map<String, String>> recordings;
 
   @override
-  Future<String> loadString(String key, {bool cache = true}) async =>
-      jsonEncode({'recordings': recordings});
-
-  @override
-  Future<ByteData> load(String key) => throw UnimplementedError();
+  Future<ByteData> load(String key) async =>
+      ByteData.sublistView(utf8.encode(jsonEncode({'recordings': recordings})));
 }
 
 const _neko = {
@@ -68,6 +65,28 @@ void main() {
       expect(spoken, contains(recording.text));
       final file = File('assets/audio/recordings/${recording.file}');
       expect(file.existsSync(), isTrue, reason: recording.file);
+    }
+  });
+
+  test('no recording is long, and none is left without a use', () async {
+    final recordings = await loadRecordings(rootBundle);
+    final used = {for (final r in recordings.values) r.file, 'recordings.json'};
+    for (final file in Directory('assets/audio/recordings').listSync()) {
+      expect(used, contains(file.uri.pathSegments.last));
+      if (!file.path.endsWith('.wav')) continue;
+      final bytes = (file as File).readAsBytesSync();
+      final data = ByteData.sublistView(bytes);
+      expect(ascii.decode(bytes.sublist(0, 4)), 'RIFF');
+      final seconds =
+          data.getUint32(40, Endian.little) /
+          2 /
+          data.getUint32(24, Endian.little);
+      expect(seconds, inInclusiveRange(0.12, 2), reason: file.path);
+      final loudest = [
+        for (var at = 44; at < bytes.length; at += 2)
+          data.getInt16(at, Endian.little).abs(),
+      ].reduce(max);
+      expect(loudest, greaterThan(6000), reason: file.path);
     }
   });
 

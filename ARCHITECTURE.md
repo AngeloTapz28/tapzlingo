@@ -4,7 +4,7 @@
 
 Status: All seven phases and all six curriculum stages are built. The Windows app is built and tested. The other native
 builds still have to be made and tried.
-Native recordings are still missing.
+Characters and 159 words have recordings of people. Sentences still use the device's voice.
 
 ## 1. Product idea
 
@@ -73,6 +73,7 @@ lib/
     gamification/               XP, levels, streaks, quests, achievements
     leaderboard/
     profile/                    statistics and settings
+    stories/                    short comics to read
     audio/                      speech, recordings and sound effects
     reminders/                  planning and scheduling daily notifications
 assets/
@@ -169,6 +170,12 @@ Every character and word in a finished lesson gets a row in `review_schedules`.
 - A finished session earns 1 XP for every 2 right answers, up to 5, and stamps the day. Leaving
   early keeps the answers but earns no XP.
 - Lesson answers feed the same schedule, so slips in lessons also reach mistake review.
+- The **stories** (`assets/content/stories.json`) are comics of eight pictures and two questions. A
+  picture is a place, some actors (the teacher or any word drawing, placed from 0 to 1 across), and
+  one line. They are never locked and pay 10 XP, half when read again. Read ones are kept in
+  `settings` as `story:<id>`, so never rename a story.
+- The **travel book** has a stamp for each unit. Nothing is saved for it: a unit whose lessons are
+  all finished has its stamp, dated by the last `first_completed_on`.
 - The **speed round** asks as many characters and words as fit in 60 seconds. It pays like other
   practice but never touches the schedule: a guess against the clock says little about memory. Two
   answers that share an English word are never offered together. The best score is a setting.
@@ -253,7 +260,7 @@ downloaded and nothing blurs. `Place` lists them and says which unit goes where.
 ### Word pictures
 
 `WordPicture` shows a drawing for about half of the words, the ones that can be drawn. The drawings
-are short text in `learn/presentation/pictures/drawings.dart`, with the format explained at the top.
+are short text in `learn/presentation/pictures/drawings.dart`, in the small drawing language of `core/design/ink_drawing.dart`.
 
 - A picture shows a meaning, so it only stands beside English, never beside a Japanese answer or
   on the front of a flashcard. `LessonBuilder` decides this with `Choice.word` and `promptWord`.
@@ -296,7 +303,7 @@ sizes so the egg stays readable. Elsewhere in the app the teacher is seen in the
 3. **Grammar, kanji and conversations (stages 4 to 6) have no phase in the brief.** The
    proposal is to add them as content after Phase 3, once the exercise engine is proven.
 4. **Audio** plays licensed native recordings when a file exists and otherwise uses the device's
-   Japanese voice, labelled as synthetic. Recordings still have to be sourced.
+   Japanese voice, labelled as synthetic. Characters and 159 words are recorded, sentences are not.
 
 ## 7. Platform requirements
 

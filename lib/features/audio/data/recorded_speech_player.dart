@@ -10,8 +10,10 @@ const _folder = 'assets/audio/recordings';
 
 /// Reads the list of recordings, refusing any without a full credit.
 Future<Map<String, Recording>> loadRecordings(AssetBundle bundle) async {
+  // Not read as text, which stalls in widget tests for a file this long.
+  final data = await bundle.load('$_folder/recordings.json');
   final json = jsonDecode(
-    await bundle.loadString('$_folder/recordings.json'),
+    utf8.decode(Uint8List.sublistView(data)),
   ) as Map<String, dynamic>;
   final recordings = <String, Recording>{};
   for (final entry
@@ -36,13 +38,25 @@ Future<Map<String, Recording>> loadRecordings(AssetBundle bundle) async {
   return recordings;
 }
 
-/// Credits for the licence page.
+/// Credits for the licence page, together for each speaker and source.
 Stream<LicenseEntry> recordingLicenses(AssetBundle bundle) async* {
+  final credits = <(String, String), Map<String, List<String>>>{};
   for (final recording in (await loadRecordings(bundle)).values) {
+    credits
+        .putIfAbsent((recording.speaker, recording.license), () => {})
+        .putIfAbsent(recording.source, () => [])
+        .add(recording.text);
+  }
+  for (final MapEntry(key: (speaker, license), value: sources)
+      in credits.entries) {
     yield LicenseEntryWithLineBreaks(
       const ['Japanese recordings'],
-      '${recording.text}\nSpeaker: ${recording.speaker}\n'
-      'Source: ${recording.source}\nLicense: ${recording.license}',
+      [
+        'Speaker: $speaker',
+        'License: $license',
+        for (final MapEntry(key: source, value: texts) in sources.entries)
+          '${texts.join('、')}\nSource: $source',
+      ].join('\n\n'),
     );
   }
 }
@@ -81,13 +95,16 @@ class RecordedSpeechPlayer implements SpeechPlayer {
     }
     final player = _player ??= AudioPlayer(playerId: 'speech');
     try {
+      await player.setSource(AssetSource('audio/recordings/${recording.file}'));
+      if (request != _request) return false;
+      // After the source, because Windows goes back to full speed for a new one.
       await player.setPlaybackRate(slowly ? 0.65 : 1);
       // Stopping also changes the state, so this never waits forever.
       final ended = player.onPlayerStateChanged.firstWhere(
         (state) =>
             state == PlayerState.completed || state == PlayerState.stopped,
       );
-      await player.play(AssetSource('audio/recordings/${recording.file}'));
+      await player.resume();
       await ended;
     } on Exception {
       if (request != _request) return false;
