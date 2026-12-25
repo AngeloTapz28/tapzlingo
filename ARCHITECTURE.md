@@ -169,6 +169,9 @@ Every character and word in a finished lesson gets a row in `review_schedules`.
 - A finished session earns 1 XP for every 2 right answers, up to 5, and stamps the day. Leaving
   early keeps the answers but earns no XP.
 - Lesson answers feed the same schedule, so slips in lessons also reach mistake review.
+- The **speed round** asks as many characters and words as fit in 60 seconds. It pays like other
+  practice but never touches the schedule: a guess against the clock says little about memory. Two
+  answers that share an English word are never offered together. The best score is a setting.
 
 ### How sound works
 

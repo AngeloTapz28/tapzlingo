@@ -28,6 +28,7 @@ void main() {
     ('/learn/chart', 'Character chart'),
     ('/learn/words', 'Word list'),
     ('/practice', 'Your memory'),
+    ('/speed', 'Speed round'),
     ('/leaderboard', 'This week\'s ranking'),
     ('/profile', 'Edit profile'),
     ('/profile/achievements', '2 of 14 achievements'),

@@ -11,6 +11,7 @@ import '../../../core/utils/local_date.dart';
 import '../../gamification/data/drift_achievement_repository.dart';
 import '../../gamification/data/drift_progress_repository.dart';
 import '../../practice/data/drift_review_repository.dart';
+import '../../practice/data/speed_record_repository.dart';
 import '../../practice/domain/review_state.dart';
 import '../domain/learner.dart';
 import '../domain/progress_file.dart';
@@ -75,7 +76,7 @@ class DriftProgressTransfer implements ProgressTransfer {
         'user': await _db.select(_db.users).getSingle(),
         'settings': [
           for (final row in settings)
-            if (DriftLearnerRepository.movedSettings.contains(row.key)) row,
+            if (_moves(row)) row,
         ],
         'lessons': await _db.select(_db.lessonProgress).get(),
         'xp': await _db.select(_db.xpTransactions).get(),
@@ -118,6 +119,10 @@ class DriftProgressTransfer implements ProgressTransfer {
       throw const UnreadableProgressException();
     }
   }
+
+  static bool _moves(SettingRow row) =>
+      row.key == SpeedRecordRepository.key ||
+      DriftLearnerRepository.movedSettings.contains(row.key);
 
   static void _check(bool isRight) {
     if (!isRight) throw const UnreadableProgressException();
@@ -200,16 +205,20 @@ class DriftProgressTransfer implements ProgressTransfer {
 
   Future<void> _addSettings(List<SettingRow> theirs) async {
     final ours = {
-      for (final row in await _db.select(_db.settings).get())
-        row.key: row.updatedAt,
+      for (final row in await _db.select(_db.settings).get()) row.key: row,
+    };
+    bool isBetter(SettingRow row) => switch (ours[row.key]) {
+      null => true,
+      final mine when row.key == SpeedRecordRepository.key =>
+        SpeedRecordRepository.scoreIn(row.value) >
+            SpeedRecordRepository.scoreIn(mine.value),
+      final mine => mine.updatedAt.isBefore(row.updatedAt),
     };
     await _put(_db.settings, [
       for (final row in theirs)
         // A file must not be able to change anything else, such as which
         // lessons are thought to be imported.
-        if (DriftLearnerRepository.movedSettings.contains(row.key) &&
-            (ours[row.key]?.isBefore(row.updatedAt) ?? true))
-          row,
+        if (_moves(row) && isBetter(row)) row,
     ]);
   }
 

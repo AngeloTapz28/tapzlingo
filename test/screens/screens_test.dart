@@ -17,6 +17,7 @@ import 'package:tapzlingo/features/profile/domain/learner.dart';
 
 import '../support/harness.dart';
 import '../support/lesson_robot.dart';
+import '../support/speed_robot.dart';
 
 /// Pictures load outside the test clock, so a lesson's is fetched first.
 Future<void> loadTeacher(WidgetTester tester) => tester.runAsync(
@@ -106,7 +107,7 @@ void main() {
       true,
       ['Learn', 'Words', 'Word list', 'search:station'],
     ),
-    ('phone_practice', Size(390, 1500), light, true, ['Practice']),
+    ('phone_practice', Size(390, 1680), light, true, ['Practice']),
     ('desktop_practice', desktop, dark, true, ['Practice']),
     ('phone_profile', Size(390, 1350), dark, true, ['Profile']),
     ('desktop_profile', desktop, light, true, ['Profile']),
@@ -346,6 +347,46 @@ void main() {
       }
       await robot.answer();
       await settle(tester);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('images/$name.png'),
+      );
+      debugDisableShadows = true;
+    });
+  }
+
+  for (final (name, theme) in const [
+    ('speed_ready', light),
+    ('speed_playing', dark),
+    ('speed_finished', light),
+  ]) {
+    testWidgets(name, (tester) async {
+      debugDisableShadows = false;
+      final db = memoryDatabase();
+      await tester.runAsync(() async {
+        await seed(db);
+        await seedProgress(db);
+        await DriftLearnerRepository(db, () => testNow).setTheme(theme);
+      });
+      await pumpApp(tester, db, size: phone);
+      await loadTeacher(tester);
+      unawaited(LessonRobot(tester).router.push('/speed'));
+      await settle(tester);
+      if (name != 'speed_ready') {
+        await tester.tap(find.text('Start'));
+        await tester.pump();
+        await tester.pump();
+        final robot = SpeedRobot(tester);
+        for (var i = 0; i < 7; i++) {
+          await robot.answer(right: i != 3);
+        }
+        if (name == 'speed_playing') {
+          await tester.pump(const Duration(seconds: 20));
+          await robot.tap(right: false);
+        } else {
+          await robot.runOut();
+        }
+      }
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('images/$name.png'),
